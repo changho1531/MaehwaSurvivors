@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d20aef1f6f6c8a944905465432f1e7dc, type: 3}
+  m_Name: DialogueSettings
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.DialogueSettings
+  enabled: 1
+  serverUrl: http://localhost:8080/dialogue/line
+  minIntervalSeconds: 20
+  timeoutSeconds: 3
+  failuresBeforePause: 3
+  pauseSeconds: 60
+  bubbleBaseSeconds: 1.5
+  bubbleSecondsPerChar: 0.08
+  bubbleMinSeconds: 2
+  bubbleMaxSeconds: 4
+  overwhelmedCount: 40
+  overwhelmedSeconds: 5
+  surroundedCount: 4
+  contactDistance: 0.8
+  lowHpRatio: 0.3
+  elites:
+  - data: {fileID: 11400000, guid: 94b3e73ea854e8b4ab890cdcc150805e, type: 2}
+    label: "\uC800\uC8FC\uC220\uC0AC"
+  - data: {fileID: 11400000, guid: 9dbed510b40bfa043b7553ddac0adcfe, type: 2}
+    label: "\uBCF4\uC2A4 \uD608\uAC01\uB9C8\uC874"

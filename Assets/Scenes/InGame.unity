@@ -277,6 +277,174 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uC2E0\uADDC \uD68D\uB4DD"
+--- !u!1 &127755447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 127755458}
+  - component: {fileID: 127755457}
+  - component: {fileID: 127755456}
+  - component: {fileID: 127755455}
+  - component: {fileID: 127755454}
+  - component: {fileID: 127755453}
+  - component: {fileID: 127755452}
+  - component: {fileID: 127755451}
+  - component: {fileID: 127755450}
+  - component: {fileID: 127755449}
+  - component: {fileID: 127755448}
+  m_Layer: 0
+  m_Name: Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &127755448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b829f5f202265394b82d39696901fb5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.BossSummonedTrigger
+--- !u!114 &127755449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9cb105271015a54c990904f804281a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.AllMaxedTrigger
+--- !u!114 &127755450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9285913fe0ae61b458e2131b973f9c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.SkillMaxedTrigger
+--- !u!114 &127755451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1617b4df451cb3b44b954316a754608d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.LowHpTrigger
+--- !u!114 &127755452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e898ff21f869e384fa3c4a2e675d4006, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.SurroundedTrigger
+--- !u!114 &127755453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 082da7d97e32d714a91de72115fafc82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.OverwhelmedTrigger
+--- !u!114 &127755454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1243cd7f392bb04b8d70440545c4339, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.EliteSeenTrigger
+--- !u!114 &127755455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d372bef829fce6c42886aab5b57d8f57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.SkillPickedTrigger
+--- !u!114 &127755456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cb040ecdcefef84db018c02317559c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.RunStartTrigger
+--- !u!114 &127755457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 838de4e2a18dcb64a80f6743f1c6a10c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.DialogueDirector
+  settings: {fileID: 11400000, guid: 530a6b09234607a449af02bb20db11b4, type: 2}
+  bubble: {fileID: 531597803}
+  playerHealth: {fileID: 169767290}
+  playerLevel: {fileID: 169767284}
+  inventory: {fileID: 169767286}
+  waves: {fileID: 171082125}
+  levelUpFlow: {fileID: 1897601221}
+--- !u!4 &127755458
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127755447}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &169767277
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,6 +624,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1270606831}
+  - {fileID: 531597804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &169767284
@@ -1574,6 +1743,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 510810896}
   m_CullTransparentMesh: 1
+--- !u!1 &531597802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 531597804}
+  - component: {fileID: 531597803}
+  m_Layer: 0
+  m_Name: SpeechBubble
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &531597803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531597802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d6ab9991703416468d47f4de08f417e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Dialogue.SpeechBubble
+  offset: {x: 0, y: 1.3}
+  maxWidth: 420
+  fontSize: 30
+  background: {r: 0, g: 0, b: 0, a: 0.72}
+  popSeconds: 0.15
+  fadeSeconds: 0.3
+  font: {fileID: 0}
+--- !u!4 &531597804
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531597802}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 169767282}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &539348947
 GameObject:
   m_ObjectHideFlags: 0
@@ -5699,3 +5919,4 @@ SceneRoots:
   - {fileID: 1432212890}
   - {fileID: 171082126}
   - {fileID: 1068255250}
+  - {fileID: 127755458}
