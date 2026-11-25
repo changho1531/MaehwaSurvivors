@@ -17,6 +17,7 @@ namespace Game.Dialogue
 
         protected virtual void Awake() => Director = GetComponent<DialogueDirector>();
 
-        protected void Raise(string detail = null) => Director.Report(Situation, Priority, detail);
+        /// <summary>알림. 요청 대기열에 들어갔으면 true (간격 · 대기 중이면 false).</summary>
+        protected bool Raise(string detail = null) => Director.Report(Situation, Priority, detail);
     }
 }

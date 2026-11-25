@@ -89,14 +89,18 @@ namespace Game.Dialogue
                 bubble.Hide();
         }
 
-        /// <summary>감지기가 상황을 알린다. 지금 요청할 수 없으면(간격 · 대기 중 · 중지) 바로 버린다 (규칙 1 · 3).</summary>
-        public void Report(DialogueSituation situation, DialoguePriority priority, string detail = null)
+        /// <summary>
+        /// 감지기가 상황을 알린다. 지금 요청할 수 없으면(간격 · 대기 중 · 중지) 바로 버리고 false (규칙 1 · 3).
+        /// "한 판 1회" 상황은 받아들여졌을 때만 소진해야 다른 대사에 밀려 영영 사라지지 않는다.
+        /// </summary>
+        public bool Report(DialogueSituation situation, DialoguePriority priority, string detail = null)
         {
             if (!IsOn || gate == null || !gate.CanRequest(Now))
-                return;
+                return false;
             pendingSituations.Add(situation);
             pendingPriorities.Add(priority);
             pendingDetails.Add(detail);
+            return true;
         }
 
         // 같은 프레임에 생긴 상황들을 모아 하나만 고른다 (규칙 2)

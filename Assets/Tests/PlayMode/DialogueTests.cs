@@ -157,6 +157,31 @@ namespace Game.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator D7_EliteSeen_WhileOtherPending_SaidLaterNotLost()
+        {
+            UseQuickSettings();
+            fake.Reply = _ => null; // 응답 지연
+            health.TakeDamage(health.MaxHp * 0.75f);
+            yield return null;
+            Assert.AreEqual(1, fake.Pending.Count);
+
+            var prefabs = new List<Game.Enemies.Enemy>();
+            scene.Spawner.Waves.Table.CollectPrefabs(prefabs);
+            var sorcerer = prefabs.Find(p => p.GetComponent<Game.Enemies.SorcererBehaviour>() != null);
+            int before = fake.Requests.Count;
+            scene.SpawnAt(new Vector2(3f, 1f), false, sorcerer);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(before, fake.Requests.Count, "응답을 기다리는 동안은 요청 없음 (규칙 3)");
+
+            fake.Pending[0](DialogueResult.Ok("숨이 차오."));
+            yield return null;
+            yield return null;
+            Assert.AreEqual("ELITE_SEEN", fake.Requests[^1].situation, "밀렸던 첫 조우는 화면 안에 있으면 다음 기회에 말한다");
+            Game.Pooling.PrefabPools.ReleaseAll();
+        }
+
+        [UnityTest]
         public IEnumerator D6_Disabled_NoRequests()
         {
             UseQuickSettings();
