@@ -37,6 +37,10 @@ namespace Game.Enemies.Boss
         public event Action PhaseTransitionStarted;
         /// <summary>(패턴 이름) — 경고가 시작되는 순간</summary>
         public event Action<string> PatternStarted;
+        /// <summary>(패턴) — 경고가 끝나고 실제로 때리기 시작한 순간 (사운드 등)</summary>
+        public event Action<BossPattern> PatternExecuted;
+        /// <summary>(패턴) — 움직이는 동작이 끝난 순간 (혈풍선은 회전이 멈출 때)</summary>
+        public event Action<BossPattern> PatternActionEnded;
 
         public BossEnemyData Data => data;
         public int Phase => ctx?.Phase ?? 1;
@@ -71,6 +75,8 @@ namespace Game.Enemies.Boss
                 Telegraph = BossTelegraph.Create(transform),
                 Art = new BossArt(artRenderer),
             };
+            ctx.Executed += p => PatternExecuted?.Invoke(p);
+            ctx.ActionEnded += p => PatternActionEnded?.Invoke(p);
             if (data == null)
                 return;
             foreach (var patternData in data.patterns)

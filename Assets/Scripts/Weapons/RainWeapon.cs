@@ -18,6 +18,11 @@ namespace Game.Weapons
         /// <summary>(범위 중심, 적을 골랐는지)</summary>
         public event Action<Vector2, bool> Cast;
 
+        /// <summary>(폭발 위치) — 최대 레벨 범위가 끝나며 폭발한 순간 (사운드 등). 범위는 풀 오브젝트라 무기가 대신 전달한다.</summary>
+        public event Action<Vector2> Exploded;
+
+        readonly HashSet<DamageZone> hooked = new(); // 풀에서 처음 나온 범위에만 한 번 구독 (재사용될 때 중복 구독 방지)
+
         public ComponentPool<DamageZone> ZonePool => zonePool;
 
         protected override void OnInit()
@@ -41,7 +46,14 @@ namespace Game.Weapons
                 : new Vector2(UnityEngine.Random.Range(view.xMin, view.xMax), UnityEngine.Random.Range(view.yMin, view.yMax)); // 헛방이어도 리듬은 일정
 
             float explosion = Level >= Data.maxLevel ? Data.explosionDamage : 0f;
-            zonePool.Get(center).Begin(Data.GetRadius(Level), Data.GetDuration(Level), Data.GetDamage(Level), zonePool.Release, explosion);
+            var zone = zonePool.Get(center);
+            if (hooked.Add(zone))
+                zone.Ended += (exploded, _) =>
+                {
+                    if (exploded)
+                        Exploded?.Invoke(zone.transform.position);
+                };
+            zone.Begin(Data.GetRadius(Level), Data.GetDuration(Level), Data.GetDamage(Level), zonePool.Release, explosion);
             Cast?.Invoke(center, picked);
             return true;
         }

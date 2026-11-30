@@ -78,6 +78,7 @@ namespace Game.Enemies.Boss
             }
 
             // 어지러움: 멈춘다
+            EndAction(ctx); // 회전 소리는 여기서 끝 (어지러움 동안은 조용)
             ctx.Stop();
             ctx.Telegraph.Hide();
             ctx.Art.ResetPose();

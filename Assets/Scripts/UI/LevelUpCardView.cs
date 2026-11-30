@@ -25,6 +25,9 @@ namespace Game.UI
 
         GameObject chosenGhost;
 
+        /// <summary>(카드 번호) — 카드 한 장이 실제로 튀어나오기 시작한 순간 (차례 등장 지연 뒤). 사운드가 구독한다.</summary>
+        public event System.Action<int> CardAppeared;
+
         public GameObject Panel => panel;
         public IReadOnlyList<LevelUpCardSlot> Slots => slots;
         /// <summary>선택 연출 중인 고른 카드의 잔상 (없으면 null)</summary>
@@ -66,7 +69,10 @@ namespace Game.UI
             panel.SetActive(true);
             // 카드가 차례로 튀어나온다. 카드 중에는 게임 시간이 멈춰 있어 실시간 기준 (입력 잠금 0.2초와 비슷한 길이)
             for (int i = 0; i < cards.Count && i < slots.Length; i++)
-                UiTween.PopIn(slots[i].transform, popFrom, popSeconds, i * popStagger);
+            {
+                int index = i;
+                UiTween.PopIn(slots[i].transform, popFrom, popSeconds, i * popStagger).OnStart(() => CardAppeared?.Invoke(index));
+            }
         }
 
         // 흐름은 고르는 즉시 다음 카드 / Play로 넘어가므로(로직 지연 없음), 고른 카드의 잔상 사본을 화면 위에 남겨 커졌다 흩어지게 한다.

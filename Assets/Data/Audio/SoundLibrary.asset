@@ -1,0 +1,337 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d3392ac4327ff48b0a42d4b7665c3d, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Game.Runtime::Game.Audio.SoundLibrary
+  sfxVolume: 1
+  bgmVolume: 0.5
+  maxVoices: 24
+  risingStepSemitones: 1
+  risingMaxSemitones: 12
+  risingResetSeconds: 0.5
+  normalBgm: {fileID: 0}
+  bossBgm: {fileID: 0}
+  bgmCrossfadeSeconds: 1
+  bgmFadeOutSeconds: 1
+  entries:
+  - id: 1
+    clip: {fileID: 8300000, guid: e16aeecb57ef5be4b80ea6f60d21e222, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0.04
+    minInterval: 0.05
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 2
+    clip: {fileID: 8300000, guid: 02d60ed319a013745980d64a684de6bf, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0.04
+    minInterval: 0.05
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 3
+    clip: {fileID: 8300000, guid: f8fec2ea7bf846b4092aca58198f6e14, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 4
+    clip: {fileID: 8300000, guid: f366d8eb92e927945b862bdd7470e324, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 5
+    clip: {fileID: 8300000, guid: 891157a6942a2d54ebc73011f859383e, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 6
+    clip: {fileID: 8300000, guid: 757ef98ff4eb5eb45a119bc074b8fdfc, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 7
+    clip: {fileID: 8300000, guid: a4a5d9a21d5b40a44ac890e84ba67f5d, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 8
+    clip: {fileID: 8300000, guid: ebd1822f4b21ea54faf9c90f6f7cc1ec, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 9
+    clip: {fileID: 8300000, guid: 56883bb1c89747f429f0f88e147ac43a, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 10
+    clip: {fileID: 8300000, guid: 64640b2cc03019645add6fd7e34086ef, type: 3}
+    category: 0
+    volume: 0.8
+    pitchJitter: 0.06
+    minInterval: 0.05
+    maxConcurrent: 4
+    risingPitch: 0
+  - id: 11
+    clip: {fileID: 8300000, guid: ec5c3af0250f66945883fdeb08ffe15a, type: 3}
+    category: 0
+    volume: 0.9
+    pitchJitter: 0.06
+    minInterval: 0.06
+    maxConcurrent: 4
+    risingPitch: 0
+  - id: 12
+    clip: {fileID: 8300000, guid: 2257b68a4a2c70e4ebeaa62ed2e2c502, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0.04
+    minInterval: 0.25
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 13
+    clip: {fileID: 8300000, guid: 56cf2f76e0ba1bb46ae3d79b3e906d5d, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 14
+    clip: {fileID: 8300000, guid: 638451a7f1468c744bd5da13ac700480, type: 3}
+    category: 0
+    volume: 0.8
+    pitchJitter: 0.05
+    minInterval: 0.08
+    maxConcurrent: 3
+    risingPitch: 0
+  - id: 15
+    clip: {fileID: 8300000, guid: 32e5c71e417f0b5489fe66f9dc853590, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 16
+    clip: {fileID: 8300000, guid: 48b0040ba1df08447a0531e315d193b1, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 17
+    clip: {fileID: 8300000, guid: a3458b36e0c18174b864be4b04c23b44, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 18
+    clip: {fileID: 8300000, guid: 420f1bd8601a83e4988e25382ef6343c, type: 3}
+    category: 0
+    volume: 0.7
+    pitchJitter: 0
+    minInterval: 0.04
+    maxConcurrent: 0
+    risingPitch: 1
+  - id: 19
+    clip: {fileID: 8300000, guid: 7a3992e3a4732ee45bb366b21fd8777e, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 20
+    clip: {fileID: 8300000, guid: bedbdbb722ed7bf4f9d933af20c78530, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.02
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 21
+    clip: {fileID: 8300000, guid: db868259da1a95a42b312c17a61a09cc, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 22
+    clip: {fileID: 8300000, guid: 1dd25093ac8405648a93bd952a98ba39, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 23
+    clip: {fileID: 8300000, guid: 42f6a5b2ec05220498c0fabcf562dd27, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 24
+    clip: {fileID: 8300000, guid: 6215dae5284c6d246a105c2f549494a7, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.03
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 25
+    clip: {fileID: 8300000, guid: 513f67d75d782884f8eb0f13bafea557, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 26
+    clip: {fileID: 8300000, guid: bfc04884d724cff47be42bf93b471678, type: 3}
+    category: 1
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 27
+    clip: {fileID: 8300000, guid: 920f1c18c342fa542a5ceb9799064344, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 28
+    clip: {fileID: 8300000, guid: 2efa3d41259a56f4fb9748708ece964c, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 29
+    clip: {fileID: 8300000, guid: 72d1c64ca0c643941a22570ed8a5ede2, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 30
+    clip: {fileID: 8300000, guid: 404f79de55ad5674cbb087a03323c2b1, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0.1
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 31
+    clip: {fileID: 8300000, guid: d9cea0ceb587ba147b0bce82f70f1de4, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 32
+    clip: {fileID: 8300000, guid: 31862b7657032214cb1919630f0eabea, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 33
+    clip: {fileID: 8300000, guid: af4e6e24775914a478e1602d6e05b481, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 34
+    clip: {fileID: 8300000, guid: b874601464b721f4f82ff43ce1008258, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 35
+    clip: {fileID: 8300000, guid: 5906fb5d8d800694e9aefb827e64c80b, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 36
+    clip: {fileID: 8300000, guid: f8b18044e7cabf94285db0ecffdcca5b, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 37
+    clip: {fileID: 8300000, guid: e1b94230b2688884da9c96b28936e7a7, type: 3}
+    category: 0
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 38
+    clip: {fileID: 8300000, guid: 8ad795d85246db3408dc09ef7d59873c, type: 3}
+    category: 2
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0
+  - id: 39
+    clip: {fileID: 8300000, guid: 2dd2c32f850502b489d213ce3ddff397, type: 3}
+    category: 2
+    volume: 1
+    pitchJitter: 0
+    minInterval: 0
+    maxConcurrent: 0
+    risingPitch: 0

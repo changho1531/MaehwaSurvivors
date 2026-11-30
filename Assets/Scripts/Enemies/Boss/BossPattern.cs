@@ -66,6 +66,14 @@ namespace Game.Enemies.Boss
             if (PlayerHealth != null && amount > 0f)
                 PlayerHealth.TakeDamage(amount);
         }
+
+        /// <summary>패턴이 경고를 끝내고 실제로 때리기 시작한 순간. BossBehaviour가 바깥(사운드 등)에 전달한다.</summary>
+        public event System.Action<BossPattern> Executed;
+        /// <summary>패턴의 "움직이는 동작"이 끝난 순간 (혈풍선은 회전이 멈출 때, 나머지는 패턴 끝).</summary>
+        public event System.Action<BossPattern> ActionEnded;
+
+        internal void NotifyExecuted(BossPattern pattern) => Executed?.Invoke(pattern);
+        internal void NotifyActionEnded(BossPattern pattern) => ActionEnded?.Invoke(pattern);
     }
 
     /// <summary>
@@ -91,8 +99,11 @@ namespace Game.Enemies.Boss
 
         public bool CanUse(int phase, float distance) => IsReady && Data.IsAllowed(phase, distance);
 
+        bool actionRunning;
+
         public void Begin(BossContext ctx)
         {
+            actionRunning = false;
             InWarning = true;
             warningRemaining = Data.warningSeconds;
             ctx.Stop();
@@ -115,6 +126,8 @@ namespace Game.Enemies.Boss
                 ctx.Telegraph.Hide();
                 ctx.Art.ResetPose();
                 OnExecuteStart(ctx);
+                actionRunning = true;
+                ctx.NotifyExecuted(this); // 패턴마다 따로 알리지 않고 공통 루프가 알린다 → 새 패턴도 자동으로 소리 · 연출을 붙일 수 있다
                 dt = 0f; // 실행은 다음 스텝부터 시간을 쓴다
             }
 
@@ -132,8 +145,21 @@ namespace Game.Enemies.Boss
             Finish(ctx);
         }
 
+        /// <summary>
+        /// 움직이는 동작이 패턴보다 먼저 끝날 때 하위 클래스가 부른다 (혈풍선: 회전 → 어지러움). 한 번만 알린다.
+        /// 부르지 않으면 패턴이 끝날 때(중단 포함) 자동으로 알린다.
+        /// </summary>
+        protected void EndAction(BossContext ctx)
+        {
+            if (!actionRunning)
+                return;
+            actionRunning = false;
+            ctx.NotifyActionEnded(this);
+        }
+
         void Finish(BossContext ctx)
         {
+            EndAction(ctx);
             ctx.Stop();
             ctx.Telegraph.Hide();
             ctx.Art.ResetPose();
