@@ -6,13 +6,13 @@ using UnityEngine;
 namespace Game.Enemies
 {
     /// <summary>
-    /// 모든 적의 공통 부분: HP, 피격, 사망·Killed 이벤트, 풀 반환, 접촉 데미지 (설계서 8-A절 적 행동 분리).
+    /// [패턴: Observer + 오브젝트 풀] 모든 적의 공통 부분: HP, 피격, 사망·Killed 이벤트, 풀 반환, 접촉 데미지 (설계서 8-A절 적 행동 분리).
     /// 이동·공격은 같은 오브젝트의 EnemyBehaviour(근거리 = 추적, 궁수 = 사거리 유지 + 사격)에 맡긴다.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class Enemy : MonoBehaviour
     {
-        /// <summary>적이 처치될 때 발행. 처치 수·XP 드롭 등은 이 이벤트를 구독해 붙인다.</summary>
+        /// <summary>적이 처치될 때 발행. 처치 수·XP 드롭·사운드 등은 이 이벤트를 구독해 붙인다 — Enemy는 누가 듣는지 모른다 (Observer).</summary>
         public static event Action<Enemy> Killed;
 
         /// <summary>(실제로 깎인 양) — 보스 HP 바 · 보스전 측정용</summary>

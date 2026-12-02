@@ -4,7 +4,8 @@ using UnityEngine.SceneManagement;
 namespace Game.Core
 {
     /// <summary>
-    /// 씬을 넘어 유지되는 게임 흐름 관리자. FSM을 소유하고, 상태 전이에 맞춰 씬을 이동한다.
+    /// [패턴: 단일 진입점(싱글톤) + Observer] 씬을 넘어 유지되는 게임 흐름 관리자. FSM을 소유하고, 상태 전이에 맞춰 씬을 이동한다.
+    /// 상태가 바뀌면 FSM의 StateChanged 이벤트를 구독한 시스템들(UI · 사운드 · 대사)이 각자 반응한다 — 매니저는 그들을 모른다.
     /// 만드는 곳은 씬 진입점(GameBootstrap) 하나뿐이고, 다른 코드는 Current로 읽기만 한다 — 어느 씬에서 플레이를 시작해도 진입점이 만든다.
     /// </summary>
     public class GameManager : MonoBehaviour
@@ -79,7 +80,9 @@ namespace Game.Core
             // Pause·LevelUp 등에서 게임 시간을 멈춘다. 각 시스템은 상태를 몰라도 deltaTime만으로 정지된다.
             Time.timeScale = TimeScalePolicy.For(next);
 
-            if (next == GameState.Play && previous is GameState.Title or GameState.GameOver or GameState.GameClear)
+            // 새 판 시작(타이틀 · 결과 화면 → Play)만 씬을 새로 읽는다. Pause/LevelUp → Play는 같은 씬에서 이어서
+            bool startsNewRun = previous is GameState.Title or GameState.GameOver or GameState.GameClear;
+            if (next == GameState.Play && startsNewRun)
                 SceneManager.LoadScene(SceneNames.InGame);
             else if (next == GameState.Title)
                 SceneManager.LoadScene(SceneNames.Title);

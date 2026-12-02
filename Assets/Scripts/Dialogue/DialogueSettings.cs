@@ -5,25 +5,28 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    /// <summary>AI 캐릭터 대사 설정 (설계서 13절). 모든 수치는 ※ 예시값이며 에셋에서 조정한다.</summary>
+    /// <summary>
+    /// AI 캐릭터 대사 설정 (ScriptableObject 데이터). 수치를 코드가 아니라 에셋에 두어 인스펙터에서 바로 조정한다.
+    /// 모든 수치는 ※ 예시값.
+    /// </summary>
     [CreateAssetMenu(menuName = "Game/Dialogue Settings", fileName = "DialogueSettings")]
     public class DialogueSettings : ScriptableObject
     {
-        [Tooltip("끄면 감지도 요청도 하지 않는다 (규칙 9). 게임 동작은 같다")]
+        [Tooltip("끄면 감지도 요청도 하지 않는다. 게임 동작은 같다")]
         public bool enabled = true;
         public string serverUrl = "http://localhost:8080/dialogue/line";
 
         [Header("요청 규칙 (실시간 기준)")]
-        [Tooltip("마지막 대사가 뜬 뒤 이 시간 안에 생긴 상황은 버린다 (규칙 1)")]
+        [Tooltip("마지막 대사가 뜬 뒤 이 시간 안에 생긴 상황은 버린다 (시끄러움 · Groq 한도 방지)")]
         [Min(0f)] public float minIntervalSeconds = 20f;
-        [Tooltip("넘으면 요청 취소, 대사 없음 (규칙 4). UnityWebRequest는 초 단위라 올림")]
+        [Tooltip("넘으면 요청 취소, 대사 없음 (늦게 온 대사는 상황이 지나가 어색). UnityWebRequest는 초 단위라 올림")]
         [Min(1f)] public float timeoutSeconds = 3f;
-        [Tooltip("연속 이 횟수만큼 실패하면 (규칙 8)")]
+        [Tooltip("연속 이 횟수만큼 실패하면")]
         [Min(1)] public int failuresBeforePause = 3;
-        [Tooltip("이 시간 동안 요청하지 않는다 (규칙 8)")]
+        [Tooltip("이 시간 동안 요청하지 않는다 (꺼진 서버를 계속 두드리지 않기)")]
         [Min(0f)] public float pauseSeconds = 60f;
 
-        [Header("말풍선 표시 시간 = 기본 + 글자당, 최소~최대 (게임 시간, 규칙 5)")]
+        [Header("말풍선 표시 시간 = 기본 + 글자당, 최소~최대 (게임 시간 — 일시정지 중엔 멈춤)")]
         [Min(0f)] public float bubbleBaseSeconds = 1.5f;
         [Min(0f)] public float bubbleSecondsPerChar = 0.08f;
         [Min(0f)] public float bubbleMinSeconds = 2f;
@@ -50,7 +53,7 @@ namespace Game.Dialogue
             public string label;
         }
 
-        /// <summary>글자 수에 비례한 말풍선 표시 시간 (규칙 5). 짧은 말은 빨리, 긴 말은 읽을 시간을 준다.</summary>
+        /// <summary>글자 수에 비례한 말풍선 표시 시간. 짧은 말은 빨리, 긴 말은 읽을 시간을 준다.</summary>
         public float BubbleSeconds(int charCount) =>
             Mathf.Clamp(bubbleBaseSeconds + bubbleSecondsPerChar * charCount, bubbleMinSeconds, bubbleMaxSeconds);
     }

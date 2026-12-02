@@ -22,7 +22,7 @@ namespace Game.Progression
     }
 
     /// <summary>
-    /// 레벨업 → LevelUp 상태 → 카드 선택 → Play 복귀 흐름 (설계서 6절, 6-A절 규칙 5~7).
+    /// [FSM + 이벤트] 레벨업 → LevelUp 상태 → 카드 선택 → Play 복귀 흐름 (설계서 6절, 6-A절 규칙 5~7).
     /// 대기 중인 레벨업이 남아 있으면 Play로 나가지 않고 LevelUp 상태에서 다음 카드를 바로 뽑는다.
     /// 카드가 뜰 때마다 실시간 기준으로 잠깐 선택을 막아, 연타로 다음 카드를 잘못 고르는 것을 방지한다.
     /// 화면 표시는 카드 UI가 CardsShown/ChoiceClosed 이벤트를 구독해 처리한다 (흐름과 UI 분리).

@@ -58,8 +58,15 @@ namespace Game.Weapons
 
         void Awake()
         {
-            bool hasFrames = fillFrames != null && fillFrames.Length > 0;
-            fill = CreateRenderer("Fill", hasFrames ? fillFrames[0] : fillSprite != null ? fillSprite : ProceduralCircle.Disk, sortingOrder);
+            // 채움 그림 우선순위: 애니메이션 프레임 → 단일 그림 → 코드로 만든 원
+            Sprite fillStart;
+            if (fillFrames != null && fillFrames.Length > 0)
+                fillStart = fillFrames[0];
+            else if (fillSprite != null)
+                fillStart = fillSprite;
+            else
+                fillStart = ProceduralCircle.Disk;
+            fill = CreateRenderer("Fill", fillStart, sortingOrder);
             if (fillMaterial != null)
                 fill.sharedMaterial = fillMaterial;
             ring = CreateRenderer("Ring", ringSprite != null ? ringSprite : ProceduralCircle.Ring, sortingOrder);

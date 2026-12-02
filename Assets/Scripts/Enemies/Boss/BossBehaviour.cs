@@ -190,10 +190,17 @@ namespace Game.Enemies.Boss
             if (!ScreenCheck.IsVisible(Body.position))
                 return;
 
-            var next = requested
-                ?? (forceOpening && opening != null
-                    ? opening // 2페이즈 첫 패턴은 거리와 상관없이 지면 강타 (페이즈가 바뀐 걸 바로 보여 줌)
-                    : BossPatternSelector.Choose(patterns, ctx.Phase, ctx.Distance, last, FixedRoll >= 0f ? FixedRoll : UnityEngine.Random.value, buffer));
+            // 다음 패턴 고르기: ① 직접 요청된 패턴(디버그) ② 2페이즈 첫 패턴 ③ 거리 · 페이즈 기준 무작위
+            BossPattern next;
+            if (requested != null)
+                next = requested;
+            else if (forceOpening && opening != null)
+                next = opening; // 2페이즈 첫 패턴은 거리와 상관없이 지면 강타 (페이즈가 바뀐 걸 바로 보여 줌)
+            else
+            {
+                float roll = FixedRoll >= 0f ? FixedRoll : UnityEngine.Random.value; // 테스트는 FixedRoll로 결과를 고정
+                next = BossPatternSelector.Choose(patterns, ctx.Phase, ctx.Distance, last, roll, buffer);
+            }
             if (next == null)
                 return;
             if (next == requested)

@@ -79,8 +79,27 @@ namespace Game.UI
 
         void Show(bool cleared)
         {
+            // 결과 세 가지: 게임 오버 / 조기 소환 클리어 / 일반 클리어 → 제목 · 색 · 시간 문구가 다르다
             bool early = cleared && stats.BossSummonedEarly;
-            var style = !cleared ? gameOverStyle : early ? earlyClearStyle : gameClearStyle;
+            string elapsed = RunStats.Format(stats.Elapsed);
+            ResultStyle style;
+            string timeLine;
+            if (!cleared)
+            {
+                style = gameOverStyle;
+                timeLine = $"생존 시간  {elapsed}";
+            }
+            else if (early)
+            {
+                style = earlyClearStyle;
+                timeLine = $"클리어 시간  {elapsed}   (보스 소환 {RunStats.Format(stats.BossSummonedAt)})";
+            }
+            else
+            {
+                style = gameClearStyle;
+                timeLine = $"클리어 시간  {elapsed}";
+            }
+
             if (headerText != null)
             {
                 headerText.text = style.title;
@@ -89,9 +108,7 @@ namespace Game.UI
             if (background != null)
                 background.color = style.backgroundColor;
 
-            timeText.text = !cleared ? $"생존 시간  {RunStats.Format(stats.Elapsed)}"
-                : early ? $"클리어 시간  {RunStats.Format(stats.Elapsed)}   (보스 소환 {RunStats.Format(stats.BossSummonedAt)})"
-                : $"클리어 시간  {RunStats.Format(stats.Elapsed)}";
+            timeText.text = timeLine;
             killsText.text = $"처치 수  {stats.Kills}";
             fadeElapsed = 0f;
             group.alpha = 0f;

@@ -20,7 +20,14 @@ namespace Game.Weapons
         [Min(0)] public int prewarmCount = 10;
 
         public float GetProjectileSpeed(int level) => Mathf.Max(0.1f, LevelTable.Get(projectileSpeedPerLevel, level));
-        public int GetPierce(int level) => piercePerLevel == null || piercePerLevel.Length == 0 ? 0 : piercePerLevel[Mathf.Clamp(level - 1, 0, piercePerLevel.Length - 1)];
+        // 관통 수는 정수표라 LevelTable(float)을 못 쓰고 같은 규칙(짧으면 마지막 값)을 직접 적용한다
+        public int GetPierce(int level)
+        {
+            if (piercePerLevel == null || piercePerLevel.Length == 0)
+                return 0;
+            int index = Mathf.Clamp(level - 1, 0, piercePerLevel.Length - 1);
+            return piercePerLevel[index];
+        }
 
         // 즉발형이라 쿨타임 0이면 매 프레임 발사되는 사고가 난다
         public override float GetCooldown(int level) => Mathf.Max(0.05f, base.GetCooldown(level));

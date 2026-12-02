@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Weapons
 {
     /// <summary>
-    /// 모든 무기 데이터의 공통 베이스 (설계서 7절). 무기 유형별 수치는 하위 클래스(ProjectileWeaponData 등)에 둔다.
+    /// [데이터 기반 설계: ScriptableObject] 모든 무기 데이터의 공통 베이스 (설계서 7절). 무기 유형별 수치는 하위 클래스(ProjectileWeaponData 등)에 둔다.
     /// 수치는 증가율 공식이 아니라 레벨별 수치표(배열)로 둔다 — 인스펙터에서 칸 하나만 고치면 된다. 모든 값은 ※ 예시값.
     /// 최대 레벨도 에셋 값이므로 중간고사(Lv5)·최종(Lv3) 빌드 전환에 코드 수정이 필요 없다.
     /// </summary>
@@ -26,9 +26,17 @@ namespace Game.Weapons
         [Tooltip("[0] = Lv1. 공격이 끝난 뒤부터 세는 쿨타임(초)")]
         public float[] cooldownPerLevel = { 1f };
 
-        public string SlotLetter =>
-            !string.IsNullOrWhiteSpace(slotLetter) ? slotLetter.Trim() :
-            string.IsNullOrEmpty(displayName) ? "?" : displayName.Substring(0, 1);
+        public string SlotLetter
+        {
+            get
+            {
+                if (!string.IsNullOrWhiteSpace(slotLetter))
+                    return slotLetter.Trim();
+                if (string.IsNullOrEmpty(displayName))
+                    return "?";
+                return displayName.Substring(0, 1);
+            }
+        }
 
         public float GetDamage(int level) => LevelTable.Get(damagePerLevel, level);
         // 쿨타임 0 = 공격이 끝나자마자 다음 공격 (화산십이검 최대 레벨 연속 발동, 7절 규칙 6).

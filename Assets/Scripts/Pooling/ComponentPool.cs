@@ -4,7 +4,9 @@ using UnityEngine;
 namespace Game.Pooling
 {
     /// <summary>
-    /// 프리팹 기반 오브젝트 풀. 비활성 오브젝트가 있으면 재사용하고, 없으면 새로 만들어 풀에 등록한다.
+    /// [패턴: Object Pool] 프리팹 기반 오브젝트 풀. 비활성 오브젝트가 있으면 재사용하고, 없으면 새로 만들어 풀에 등록한다.
+    /// 왜: 적 · 투사체 · 경험치 구슬은 초당 수십 개씩 생기고 사라진다. 매번 Instantiate/Destroy 하면 GC(가비지 수집) 때문에 프레임이 튄다
+    /// → 끄고(SetActive false) 보관했다가 다시 켜서 쓴다. TotalCreated로 "재사용되면 새로 안 만든다"를 테스트한다.
     /// maxActive가 0보다 크면 동시 활성 수를 그 값으로 제한한다.
     /// </summary>
     public class ComponentPool<T> where T : Component

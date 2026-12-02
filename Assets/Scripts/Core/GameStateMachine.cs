@@ -4,7 +4,10 @@ using System.Collections.Generic;
 namespace Game.Core
 {
     /// <summary>
-    /// 게임 흐름 FSM. 허용된 전이만 통과시키고, 전이가 일어나면 StateChanged 이벤트로 알린다.
+    /// [패턴: State Machine(FSM)] 게임 흐름 Title / Play / Pause / LevelUp / GameOver / GameClear.
+    /// 허용된 전이만 통과시키고(아래 Transitions 표), 전이가 일어나면 StateChanged 이벤트로 알린다.
+    /// 왜: bool 플래그 여러 개(isPaused, isLevelUp…)로 관리하면 "일시정지 중 레벨업" 같은 잘못된 조합이 생긴다 → 상태를 하나로, 전이를 표로 제한.
+    /// MonoBehaviour가 아닌 순수 C# 클래스라 EditMode 테스트로 전이표를 바로 검증한다.
     /// 전이 규칙은 설계서 4절을 그대로 옮긴 표이며, 상태별 실제 동작(씬 이동 등)은 구독자가 담당한다.
     /// Pause는 진입 전 상태(Play 또는 LevelUp)를 기억하고, 재개하면 그 상태로만 돌아간다 (7-C절).
     /// → 카드 선택 중에 멈춰도 재개하면 카드 선택이 이어지고, Play에서 멈췄는데 LevelUp으로 빠지는 일은 구조적으로 막힌다.

@@ -163,9 +163,18 @@ namespace Game.Enemies.Boss
             {
                 if (Boss == null)
                     return null;
-                float seconds = IsDefeated ? fightSeconds : (stats != null ? stats.Elapsed : Time.time) - fightStartedAt;
+                float seconds;
+                if (IsDefeated)
+                    seconds = fightSeconds;
+                else
+                {
+                    float now = stats != null ? stats.Elapsed : Time.time;
+                    seconds = now - fightStartedAt;
+                }
+
                 float dps = seconds > 0f ? damageDealt / seconds : 0f;
-                return $"[보스 측정] {(IsDefeated ? "처치" : "미처치")}  전투 {seconds:0.0}초  준 데미지 {damageDealt:0}  초당 {dps:0.0}  (최대 HP {Boss.Data.maxHp:0})";
+                string result = IsDefeated ? "처치" : "미처치";
+                return $"[보스 측정] {result}  전투 {seconds:0.0}초  준 데미지 {damageDealt:0}  초당 {dps:0.0}  (최대 HP {Boss.Data.maxHp:0})";
             }
         }
     }

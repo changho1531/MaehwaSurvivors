@@ -74,7 +74,16 @@ namespace Game.Enemies
         WaveTable.Settings Settings => waves != null ? waves.CurrentSettings : null;
         public int CurrentGroupSize => Settings != null ? Mathf.Max(1, Settings.groupSize) : 1;
         public Transform Target => target;
-        public float MinSpawnRadius => viewCamera != null && viewCamera.orthographic ? HalfViewDiagonal(viewCamera) + spawnMargin : fallbackSpawnRadius;
+        /// <summary>화면 대각선 절반 + 여유 = 화면 밖에서만 스폰되는 최소 거리. 카메라가 없으면 고정값.</summary>
+        public float MinSpawnRadius
+        {
+            get
+            {
+                if (viewCamera == null || !viewCamera.orthographic)
+                    return fallbackSpawnRadius;
+                return HalfViewDiagonal(viewCamera) + spawnMargin;
+            }
+        }
         public float MaxSpawnRadius => MinSpawnRadius + ringThickness;
 
         public int CountActive

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Game.Audio
 {
     /// <summary>
-    /// 사운드 연결부 공통 (설계서 7-L 구조). 기존 이벤트를 구독해 Play만 부른다 — 대사 감지기(DialogueTrigger)와 같은 방식.
+    /// [패턴: Observer] 사운드 연결부 공통 (설계서 7-L 구조). 기존 이벤트를 구독해 Play만 부른다 — 대사 감지기(DialogueTrigger)와 같은 방식.
     /// 연결부는 기능별로 나뉘어 있어, 새 무기 · 적의 소리는 연결부 클래스 하나를 추가하면 되고 기존 코드는 고치지 않는다 (OCP).
     /// AudioManager가 없으면(사운드 없는 테스트 씬 등) 아무 일도 하지 않는다.
     /// </summary>

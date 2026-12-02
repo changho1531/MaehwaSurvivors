@@ -44,9 +44,18 @@ namespace Game.Weapons
             return null;
         }
 
-        public int GetLevel(WeaponData data) => Find(data) is { } weapon ? weapon.Level : 0;
+        /// <summary>보유 레벨. 없으면 0.</summary>
+        public int GetLevel(WeaponData data)
+        {
+            var weapon = Find(data);
+            return weapon != null ? weapon.Level : 0;
+        }
 
-        public bool IsMaxed(WeaponData data) => Find(data) is { } weapon && weapon.Level >= data.maxLevel;
+        public bool IsMaxed(WeaponData data)
+        {
+            var weapon = Find(data);
+            return weapon != null && weapon.Level >= data.maxLevel;
+        }
 
         public bool Acquire(WeaponData data)
         {

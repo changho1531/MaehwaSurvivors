@@ -28,8 +28,15 @@ namespace Game.Enemies
         /// <summary>[보스 소환] 버튼 표시 조건: 조기 소환 가능 시각 이후 + 아직 보스 단계 전</summary>
         public bool CanSummonEarly => table != null && !IsBossPhase && Elapsed >= table.earlySummonSeconds;
 
-        public WaveTable.Settings CurrentSettings =>
-            table == null ? null : IsBossPhase ? table.bossPhase : table.GetSettings(CurrentWave);
+        public WaveTable.Settings CurrentSettings
+        {
+            get
+            {
+                if (table == null)
+                    return null;
+                return IsBossPhase ? table.bossPhase : table.GetSettings(CurrentWave);
+            }
+        }
 
         void Update()
         {
