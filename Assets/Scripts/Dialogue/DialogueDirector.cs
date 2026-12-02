@@ -62,6 +62,14 @@ namespace Game.Dialogue
         /// <summary>마지막으로 보낸 요청 (테스트 · 디버그용)</summary>
         public DialogueRequest LastRequest { get; private set; }
 
+        /// <summary>마지막 응답: 성공이면 LastLine, 실패면 LastError (개발자 모드 시연 창에 표시)</summary>
+        public string LastLine { get; private set; }
+        public string LastError { get; private set; }
+
+        /// <summary>지금 상황을 알리면 받아들여지는지 / 서버 응답을 기다리는 중인지 (시연 창 상태 표시)</summary>
+        public bool CanRequestNow => IsOn && gate != null && gate.CanRequest(Now);
+        public bool WaitingForReply => gate != null && gate.InFlight;
+
         // 간격 · 자동 중지는 Groq 호출 수를 줄이려는 것이라 일시정지와 상관없는 실제 시간으로 잰다
         static float Now => Time.unscaledTime;
 
@@ -144,10 +152,13 @@ namespace Game.Dialogue
             if (!result.Success)
             {
                 gate.OnFailed(Now); // 연속 실패가 쌓이면 잠시 요청을 멈춘다
+                LastError = result.Error;
                 Warn(result.Error);
                 return;
             }
 
+            LastLine = result.Line;
+            LastError = null;
             gate.OnShown(Now); // 다음 대사까지 최소 간격은 이때부터 잰다
             if (bubble != null)
                 bubble.Show(result.Line, settings.BubbleSeconds(result.Line.Length));

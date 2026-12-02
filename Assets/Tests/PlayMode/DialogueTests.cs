@@ -86,6 +86,7 @@ namespace Game.Tests.PlayMode
 
             Assert.IsTrue(director.Bubble.IsShowing);
             Assert.AreEqual("흡, 침착하자.", director.Bubble.CurrentLine);
+            Assert.AreEqual("흡, 침착하자.", director.LastLine, "시연 창에 보여 줄 마지막 응답");
             Assert.AreEqual(director.Bubble.transform.parent, scene.Player.transform, "말풍선은 주인공 자식 (따라다님)");
         }
 
@@ -118,6 +119,7 @@ namespace Game.Tests.PlayMode
             LogAssert.ignoreFailingMessages = false;
             Assert.AreEqual("LOW_HP", fake.Requests[^1].situation);
             Assert.IsFalse(director.Bubble.IsShowing, "실패하면 화면에 아무것도 없다 (규칙 7)");
+            Assert.AreEqual("연결 실패 (테스트)", director.LastError, "실패 이유는 시연 창에서 볼 수 있다");
         }
 
         [UnityTest]
