@@ -4,6 +4,7 @@ using Game.Enemies;
 using Game.Enemies.Boss;
 using Game.UI;
 using UnityEditor;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 
 namespace Game.Editor
@@ -44,7 +45,7 @@ namespace Game.Editor
             scroll = EditorGUILayout.BeginScrollView(scroll);
             using (new EditorGUI.DisabledScope(!playing))
             {
-                DrawDialogueDemo();
+                DrawDialogueDemo(keys);
                 EditorGUILayout.Space();
                 DrawPlayer(keys);
                 EditorGUILayout.Space();
@@ -54,7 +55,7 @@ namespace Game.Editor
         }
 
         // ───────── AI 대사 시연 ─────────
-        // 버튼은 감지기와 같은 입구(DialogueDirector.Report)로 상황을 넣는다 → 문지기 · 우선순위 · 서버 · 말풍선 흐름이 실제와 똑같다.
+        // 버튼이 게임 안에 그 상황을 실제로 만들고, 감지기가 평소처럼 알아챈다 → 감지 · 문지기 · 우선순위 · 서버 · 말풍선 흐름이 실제와 똑같다.
         // 시연 모드는 "20초 간격"만 줄인 설정 복사본을 쓴다 (원본 에셋은 그대로).
 
         const float DemoIntervalSeconds = 3f;
@@ -63,7 +64,7 @@ namespace Game.Editor
         static DialogueSettings originalSettings;
         static DialogueSettings demoSettings;
 
-        static void DrawDialogueDemo()
+        static void DrawDialogueDemo(DebugKeys keys)
         {
             EditorGUILayout.LabelField("AI 대사 시연", EditorStyles.boldLabel);
             var director = FindFirstObjectByType<DialogueDirector>();
@@ -79,8 +80,8 @@ namespace Game.Editor
             EditorGUILayout.LabelField("서버", director.Settings.serverUrl);
             EditorGUILayout.LabelField("상태", StatusText(director));
 
-            EditorGUILayout.LabelField("상황 보내기 (실제 감지와 같은 입구 → 같은 흐름)");
-            DrawSituationButtons(director);
+            EditorGUILayout.LabelField("상황 만들기 (게임 안에 실제로 만들면 감지기가 알아채 대사)");
+            DrawSituationButtons(director, keys);
 
             if (GUILayout.Button("요청 규칙 초기화 (간격 · 자동 중지 해제)"))
                 director.Configure(director.Settings);
@@ -119,11 +120,78 @@ namespace Game.Editor
             return "간격 · 자동 중지 대기 중 (보낸 상황은 버려짐)";
         }
 
-        static void DrawSituationButtons(DialogueDirector director)
+        // 버튼마다 "그 상황을 게임 안에 실제로 만든다" → 감지기가 평소처럼 알아채서 대사가 나온다 (흐름 ①부터 전부 실제).
+        // 게임을 바꾸는 방법은 모두 기존 공개 진입점(스포너 · 웨이브 · 인벤토리 · 레벨업)만 쓴다.
+        static void DrawSituationButtons(DialogueDirector director, DebugKeys keys)
         {
+            var settings = director.Settings;
+            var inventory = director.Inventory;
+            var waves = director.Waves;
+            var spawner = FindFirstObjectByType<EnemySpawner>();
+            bool allMaxed = inventory != null && inventory.AllMaxed;
+
+            if (GUILayout.Button("게임 시작  (RUN_START) — 새 판으로 다시 시작"))
+                SceneManager.LoadScene(SceneNames.InGame); // 판이 바뀌면 RunId도 새로 → 서버 대화 기억도 새로
+
+            if (GUILayout.Button("무공 선택  (SKILL_PICKED) — 레벨업 → 카드를 고르면 대사"))
+                keys.LevelUpNow();
+
+            using (new EditorGUI.DisabledScope(inventory == null || allMaxed))
+            {
+                if (GUILayout.Button("무공 최대 레벨  (SKILL_MAXED) — 무공 하나를 최대 레벨로"))
+                    MaxOneWeapon(inventory);
+                if (GUILayout.Button("모든 무공 최대 레벨  (ALL_MAXED) — 전부 획득 · 최대 (한 판 1회)"))
+                    MaxAllWeapons(inventory);
+            }
+
+            using (new EditorGUI.DisabledScope(spawner == null))
+            {
+                foreach (var elite in settings.elites)
+                    if (GUILayout.Button($"강적 첫 조우: {elite.label}  (ELITE_SEEN) — 화면 안에 등장 (종류마다 한 판 1회)"))
+                        ShowElite(elite, spawner, waves, director);
+
+                if (GUILayout.Button($"적에게 압도됨  (OVERWHELMED) — 화면에 적 {settings.overwhelmedCount}마리 이상, {settings.overwhelmedSeconds:0}초 버티면 대사 (무적 켬)"))
+                {
+                    MakeInvincible(keys, director);
+                    SpawnAround(spawner, director, settings.overwhelmedCount + 15, 3f, OnScreenRadius());
+                }
+                if (GUILayout.Button($"포위당함  (SURROUNDED) — 몸에 적 {settings.surroundedCount}마리 이상 붙임 (무적 켬)"))
+                {
+                    MakeInvincible(keys, director);
+                    SpawnAround(spawner, director, settings.surroundedCount + 2, 0f, settings.contactDistance * 0.5f);
+                }
+            }
+
+            using (new EditorGUI.DisabledScope(waves == null || waves.Table == null || waves.IsBossPhase))
+                if (GUILayout.Button("보스 조기 소환  (BOSS_SUMMONED) — 조기 소환 가능 시각으로 옮겨 [보스 소환]"))
+                    SummonBossEarly(waves);
+
+            // 체력 위험: 진짜로 체력을 깎는다 → 요청에 실제 체력(%)이 담긴다
+            var health = director.Health;
+            if (health != null)
+            {
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    if (GUILayout.Button($"체력 위험  (LOW_HP) — 체력 {settings.lowHpRatio * 100f - 5f:0}%로"))
+                        DropHpBelowThreshold(health, settings.lowHpRatio - 0.05f);
+                    if (GUILayout.Button("체력 회복", GUILayout.Width(80)))
+                        health.Heal(health.MaxHp); // 회복해야 체력 위험 감지가 다시 켜진다
+                }
+            }
+
+            // 예비: 게임 상황을 만들기 어려울 때 상황 코드만 바로 넣는다 (감지 ①만 건너뜀, 나머지 흐름은 같음)
+            showRawButtons = EditorGUILayout.Foldout(showRawButtons, "예비: 게임은 그대로 두고 상황 코드만 보내기");
+            if (showRawButtons)
+                DrawRawButtons(director);
+        }
+
+        static bool showRawButtons;
+
+        static void DrawRawButtons(DialogueDirector director)
+        {
+            var settings = director.Settings;
             var weapons = director.Inventory != null ? director.Inventory.Owned : null;
             var lastWeapon = weapons != null && weapons.Count > 0 ? weapons[weapons.Count - 1] : null;
-            var settings = director.Settings;
 
             // 우선순위 · detail 문구는 각 감지기(Triggers/*)가 보내는 것과 같게 맞춘다
             Send(director, "게임 시작", DialogueSituation.RUN_START, DialoguePriority.Low, null);
@@ -138,22 +206,94 @@ namespace Game.Editor
                 Send(director, $"강적 첫 조우: {elite.label}", DialogueSituation.ELITE_SEEN, DialoguePriority.High, elite.label);
             Send(director, "적에게 압도됨", DialogueSituation.OVERWHELMED, DialoguePriority.Mid, $"화면 안 적 {settings.overwhelmedCount}마리");
             Send(director, "포위당함", DialogueSituation.SURROUNDED, DialoguePriority.High, $"닿은 적 {settings.surroundedCount}마리");
-
             float elapsed = director.Waves != null ? director.Waves.Elapsed : 0f;
             Send(director, "보스 조기 소환", DialogueSituation.BOSS_SUMMONED, DialoguePriority.Low,
                 $"{(int)elapsed / 60}분 {(int)elapsed % 60}초에 조기 소환");
+        }
 
-            // 체력 위험은 요청에 실제 체력(%)이 담기므로 진짜로 체력을 깎아 LowHpTrigger가 감지하게 한다
-            var health = director.Health;
-            if (health == null)
-                return;
-            using (new EditorGUILayout.HorizontalScope())
+        // 아직 최대가 아닌 보유 무공 하나를 끝까지 강화. 다 최대면 새 무공 하나를 얻어서 강화한다
+        static void MaxOneWeapon(Game.Weapons.WeaponInventory inventory)
+        {
+            Game.Weapons.WeaponData target = null;
+            foreach (var weapon in inventory.Owned)
             {
-                if (GUILayout.Button($"체력 위험 (체력 {settings.lowHpRatio * 100f - 5f:0}%로 깎아 실제 감지)"))
-                    DropHpBelowThreshold(health, settings.lowHpRatio - 0.05f);
-                if (GUILayout.Button("체력 회복", GUILayout.Width(80)))
-                    health.Heal(health.MaxHp); // 회복해야 체력 위험 감지가 다시 켜진다
+                if (!inventory.IsMaxed(weapon.Data))
+                {
+                    target = weapon.Data;
+                    break;
+                }
             }
+            if (target == null && inventory.Catalog != null)
+            {
+                target = inventory.Catalog.weapons.Find(data => data != null && inventory.GetLevel(data) == 0);
+                inventory.Acquire(target);
+            }
+            if (target == null)
+                return;
+            while (inventory.Upgrade(target)) { } // 강화 이벤트가 매번 나가므로 감지기는 평소처럼 알아챈다
+        }
+
+        static void MaxAllWeapons(Game.Weapons.WeaponInventory inventory)
+        {
+            if (inventory.Catalog == null)
+                return;
+            foreach (var data in inventory.Catalog.weapons)
+            {
+                if (data == null)
+                    continue;
+                inventory.Acquire(data);
+                while (inventory.Upgrade(data)) { }
+            }
+        }
+
+        // 웨이브 표에 있는 강적(저주술사 등)은 주인공 옆 화면 안에 바로 낸다. 표에 없는 강적(보스)은 보스 등장 시각으로 건너뛴다
+        static void ShowElite(DialogueSettings.EliteEntry elite, EnemySpawner spawner, WaveDirector waves, DialogueDirector director)
+        {
+            var prefabs = new System.Collections.Generic.List<Enemy>();
+            if (waves != null && waves.Table != null)
+                waves.Table.CollectPrefabs(prefabs);
+            var prefab = prefabs.Find(p => p.Data == elite.data);
+
+            if (prefab != null)
+            {
+                Vector2 player = director.Health.transform.position;
+                spawner.SpawnNear(prefab, player + Vector2.right * 3f, 0f);
+            }
+            else if (waves != null && waves.Table != null && !waves.IsBossPhase)
+            {
+                waves.Advance(waves.Table.bossSeconds); // 10분 도달과 같은 흐름 → 보스가 걸어 들어와 화면에 보이면 감지
+            }
+        }
+
+        // center 둘레 minRadius~maxRadius 사이에 기본 적을 count마리. 적은 평소처럼 주인공을 쫓는다
+        static void SpawnAround(EnemySpawner spawner, DialogueDirector director, int count, float minRadius, float maxRadius)
+        {
+            Vector2 player = director.Health.transform.position;
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 offset = Random.insideUnitCircle.normalized * Random.Range(minRadius, maxRadius);
+                spawner.SpawnNear(spawner.BasePrefab, player + offset, 0f);
+            }
+        }
+
+        // 카메라 세로 절반보다 조금 안쪽 → 생긴 적이 모두 화면 안에 보인다
+        static float OnScreenRadius()
+        {
+            var cam = Camera.main;
+            return cam != null ? cam.orthographicSize * 0.85f : 4f;
+        }
+
+        // 적을 잔뜩 붙이는 시연 중에 죽어서 게임 오버가 되지 않도록 (F2와 같은 무적)
+        static void MakeInvincible(DebugKeys keys, DialogueDirector director)
+        {
+            if (director.Health != null && !director.Health.Invincible)
+                keys.ToggleInvincible();
+        }
+
+        static void SummonBossEarly(WaveDirector waves)
+        {
+            waves.Advance(Mathf.Max(waves.Elapsed, waves.Table.earlySummonSeconds)); // 조기 소환은 정해진 시각부터만 가능
+            waves.SummonBossEarly(); // [보스 소환] 버튼과 같은 진입점
         }
 
         static void Send(DialogueDirector director, string label, DialogueSituation situation, DialoguePriority priority, string detail)
