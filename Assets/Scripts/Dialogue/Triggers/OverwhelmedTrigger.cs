@@ -30,11 +30,10 @@ namespace Game.Dialogue
                 return;
             }
             heldFor += dt;
+            // 받아들여졌을 때만 "말했음"으로 — 쌓이는 동안 포위 대사가 먼저 나가 간격에 걸리면 영영 말하지 못했다.
+            // 압도된 상태가 이어지는 동안은 다음 기회(간격이 지난 뒤)에 다시 시도한다 (강적 첫 조우와 같은 방식)
             if (!raised && heldFor > Settings.overwhelmedSeconds)
-            {
-                raised = true;
-                Raise($"화면 안 적 {visible}마리");
-            }
+                raised = Raise($"화면 안 적 {visible}마리");
         }
     }
 }

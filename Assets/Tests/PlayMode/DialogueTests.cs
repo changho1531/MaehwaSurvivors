@@ -184,6 +184,30 @@ namespace Game.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator D8_Overwhelmed_WhileOtherPending_SaidLaterNotLost()
+        {
+            UseQuickSettings();
+            settings.overwhelmedCount = 3;
+            settings.overwhelmedSeconds = 0.1f;
+            fake.Reply = _ => null; // 응답 지연
+            health.TakeDamage(health.MaxHp * 0.75f);
+            yield return null;
+            Assert.AreEqual(1, fake.Pending.Count);
+
+            int before = fake.Requests.Count;
+            for (int i = 0; i < 3; i++)
+                scene.SpawnAt(new Vector2(3f, i - 1f), false); // 화면 안, 몸에는 안 닿게
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(before, fake.Requests.Count, "응답을 기다리는 동안은 요청 없음");
+
+            fake.Pending[0](DialogueResult.Ok("숨이 차오."));
+            yield return null;
+            yield return null;
+            Assert.AreEqual("OVERWHELMED", fake.Requests[^1].situation, "밀렸던 압도 대사는 상태가 이어지면 다음 기회에 말한다");
+            Game.Pooling.PrefabPools.ReleaseAll();
+        }
+
+        [UnityTest]
         public IEnumerator D6_Disabled_NoRequests()
         {
             UseQuickSettings();
