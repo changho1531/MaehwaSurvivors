@@ -17,7 +17,7 @@ namespace Game.UI
         [SerializeField, Min(8f)] float slotSize = 56f;
         [SerializeField, Min(0f)] float spacing = 6f;
         [SerializeField, Min(0f)] float flashSeconds = 0.3f;
-        [Tooltip("비우면 기본 글꼴")]
+        [Tooltip("비우면 공용 글꼴(UiFont)")]
         [SerializeField] Font font;
 
         readonly List<WeaponSlotView> views = new();
@@ -29,7 +29,7 @@ namespace Game.UI
         void Awake()
         {
             if (font == null)
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                font = UiFont.Body;
             for (int i = 0; i < slotCount; i++)
             {
                 var go = new GameObject($"Slot{i}", typeof(RectTransform));

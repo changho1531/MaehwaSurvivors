@@ -327,6 +327,7 @@ GameObject:
   - component: {fileID: 6448448720295536161}
   - component: {fileID: 3468558912413230607}
   - component: {fileID: 1353222891171191259}
+  - component: {fileID: 7100000000000000000}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -382,7 +383,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 0b7c4fb0f84076e4e865e8094c24c4e2, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -406,6 +407,7 @@ GameObject:
   - component: {fileID: 8078366188198491978}
   - component: {fileID: 8519618897277878341}
   - component: {fileID: 1837771716355495294}
+  - component: {fileID: 7100000000000000001}
   m_Layer: 0
   m_Name: Message
   m_TagString: Untagged
@@ -461,7 +463,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 0b7c4fb0f84076e4e865e8094c24c4e2, type: 3}
     m_FontSize: 52
     m_FontStyle: 0
     m_BestFit: 0
@@ -684,6 +686,7 @@ GameObject:
   - component: {fileID: 7720836469697273505}
   - component: {fileID: 7332209949389067339}
   - component: {fileID: 3410625565143199868}
+  - component: {fileID: 7100000000000000002}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -739,7 +742,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 0b7c4fb0f84076e4e865e8094c24c4e2, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -752,3 +755,42 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "\uCDE8\uC18C"
+--- !u!114 &7100000000000000000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4162039141584205313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76ba1a614015584d82aa4fe3b6f1239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.UI.UiFontRole
+  kind: 0
+--- !u!114 &7100000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5552872360876622407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76ba1a614015584d82aa4fe3b6f1239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.UI.UiFontRole
+  kind: 0
+--- !u!114 &7100000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8078203352291427048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76ba1a614015584d82aa4fe3b6f1239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.UI.UiFontRole
+  kind: 0

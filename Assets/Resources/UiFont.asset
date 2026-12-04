@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b8afa9c29c353245a413fdf2badf9bc, type: 3}
+  m_Name: UiFont
+  m_EditorClassIdentifier: Game.Runtime::Game.UI.UiFont
+  body: {fileID: 12800000, guid: 0b7c4fb0f84076e4e865e8094c24c4e2, type: 3}
+  brush: {fileID: 12800000, guid: e3bda50ddc886f849bdd04259aeb2f94, type: 3}

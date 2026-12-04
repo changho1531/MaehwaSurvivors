@@ -1,3 +1,4 @@
+using Game.UI;
 using Game.Player;
 using Game.Visuals;
 using UnityEngine;
@@ -200,7 +201,7 @@ namespace Game.Weapons
             var go = new GameObject("HealText");
             go.transform.SetParent(transform, false);
             var text = go.AddComponent<TextMesh>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = UiFont.Body;
             text.fontSize = 64;
             text.characterSize = 0.06f;
             text.anchor = TextAnchor.LowerCenter;

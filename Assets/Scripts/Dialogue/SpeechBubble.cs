@@ -84,7 +84,7 @@ namespace Game.Dialogue
             if (group != null)
                 return;
             if (font == null)
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                font = UiFont.Body;
 
             var root = new GameObject("BubbleCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
             root.transform.SetParent(transform, false);

@@ -18,7 +18,7 @@ namespace Game.UI
         [SerializeField] Vector2 size = new(720f, 22f);
         [SerializeField] Color phase1Color = new(0.75f, 0.12f, 0.12f, 1f);
         [SerializeField] Color phase2Color = new(0.45f, 0.02f, 0.05f, 1f);
-        [Tooltip("비우면 기본 글꼴")]
+        [Tooltip("비우면 공용 붓글씨(UiFont.Brush)")]
         [SerializeField] Font font;
 
         GameObject root;
@@ -35,7 +35,7 @@ namespace Game.UI
         void Awake()
         {
             if (font == null)
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                font = UiFont.Brush;
             Build();
             root.SetActive(false);
         }
@@ -124,7 +124,7 @@ namespace Game.UI
 
             nameText = Child<Text>(rect, "Name");
             nameText.font = font;
-            nameText.fontSize = 26;
+            nameText.fontSize = 36; // 붓글씨는 획이 얇아 작으면 뭉개진다
             nameText.alignment = TextAnchor.LowerCenter;
             nameText.color = Color.white;
             nameText.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -133,7 +133,7 @@ namespace Game.UI
             n.anchorMax = new Vector2(1f, 1f);
             n.pivot = new Vector2(0.5f, 0f);
             n.anchoredPosition = new Vector2(0f, 4f);
-            n.sizeDelta = new Vector2(0f, 34f);
+            n.sizeDelta = new Vector2(0f, 46f);
             nameText.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
         }
 
