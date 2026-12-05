@@ -3,10 +3,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>
-    /// 보스 혈각마존 데이터 (설계서 8-C절). 공통 스탯은 EnemyData(HP · 이동속도 · 접촉 데미지 · 넉백 면역),
-    /// 페이즈 · 틈 · 패턴 목록은 여기에. 패턴별 수치는 각 패턴 에셋에 있다. 모든 수치는 ※ 예시값 (HP는 측정 후 확정).
-    /// </summary>
+    // 공통 스탯은 EnemyData, 페이즈·틈·패턴 목록은 여기, 패턴별 수치는 각 패턴 에셋에
     [CreateAssetMenu(menuName = "Game/Boss Enemy Data", fileName = "BossEnemyData")]
     public class BossEnemyData : EnemyData
     {

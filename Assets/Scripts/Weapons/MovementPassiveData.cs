@@ -3,10 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 상시 이동속도 증가 데이터 (설계서 7-H절, 예: 매화보). 수치는 모두 ※ 예시값.
-    /// 공격·쿨타임이 없으므로 베이스의 데미지·쿨타임 표는 쓰지 않는다(0). 카드·레벨 관리만 공통 틀을 쓴다.
-    /// </summary>
+    // 공격·쿨타임이 없어 베이스의 데미지·쿨타임 표는 쓰지 않는다 (0)
     [CreateAssetMenu(menuName = "Game/Weapons/Movement Passive", fileName = "MovementPassiveData")]
     public class MovementPassiveData : WeaponData
     {
@@ -23,7 +20,7 @@ namespace Game.Weapons
 
         public float GetSpeedBonus(int level) => Mathf.Max(0f, LevelTable.Get(speedBonusPerLevel, level));
 
-        /// <summary>합연산: 1 + 레벨 증가율 + (가속 중이면 추가 속도). 최대 1.25배 (7-H 공통 설정)</summary>
+        // 합연산: 1 + 레벨 증가율 + 가속 추가 속도
         public float GetSpeedMultiplier(int level, bool boosted) => 1f + GetSpeedBonus(level) + (boosted ? boostBonus : 0f);
 
         protected override void AppendStatChanges(int from, int to, List<string> lines)

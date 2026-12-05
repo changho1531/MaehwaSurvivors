@@ -9,10 +9,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[만천화우 7-F절] 화면 안 적 선택, 범위 지속 데미지, 고정, 최대 레벨 끝 폭발, 겹침 합산, 즉발(쿨타임 바로 시작).</summary>
     public class RainWeaponTests
     {
-        const float TestHp = 100f; // 2초 12 데미지 + 폭발을 다 받아도 죽지 않게
+        const float TestHp = 100f; // 2초 데미지 + 폭발을 다 받아도 죽지 않게
 
         readonly InGameScene scene = new();
         readonly List<(Vector2 center, bool picked)> casts = new();
@@ -113,7 +112,7 @@ namespace Game.Tests.PlayMode
             var zone = Object.FindFirstObjectByType<DamageZone>();
             bool? exploded = null;
             zone.Ended += (e, _) => exploded = e;
-            // 범위가 놓인 뒤에 두어 선택 대상이 되지 않게 한다. 화면 안이지만 원 밖
+            // 범위가 놓인 뒤에 둬서 선택 대상이 되지 않게 (화면 안, 원 밖)
             var outside = scene.SpawnAt(new Vector2(2f - data.GetRadius(1) - 1f, 1f), chase: false);
             float start = Time.time;
 
@@ -151,7 +150,6 @@ namespace Game.Tests.PlayMode
             int hits = -1;
             zone.Ended += (e, h) => { exploded = e; hits = h; };
 
-            // 폭발 직전에 범위 밖으로 나간 적은 폭발을 맞지 않는다
             var leaves = scene.SpawnAt(new Vector2(2f, 1.5f), chase: false);
             yield return new WaitForSeconds(data.GetDuration(data.maxLevel) * 0.5f);
             Vector2 away = casts[0].center + Vector2.right * (data.GetRadius(data.maxLevel) + 2f);

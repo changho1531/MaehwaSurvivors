@@ -7,7 +7,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[무기 구조 7절] 시작 무기 지급, 강화·최대 레벨, 카드 후보, 성장 완료 연결 (6-A절 규칙 8).</summary>
     public class WeaponInventoryTests
     {
         readonly InGameScene scene = new();

@@ -11,7 +11,6 @@ using UnityEngine.UI;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[레벨업 카드 UI, MU-B-003] 레벨업 시 카드 표시, 강화/신규 표기, 클릭 → 무기 반영 → Play 복귀 (설계서 6절).</summary>
     public class LevelUpCardTests
     {
         readonly InGameScene scene = new();
@@ -192,7 +191,7 @@ namespace Game.Tests.PlayMode
             scene.Level.AddXp(scene.Level.RequiredXp);
             Assert.AreEqual(2, scene.Level.PendingLevelUps);
 
-            // 카드가 떠 있는 동안 모든 무기가 최대 레벨이 된 상황 → 남은 대기 폐기 (6-A절 규칙 8)
+            // 카드가 떠 있는 동안 모든 무기가 최대 레벨 → 남은 대기 폐기
             foreach (var data in scene.Inventory.Catalog.weapons)
             {
                 scene.Inventory.Acquire(data);

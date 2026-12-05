@@ -6,11 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>
-    /// 보스 HP 바 (설계서 8-C 연출): 상단 중앙, 플레이어 HP · XP 바 아래. 이름 + 50% 표시선, 2페이즈에서 더 짙은 붉은색.
-    /// BossSpawner.BossSpawned로 나타나고, 그 뒤로는 보스의 Damaged · PhaseChanged만 듣는다 (Observer).
-    /// 부품은 코드로 만든다 (한 번만 쓰는 단순한 막대라 씬에 손으로 두지 않음).
-    /// </summary>
+    // 보스 HP 바. 한 번만 쓰는 단순한 막대라 부품을 코드로 만든다.
     public class BossHpBar : MonoBehaviour
     {
         [SerializeField] BossSpawner spawner;
@@ -65,7 +61,6 @@ namespace Game.UI
             fill.color = phase1Color;
             Refresh();
             root.SetActive(true);
-            // 가로로 펼쳐지며 등장 (게임 시간)
             root.transform.DOKill();
             root.transform.localScale = new Vector3(0f, 1f, 1f);
             root.transform.DOScaleX(1f, 0.4f).SetEase(Ease.OutCubic).SetLink(root, LinkBehaviour.KillOnDestroy);
@@ -98,7 +93,7 @@ namespace Game.UI
             var rect = (RectTransform)root.transform;
             rect.SetParent(transform, false);
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
-            rect.anchoredPosition = new Vector2(0f, -150f); // 상단 HP · XP 바 · 웨이브 문구 아래
+            rect.anchoredPosition = new Vector2(0f, -150f); // 상단 HP·XP 바·웨이브 문구 아래
             rect.sizeDelta = size;
 
             var bg = Child<Image>(rect, "Background");
@@ -113,7 +108,7 @@ namespace Game.UI
             fill.fillOrigin = (int)Image.OriginHorizontal.Left;
             Stretch(fill.rectTransform, 0f);
 
-            // 50% 표시선 (페이즈 전환 지점)
+            // 50% 표시선 = 페이즈 전환 지점
             var marker = Child<Image>(rect, "Half");
             marker.sprite = UiSprites.Solid;
             marker.color = new Color(1f, 0.9f, 0.7f, 0.9f);

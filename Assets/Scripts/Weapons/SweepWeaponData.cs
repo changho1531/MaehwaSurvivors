@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 부채꼴 연속 베기형 무기 데이터 (설계서 7절, 예: 화산십이검). 수치는 모두 ※ 예시값.
-    /// 레벨이 오르면 데미지·쿨타임만 바뀐다 (베이스의 레벨별 표). 판정 범위는 고정.
-    /// </summary>
+    // 판정 범위는 고정, 레벨별로 데미지·쿨타임만 바뀐다
     [CreateAssetMenu(menuName = "Game/Weapons/Sweep Weapon", fileName = "SweepWeaponData")]
     public class SweepWeaponData : WeaponData
     {

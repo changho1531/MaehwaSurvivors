@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[매화보 7-H절] 이동속도 배율(합연산), 카드 문구.</summary>
     public class MovementPassiveDataTests
     {
         MovementPassiveData data;

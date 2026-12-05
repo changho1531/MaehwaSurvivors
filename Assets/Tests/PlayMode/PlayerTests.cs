@@ -6,7 +6,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[기능 5~6] 임시 플레이어 오브젝트와 WASD/방향키 이동, 카메라 추적.</summary>
     public class PlayerTests : InGameInputFixture
     {
         readonly InGameScene scene = new();
@@ -22,11 +21,10 @@ namespace Game.Tests.PlayMode
             yield return null;
         }
 
-        // 이동은 FixedUpdate에서 일어나므로 실시간이 아니라 물리 스텝 수로 기다린다.
-        // Time.time 기준이면 에디터 프레임이 한 번 길게 튀었을 때 이동 스텝이 0회로 끝나 테스트가 흔들렸다.
+        // Time.time 기준이면 프레임이 길게 튀었을 때 이동 스텝이 0회로 끝나 흔들리므로 물리 스텝 수로 기다린다
         static IEnumerator Hold(float seconds)
         {
-            yield return null; // 누른 입력을 PlayerMovement.Update가 먼저 읽게 한다
+            yield return null; // 입력을 PlayerMovement.Update가 먼저 읽게
             int steps = Mathf.CeilToInt(seconds / Time.fixedDeltaTime);
             for (int i = 0; i < steps; i++)
                 yield return new WaitForFixedUpdate();
@@ -109,8 +107,7 @@ namespace Game.Tests.PlayMode
             yield return Hold(0.5f);
             Release(keyboard.dKey);
             Release(keyboard.wKey);
-            // 카메라는 LateUpdate에서 따라가므로, 마지막 물리 이동이 끝나고 LateUpdate까지 지난 프레임 끝에서 비교한다.
-            // (yield null은 LateUpdate 이전에 재개되어, 그 프레임 물리 이동만큼 간헐적으로 어긋난다)
+            // 카메라는 LateUpdate에서 따라가므로 프레임 끝에서 비교한다 (yield null은 LateUpdate 전에 재개된다)
             yield return new WaitForFixedUpdate();
             yield return new WaitForEndOfFrame();
 

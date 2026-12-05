@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[화산십이검 7절] 부채꼴 판정: 반경·각도, 대각선 방향.</summary>
     public class SweepFanTests
     {
         const float Radius = 3f;

@@ -3,11 +3,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>
-    /// 혈풍선 (8-C, 2페이즈): 회전하며 플레이어 쪽으로 밀고 들어온다. 주변 원 안은 계속 데미지, 끝나면 어지러움(큰 반격 기회).
-    /// 회전은 소용돌이 이펙트로만 보여 준다 — 보스 그림까지 돌리면 캐릭터가 뒤집혀 보여서.
-    /// ※ 수치 예시
-    /// </summary>
+    // 회전은 소용돌이 이펙트로만 보여 준다 — 보스 그림까지 돌리면 캐릭터가 뒤집혀 보여서
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Whirlwind", fileName = "BossPattern_Whirlwind")]
     public class WhirlwindPatternData : BossPatternData
     {
@@ -42,26 +38,26 @@ namespace Game.Enemies.Boss
         protected override void OnWarningStart(BossContext ctx)
         {
             elapsed = 0f;
-            // 소용돌이 그림 1개가 경고(모이는 연출) → 회전(루프)까지 이어짐. 길이를 데이터에서 받아 회전이 끝나는 순간 사라진다
+            // 이펙트 길이를 데이터에서 받아 회전이 끝나는 순간 사라지게
             vortex = ctx.PlayEffect(Data.effectPrefab, ctx.Position, Vector2.right, Data.radius, Data.warningSeconds + Data.spinSeconds);
         }
 
         protected override void OnWarningTick(BossContext ctx, float progress)
         {
-            ctx.Art.Crouch(progress); // 웅크림 + 붉은 기운 소용돌이
+            ctx.Art.Crouch(progress);
             ctx.Art.Glow(progress);
         }
 
         void FollowVortex(BossContext ctx)
         {
             if (vortex != null && vortex.isActiveAndEnabled)
-                vortex.transform.position = ctx.Position; // 풀 오브젝트라 보스 자식으로 두지 않고 따라가게만 (돌진 꼬리와 같은 방식)
+                vortex.transform.position = ctx.Position; // 풀 오브젝트라 자식으로 두지 않고 따라가게만
         }
 
         protected override void OnExecuteStart(BossContext ctx)
         {
             elapsed = 0f;
-            ctx.Telegraph.ShowDisk(Data.radius); // 도는 동안 위험 범위
+            ctx.Telegraph.ShowDisk(Data.radius);
         }
 
         protected override bool OnExecuteTick(BossContext ctx, float dt)
@@ -73,12 +69,11 @@ namespace Game.Enemies.Boss
                 FollowVortex(ctx);
                 ctx.Art.Glow(1f);
                 if (ctx.Player != null && ctx.Distance <= Data.radius)
-                    ctx.HitPlayer(Data.damage * dt); // 초당 데미지
+                    ctx.HitPlayer(Data.damage * dt);
                 return false;
             }
 
-            // 어지러움: 멈춘다
-            EndAction(ctx); // 회전 소리는 여기서 끝 (어지러움 동안은 조용)
+            EndAction(ctx);
             ctx.Stop();
             ctx.Telegraph.Hide();
             ctx.Art.ResetPose();

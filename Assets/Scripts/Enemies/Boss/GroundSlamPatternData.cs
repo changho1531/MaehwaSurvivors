@@ -3,10 +3,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>
-    /// 지면 강타 (8-C, 2페이즈): 웅크렸다가 내려찍어 충격파 고리를 퍼뜨린다. 고리가 지나가는 순간에만 맞으므로
-    /// 고리보다 빨리 달아나야 한다. 고리가 다 퍼질 때까지 보스는 그 자리에 서 있다 ※. ※ 수치 예시
-    /// </summary>
+    // 고리가 지나가는 순간에만 맞으므로 고리보다 빨리 달아나야 한다
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Ground Slam", fileName = "BossPattern_GroundSlam")]
     public class GroundSlamPatternData : BossPatternData
     {
@@ -46,7 +43,7 @@ namespace Game.Enemies.Boss
         {
             elapsed = 0f;
             LastRing = null;
-            ctx.PlayEffect(Data.effectPrefab, ctx.Position, Vector2.right, Data.warningRadius); // 내려찍는 그림의 땅 원 = 경고 원
+            ctx.PlayEffect(Data.effectPrefab, ctx.Position, Vector2.right, Data.warningRadius);
             if (Data.ringPrefab == null)
                 return;
             var pool = PrefabPools.For(Data.ringPrefab, 2);

@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>돌진 (8-C): 떨어져 있을 때 붉은 선을 긋고 직선으로 달린다. 끝나면 숨 고르기(반격 시간). ※ 수치 예시</summary>
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Charge", fileName = "BossPattern_Charge")]
     public class ChargePatternData : BossPatternData
     {
@@ -48,7 +47,7 @@ namespace Game.Enemies.Boss
 
         protected override void OnWarningStart(BossContext ctx)
         {
-            direction = ctx.DirectionToPlayer; // 경고 순간 고정 — 플레이어가 피해도 그대로 끝까지 (예외)
+            direction = ctx.DirectionToPlayer; // 경고 순간 고정 — 플레이어가 피해도 끝까지
             ctx.Telegraph.ShowLine(direction, Data.distance, Data.lineWidth);
         }
 
@@ -79,16 +78,16 @@ namespace Game.Enemies.Boss
                 if (!moving)
                     ctx.PassThroughPlayer(false);
                 else if (trail != null && trail.isActiveAndEnabled)
-                    trail.transform.position = TrailPosition(ctx); // 풀 오브젝트라 보스 자식으로 두지 않고 따라가게만
+                    trail.transform.position = TrailPosition(ctx); // 풀 오브젝트라 자식으로 두지 않고 따라가게만
                 if (!hit && ctx.Player != null && ctx.Distance <= Data.hitRadius)
                 {
-                    hit = true; // 몸에 닿으면 1회
+                    hit = true;
                     ctx.HitPlayer(Data.damage);
                 }
                 return false;
             }
 
-            ctx.Stop(); // 숨 고르기
+            ctx.Stop();
             rested += dt;
             return rested >= Data.restSeconds;
         }

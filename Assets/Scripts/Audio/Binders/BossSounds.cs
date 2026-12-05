@@ -6,11 +6,7 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    /// <summary>
-    /// 보스: 등장 · 패턴 경고 · 패턴 실행 · 2페이즈 전환 · 처치.
-    /// 패턴 → 소리는 코드 분기가 아니라 아래 표(패턴 데이터 에셋 → 소리 ID)로 정한다 → 패턴을 추가하면 표에 한 줄만 (OCP).
-    /// 보스 패턴 코드는 사운드를 모르고, 공통 루프가 내는 "실행 시작 · 동작 끝" 이벤트만 듣는다.
-    /// </summary>
+    // 패턴 → 소리는 분기가 아니라 표(패턴 에셋 → 소리 ID)로 정해, 패턴을 추가해도 표에 한 줄만 늘린다
     public class BossSounds : SoundBinder
     {
         [Serializable]
@@ -49,7 +45,7 @@ namespace Game.Audio
 
         void OnBossSpawned(Enemy boss)
         {
-            Play(SoundId.Boss_Appear); // BGM 전환은 MusicDirector가 같은 이벤트로
+            Play(SoundId.Boss_Appear); // BGM 전환은 MusicDirector가
             UnbindBehaviour();
             behaviour = spawner.Behaviour;
             if (behaviour == null)
@@ -73,7 +69,7 @@ namespace Game.Audio
 
         void OnBossDefeated()
         {
-            StopLoop(); // 처치 순간 진행 중이던 혈풍선은 즉시 중단된다
+            StopLoop();
             Play(SoundId.Boss_Death);
         }
 

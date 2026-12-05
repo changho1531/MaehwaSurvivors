@@ -4,19 +4,14 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>
-    /// HUD 무기 슬롯 한 칸 (설계서 7-J절). 아이콘(없으면 첫 글자), 레벨 글자, 원형 쿨타임 덮개, 테두리 게이지 · 색, 반짝임.
-    /// 그리기만 한다: 무엇을 그릴지는 WeaponSlotBar가 무기의 WeaponSlotState로 알려 준다.
-    /// 칸의 부품은 코드로 만든다 — 6칸이 모두 같은 모양이라 씬에 6벌을 손으로 두지 않는다.
-    /// </summary>
+    // 무기 슬롯 한 칸. 6칸이 모두 같은 모양이라 부품을 코드로 만든다.
     public class WeaponSlotView : MonoBehaviour
     {
-        // ※ 색은 7-J 배치표 기준 예시값
         static readonly Color BackgroundColor = new(0f, 0f, 0f, 0.45f);
         static readonly Color EmptyBorderColor = new(0.55f, 0.55f, 0.55f, 0.8f);
         static readonly Color FilledBorderColor = new(0.85f, 0.85f, 0.85f, 0.9f);
-        static readonly Color ActiveColor = new(0.788f, 0.635f, 0.294f, 1f); // 금색 #C9A24B
-        static readonly Color HighlightColor = new(0.788f, 0.482f, 0.580f, 1f); // 매화분홍 #C97B94
+        static readonly Color ActiveColor = new(0.788f, 0.635f, 0.294f, 1f); // #C9A24B
+        static readonly Color HighlightColor = new(0.788f, 0.482f, 0.580f, 1f); // #C97B94
         static readonly Color CoverColor = new(0f, 0f, 0f, 0.65f);
 
         Image icon;
@@ -51,7 +46,7 @@ namespace Game.UI
             icon.preserveAspect = true;
             letter = CreateText("Letter", font, Mathf.RoundToInt(size * 0.5f), TextAnchor.MiddleCenter, Color.white);
 
-            // 12시 방향부터 시계 방향으로 걷힌다 = 남은 덮개는 12시부터 반시계로 (1 − 진행률)만큼
+            // 남은 덮개는 12시부터 반시계로 (1 − 진행률)
             cover = CreateImage("Cover", UiSprites.Solid, CoverColor, 0f);
             cover.type = Image.Type.Filled;
             cover.fillMethod = Image.FillMethod.Radial360;
@@ -59,7 +54,7 @@ namespace Game.UI
             cover.fillClockwise = false;
 
             border = CreateImage("Border", UiSprites.Outline, EmptyBorderColor, 0f);
-            // 지속 중 게이지: 테두리를 따라 12시부터 남은 비율만큼
+            // 지속 중: 테두리를 따라 12시부터 남은 비율만큼
             gauge = CreateImage("Gauge", UiSprites.Outline, ActiveColor, -2f);
             gauge.type = Image.Type.Filled;
             gauge.fillMethod = Image.FillMethod.Radial360;
@@ -75,7 +70,6 @@ namespace Game.UI
             SetEmpty();
         }
 
-        /// <summary>빈 칸: 회색 테두리만, 반투명 어두운 바탕</summary>
         public void SetEmpty()
         {
             Weapon = null;
@@ -93,7 +87,7 @@ namespace Game.UI
             var data = weapon.Data;
             icon.sprite = data.icon;
             icon.enabled = data.icon != null;
-            // 아이콘이 비어 있으면 스킬 이름 첫 글자 (7-J 예외)
+            // 아이콘이 없으면 이름 첫 글자
             letter.text = data.SlotLetter;
             letter.enabled = data.icon == null;
             border.color = FilledBorderColor;
@@ -111,10 +105,10 @@ namespace Game.UI
         public void Flash()
         {
             flashRemaining = flashSeconds;
-            UiTween.Punch(transform, 0.18f, flashSeconds, unscaled: false); // 얻거나 강화한 칸이 통통 (게임 시간 — 카드 선택 뒤 재개될 때 보인다)
+            UiTween.Punch(transform, 0.18f, flashSeconds, unscaled: false);
         }
 
-        /// <summary>매 프레임. dt는 게임 시간이라 일시정지 · 카드 선택 중에는 반짝임도 멈춘다 (규칙 6).</summary>
+        // dt는 게임 시간이라 일시정지 중 반짝임도 멈춘다
         public void Refresh(in WeaponSlotState state, float dt)
         {
             if (Weapon == null)

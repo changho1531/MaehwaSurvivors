@@ -3,17 +3,14 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    /// <summary>현재 살아 있는 적 목록. 무기의 타겟 탐색이 씬 전체 검색 없이 이 목록만 본다.</summary>
+    // 타겟 탐색이 씬 전체 검색 없이 이 목록만 본다
     public static class EnemyRegistry
     {
         static readonly List<Enemy> active = new();
 
         public static IReadOnlyList<Enemy> Active => active;
 
-        /// <summary>
-        /// 적이 활성화됨 / 비활성화됨 (풀에서 꺼내짐 · 돌아감). 적 1마리의 개별 이벤트(피격 · 사격 등)를 듣고 싶은 쪽(사운드 등)이
-        /// 스포너를 몰라도 구독 · 해제할 수 있게 한다. 적은 누가 듣는지 모른다 (Observer).
-        /// </summary>
+        // 사운드 등이 스포너를 몰라도 적 개체 이벤트를 구독·해제할 수 있게
         public static event System.Action<Enemy> Added;
         public static event System.Action<Enemy> Removed;
 
@@ -44,7 +41,7 @@ namespace Game.Enemies
                 Removed?.Invoke(enemy);
         }
 
-        /// <summary>원 안의 살아 있는 적을 result에 담는다. 처치되면 목록에서 빠지므로 범위 공격은 이 복사본을 돌며 때린다.</summary>
+        // 처치되면 목록에서 빠지므로 범위 공격은 이 복사본을 돌며 때린다
         public static void CollectInRadius(Vector2 center, float radius, List<Enemy> result)
         {
             result.Clear();
@@ -53,7 +50,6 @@ namespace Game.Enemies
                     result.Add(enemy);
         }
 
-        /// <summary>from 기준 maxRange 이내에서 가장 가까운 적. 없으면 null.</summary>
         public static Enemy FindNearest(Vector2 from, float maxRange)
         {
             Enemy nearest = null;

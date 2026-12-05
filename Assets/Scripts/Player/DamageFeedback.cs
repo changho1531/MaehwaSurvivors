@@ -2,11 +2,7 @@ using UnityEngine;
 
 namespace Game.Player
 {
-    /// <summary>
-    /// 피격 연출 (설계서 7-B 규칙 3): 데미지를 받는 동안 캐릭터 빨간 틴트 유지 + HP 바 흔들림,
-    /// 데미지가 멈추면 틴트는 서서히 원래 색으로 돌아온다. 무적 깜빡임이 없으므로 "지금 맞고 있다"를 양쪽에서 알린다.
-    /// PlayerHealth.Damaged만 구독하므로 HP 로직은 연출을 모른다.
-    /// </summary>
+    // 무적 깜빡임이 없으므로, 맞는 동안 빨간 틴트 + HP 바 흔들림으로 "지금 맞고 있다"를 알린다
     public class DamageFeedback : MonoBehaviour
     {
         [SerializeField] PlayerHealth health;
@@ -42,14 +38,14 @@ namespace Game.Player
         void OnDamaged(float amount)
         {
             lastDamageTime = Time.time;
-            // 자하호신강 막이 켜져 있으면 빨간 틴트 대신 막이 하얗게 번쩍인다 ("줄여서 맞았다", 7-G절). HP 바 흔들림은 그대로
+            // 호신강 막이 켜져 있으면 틴트 대신 막이 번쩍인다 ("줄여서 맞았다")
             if (!health.IsDamageReduced)
                 lastTintTime = Time.time;
         }
 
         void LateUpdate()
         {
-            // 게임 시간 기준이라 일시정지·GameOver 중에는 틴트가 그 상태로 멈춘다 (멈춘 화면 그대로 결과 화면 배경).
+            // 게임 시간 기준: GameOver 화면 배경에 틴트가 그대로 남는다
             float since = Time.time - lastTintTime;
             float t = since <= holdSeconds ? 1f : 1f - Mathf.Clamp01((since - holdSeconds) / recoverSeconds);
             if (target != null)

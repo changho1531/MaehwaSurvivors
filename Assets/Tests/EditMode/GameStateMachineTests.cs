@@ -3,7 +3,6 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[기능 4, 7-C절] 게임 시작 = Title → Play 전이, 설계서 4절 전이 규칙, Pause의 직전 상태 복귀.</summary>
     public class GameStateMachineTests
     {
         [Test]

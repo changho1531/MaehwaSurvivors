@@ -9,7 +9,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[낙매진각 7-E절] 범위 데미지, 테두리까지 넉백, 넉백 시간, 넉백 중 접촉 데미지 없음, 면역, 궁수 취소, 최대 레벨 장판.</summary>
     public class SlamWeaponTests
     {
         readonly InGameScene scene = new();
@@ -23,7 +22,7 @@ namespace Game.Tests.PlayMode
             slams.Clear();
             yield return scene.Load();
             scene.StopSpawningAndClear();
-            scene.Weapon.enabled = false; // 매화검기가 적을 맞혀 결과가 흔들리지 않게
+            scene.Weapon.enabled = false; // 매화검기가 결과를 흔들지 않게
             scene.Weapon.Pool?.ReleaseAll();
 
             data = null;
@@ -40,7 +39,7 @@ namespace Game.Tests.PlayMode
             yield return null;
         }
 
-        // 프레임 없이 바로 강화하므로 첫 발동부터 원하는 레벨로 나간다
+        // 바로 강화해 첫 발동부터 원하는 레벨로
         void Acquire(int level = 1)
         {
             Assert.IsTrue(scene.Inventory.Acquire(data));
@@ -50,7 +49,7 @@ namespace Game.Tests.PlayMode
             slam.Slammed += hits => slams.Add(hits);
         }
 
-        // 위치는 플레이어가 아니라 무기 원점 기준
+        // 위치는 무기 원점 기준
         Enemy SpawnFromOrigin(Vector2 offset, bool chase, Enemy prefab = null)
         {
             return scene.SpawnAt(new Vector2(0f, 0.45f) + offset, chase, prefab);
@@ -187,7 +186,7 @@ namespace Game.Tests.PlayMode
             Assert.AreEqual(1, slam.ZonePool.CountActive, "최대 레벨에서 장판 생성");
             float start = Time.time;
 
-            // 내려찍은 뒤에 들어온 적이라 내려찍기 데미지 없이 장판 데미지만 받는다
+            // 내려찍은 뒤에 들어온 적이라 장판 데미지만 받는다
             var enemy = SpawnFromOrigin(new Vector2(1f, 0f), chase: false);
             float hp = enemy.CurrentHp;
             yield return WaitUntil(() => slam.ZonePool.CountActive == 0, data.zoneSeconds + 0.5f);

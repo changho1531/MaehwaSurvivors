@@ -4,12 +4,8 @@ using UnityEngine;
 
 namespace Game.Player
 {
-    /// <summary>
-    /// 저주 상태 (설계서 8-B절). 걸려 있는 동안 PlayerMovement의 감속 배율을 낮춘다.
-    /// 중첩 없음: 다시 걸리면 남은 시간만 되돌린다 — 저주술사가 여럿이어도 감속은 하나라 움직일 수 없게 되는 일이 없다.
-    /// 장판은 안에 있는 동안 매 프레임 Apply를 부르므로 "안에 있는 동안 + 벗어난 뒤 N초"가 따로 셀 필요 없이 만들어진다.
-    /// 게임 시간 기준이라 일시정지 · 카드 선택 중에는 남은 시간도 멈춘다.
-    /// </summary>
+    // 중첩 없이 다시 걸리면 남은 시간만 되돌린다 — 저주술사가 여럿이어도 움직일 수 없게 되지 않는다.
+    // 장판이 안에 있는 동안 매 프레임 Apply를 불러 "안에 있는 동안 + 벗어난 뒤 N초"가 따로 셀 필요 없이 된다.
     public class PlayerCurse : MonoBehaviour
     {
         [Tooltip("발밑 저주 기운 색 (어두운 보라 — 자하호신강의 밝은 보라 막과 구분) ※")]
@@ -24,7 +20,6 @@ namespace Game.Player
         ParticleSystem aura;
         float remaining;
 
-        /// <summary>(걸림 여부) — 연출, (이후) AI 대사</summary>
         public event Action<bool> Changed;
 
         public bool IsCursed { get; private set; }
@@ -51,7 +46,6 @@ namespace Game.Player
                 health.Died -= Clear;
         }
 
-        /// <summary>저주를 건다. 이미 걸려 있으면 남은 시간만 seconds로 되돌린다 (중첩 없음).</summary>
         public void Apply(float slowRatio, float seconds)
         {
             if (health != null && health.IsDead)
@@ -95,7 +89,6 @@ namespace Game.Player
                 Clear();
         }
 
-        // 기본 파티클: 발밑 원 안에서 천천히 피어오르는 어두운 보라 기운 (8-B 연출)
         ParticleSystem BuildAura()
         {
             var go = new GameObject("CurseAura");
@@ -131,8 +124,8 @@ namespace Game.Player
 
             var renderer = go.GetComponent<ParticleSystemRenderer>();
             renderer.material = auraMaterial;
-            renderer.material.mainTexture = ProceduralCircle.Disk.texture; // 둥근 입자 (매화보 꽃잎과 같은 원)
-            renderer.sortingOrder = 4; // 저주 장판(2 · 3) 위, 적(5) · 캐릭터 아래
+            renderer.material.mainTexture = ProceduralCircle.Disk.texture;
+            renderer.sortingOrder = 4; // 저주 장판 위, 적·캐릭터 아래
             return ps;
         }
     }

@@ -5,12 +5,8 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>
-    /// 일시정지 (MU-B-002, 설계서 7-C절). ESC 하나로 상황에 맞게 동작한다:
-    /// 확인창이 떠 있으면 닫기(취소) → 일시정지 중이면 재개 → Play·LevelUp 중이면 일시정지. 그 외(GameOver 등)는 무시.
-    /// 재개는 FSM이 기억한 직전 상태로 돌아가므로, 이 클래스는 어디서 멈췄는지 몰라도 된다.
-    /// 화면 표시는 FSM StateChanged 구독으로만 정한다 (버튼으로 재개하든 ESC로 재개하든 같은 경로).
-    /// </summary>
+    // ESC: 확인창 닫기 → 재개 → 일시정지 순. 재개는 FSM이 기억한 직전 상태로 가므로 어디서 멈췄는지 몰라도 된다.
+    // 화면 표시는 StateChanged 구독으로만 정해 버튼·ESC가 같은 경로를 탄다.
     public class PauseMenu : MonoBehaviour
     {
         const string QuitToTitleMessage = "정말 나가시겠습니까?";
@@ -40,7 +36,7 @@ namespace Game.UI
         void OnEnable()
         {
             if (GameManager.Current == null)
-                return; // 매니저는 씬 진입점(GameBootstrap)이 만든다
+                return;
             var fsm = GameManager.Current.StateMachine;
             fsm.StateChanged += OnStateChanged;
             panel.SetActive(fsm.Current == GameState.Pause);
@@ -54,14 +50,14 @@ namespace Game.UI
 
         void Update()
         {
-            // timeScale 0인 Pause·LevelUp 중에도 Update와 입력은 돌아간다.
+            // timeScale 0 중에도 Update와 입력은 돌아간다
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
                 OnEscape();
 
             if (panel.activeSelf && group.alpha < 1f)
             {
-                fadeElapsed += Time.unscaledDeltaTime; // 게임 시간이 멈춰 있으므로 실시간
+                fadeElapsed += Time.unscaledDeltaTime;
                 group.alpha = Mathf.Clamp01(fadeElapsed / settings.fadeSeconds);
             }
         }
@@ -70,7 +66,7 @@ namespace Game.UI
         {
             if (confirm.IsOpen)
             {
-                confirm.Cancel(); // 확인창 닫기 = 취소, 일시정지 유지
+                confirm.Cancel();
                 return;
             }
 
@@ -89,7 +85,7 @@ namespace Game.UI
 
         void AskQuitToTitle()
         {
-            // 확인 시 Title 상태 → GameManager가 타이틀 씬 로드 (현재 런 폐기). 취소 시 일시정지 화면 유지.
+            // 확인 시 현재 런을 버리고 타이틀로
             confirm.Show(QuitToTitleMessage, () => GameManager.TryChangeState(GameState.Title));
         }
 

@@ -11,7 +11,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[시연용 디버그 키 7-D절 5] F1 레벨업, F2 무적, F3 화산십이검 획득, F4 보유 무기 최대 레벨, F5 스폰 최대, DEBUG 표시.</summary>
     public class DebugKeysTests : InGameInputFixture
     {
         readonly InGameScene scene = new();

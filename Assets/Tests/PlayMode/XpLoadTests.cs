@@ -5,17 +5,13 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [XP 부하 테스트] 활성 구슬 2,000개 + 플레이어 이동 + 자석 동작 중 프레임 시간 측정 (설계서 6-A절).
-    /// 구슬은 스스로 계산하지 않으므로 구슬 수가 늘어도 프레임 시간이 거의 변하지 않아야 한다.
-    /// 측정값은 콘솔에 "[XpLoadTest]"로 남겨 작업정리·발표 자료에 옮긴다.
-    /// </summary>
+    // 구슬 2,000개 + 이동 + 자석 동작 중 프레임 시간 측정. 구슬은 스스로 계산하지 않으므로 수가 늘어도 거의 변하지 않아야 한다.
     public class XpLoadTests
     {
         const int OrbCount = 2000;
         const int WarmupFrames = 30;
         const int MeasureFrames = 600;
-        const float FrameBudgetMs = 1000f / 60f; // ※ 목표 60FPS
+        const float FrameBudgetMs = 1000f / 60f; // 목표 60FPS
 
         readonly InGameScene scene = new();
 
@@ -27,11 +23,11 @@ namespace Game.Tests.PlayMode
             if (scene.Weapon != null)
                 scene.Weapon.enabled = false;
 
-            // 기준선: 구슬 없이 같은 경로를 돌 때의 프레임 시간
+            // 기준선: 구슬 없이 같은 경로
             var baseline = new FrameStats();
             yield return MovePlayerAndMeasure(baseline);
 
-            // 플레이어가 도는 원 경로 주변을 포함해 넓게 흩뿌린다. 값 0 → 습득해도 레벨업으로 멈추지 않음.
+            // 값 0 → 습득해도 레벨업으로 멈추지 않음
             var random = new System.Random(1234);
             for (int i = 0; i < OrbCount; i++)
             {
@@ -54,7 +50,7 @@ namespace Game.Tests.PlayMode
             Assert.Less(loaded.AvgMs, FrameBudgetMs, "평균 프레임 시간이 60FPS 예산 안이어야 한다");
         }
 
-        /// <summary>플레이어를 반경 15 원 위로 돌리며 프레임 시간을 잰다. 로직 시간은 자석 Update 구간만 따로 잰다.</summary>
+        // 로직 시간은 자석 Update 구간만 따로 잰다
         IEnumerator MovePlayerAndMeasure(FrameStats stats)
         {
             var body = scene.Player.GetComponent<Rigidbody2D>();
@@ -74,7 +70,6 @@ namespace Game.Tests.PlayMode
                 if (frame < WarmupFrames)
                     continue;
 
-                // 자석 1프레임 비용을 별도로 측정 (구슬 수와 무관해야 함)
                 watch.Restart();
                 magnet.SendMessage("Update");
                 watch.Stop();

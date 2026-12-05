@@ -8,7 +8,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[XP·레벨] 구슬 드롭·유지·자석 습득, LevelUp 전이·연속 카드·입력 잠금, 성장 완료 (설계서 6-A절).</summary>
     public class XpTests
     {
         readonly InGameScene scene = new();
@@ -136,7 +135,7 @@ namespace Game.Tests.PlayMode
             Assert.AreEqual(0f, Time.timeScale, "LevelUp 중 게임 일시정지");
             Assert.IsTrue(scene.LevelUpFlow.IsAwaitingChoice);
 
-            // 일시정지 중 적이 죽어도 구슬 생성 대기 타이머가 흐르지 않는다.
+            // 일시정지 중 적이 죽어도 구슬 생성 타이머가 흐르지 않는다
             var enemy = scene.SpawnAt(new Vector2(-8f, 0f), chase: false);
             enemy.TakeDamage(enemy.Data.maxHp);
             int orbsBefore = ActiveOrbs().Count;
@@ -154,7 +153,7 @@ namespace Game.Tests.PlayMode
 
             yield return WaitGame(0.6f);
             Assert.AreEqual(0, scene.XpDropper.PendingCount, "재개 후 남은 시간만큼 기다렸다 생성");
-            // 습득된 구슬 인스턴스는 풀로 돌아가 방금 생성된 드롭에 재사용될 수 있으므로 활성 여부 대신 경험치로 확인한다.
+            // 습득된 구슬은 방금 생긴 드롭에 재사용될 수 있어 활성 여부 대신 경험치로 확인한다
             Assert.AreEqual(xpAfterChoice + orbValue, scene.Level.CurrentXp, "재개 후 자석 동작 → 반경 안 구슬 습득");
         }
 

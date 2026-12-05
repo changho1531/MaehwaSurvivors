@@ -2,7 +2,6 @@ using Game.Weapons;
 
 namespace Game.Dialogue
 {
-    /// <summary>SKILL_MAXED: 스킬이 최대 레벨이 된 순간 (중).</summary>
     public class SkillMaxedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.SKILL_MAXED;

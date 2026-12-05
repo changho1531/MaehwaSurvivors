@@ -5,7 +5,6 @@ using UnityEditor;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[최종 성장 구조 7-I절] 실제 에셋 값: 카탈로그 6종 · 모두 최대 Lv3, 최대 레벨 효과가 Lv3에서 켜짐, 필요 XP 17칸.</summary>
     public class FinalGrowthDataTests
     {
         const string CatalogPath = "Assets/Data/Weapons/WeaponCatalog_Final.asset";
@@ -66,7 +65,7 @@ namespace Game.Tests.EditMode
             int cards = 0;
             foreach (var weapon in Catalog.weapons)
                 cards += weapon.maxLevel;
-            cards -= 1; // 시작 무기 Lv1은 카드 없이 지급
+            cards -= 1; // 시작 무기는 카드 없이 지급
             Assert.AreEqual(17, cards);
         }
     }

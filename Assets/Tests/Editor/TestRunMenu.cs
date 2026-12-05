@@ -8,11 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Tests
 {
-    /// <summary>
-    /// 메뉴에서 테스트를 실행하고 결과 요약을 Library/TestResults/last-run.txt 에 남긴다.
-    /// Test Runner 창을 열지 않고도(예: 메뉴·스크립트 호출) 결과를 확인하기 위한 도구.
-    /// Library/TestResults/filter.txt 에 정규식을 적으면 해당 테스트만 실행한다.
-    /// </summary>
+    // 메뉴로 테스트를 실행해 결과를 Library/TestResults/last-run.txt에 남긴다. filter.txt에 정규식을 적으면 그 테스트만 실행한다.
     [InitializeOnLoad]
     static class TestRunMenu
     {
@@ -39,8 +35,7 @@ namespace Game.Tests
             Directory.CreateDirectory(ResultDir);
             File.WriteAllText(ResultPath, $"RUNNING {mode}\n");
 
-            // 수정된 씬이 있으면 Test Runner가 "Scene(s) Have Been Modified" 모달을 띄워
-            // 자동화로 실행할 때 에디터가 멈춘다. 미리 저장해 두고, 저장할 수 없으면 중단한다.
+            // 수정된 씬이 있으면 Test Runner 모달이 떠 자동 실행이 멈추므로 미리 저장한다
             if (!SaveDirtyScenes(out var error))
             {
                 File.WriteAllText(ResultPath, $"DONE Aborted {error}\n");
@@ -48,7 +43,6 @@ namespace Game.Tests
                 return;
             }
 
-            // filter.txt 가 있으면 그 정규식에 맞는 테스트만 실행한다 (예: "TitleSceneTests", "\.F9_").
             var filter = new Filter { testMode = mode };
             if (File.Exists(FilterPath))
             {

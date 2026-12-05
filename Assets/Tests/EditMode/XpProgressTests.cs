@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[XP·레벨] 경험치 계산, 레벨 곡선, 상태별 시간 배율 (설계서 6-A절).</summary>
     public class XpProgressTests
     {
         // Lv1→2: 10, Lv2→3: 20, Lv3→4: 30 ...

@@ -28,7 +28,6 @@ namespace Game.Tests.PlayMode
             Assert.AreEqual(SpriteDrawMode.Tiled, sr.drawMode);
             Assert.Less(sr.sortingOrder, -50, "바닥 < 장식");
 
-            // 멀리 이동해도 화면이 바닥으로 덮여 있어야 한다 (바닥이 카메라를 따라옴)
             scene.StopSpawningAndClear();
             scene.Player.GetComponent<Rigidbody2D>().position = new Vector2(503f, -211f);
             scene.Player.transform.position = new Vector3(503f, -211f, 0f);
@@ -60,7 +59,7 @@ namespace Game.Tests.PlayMode
             Assert.IsTrue(scatter.GetComponentsInChildren<Collider2D>().Length == 0, "장식은 충돌 없음 (9-A 규칙 4)");
 
             for (int i = 1; i <= 20; i++)
-                scatter.Refresh(new Vector2(i * 40f, i * -25f)); // 멀리 돌아다님
+                scatter.Refresh(new Vector2(i * 40f, i * -25f));
             scatter.Refresh(new Vector2(0.5f, 0.5f));
 
             CollectionAssert.AreEquivalent(before, Snapshot(scatter), "되돌아오면 같은 장식이 같은 자리에");

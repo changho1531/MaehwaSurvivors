@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    /// <summary>만천화우: 암기 비 시작 · 최대 레벨 끝 폭발.</summary>
     public class RainSounds : WeaponTypeSounds<RainWeapon>
     {
         protected override void Bind(RainWeapon weapon)

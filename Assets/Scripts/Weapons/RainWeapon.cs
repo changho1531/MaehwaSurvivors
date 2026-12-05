@@ -6,22 +6,18 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 암기 비 (만천화우, 설계서 7-F절). 쿨타임마다 화면 안의 무작위 적 자리에 DamageZone을 놓고 공격을 끝낸다(즉발).
-    /// 가장 가까운 적이 아니라 무작위라서 근접 스킬이 닿지 않는 화면 곳곳을 정리한다. 이후의 판정은 범위가 혼자 맡는다.
-    /// </summary>
+    // 화면 안의 무작위 적 자리에 DamageZone을 놓는다. 가장 가까운 적이 아니라 무작위라 근접 스킬이 닿지 않는 곳을 정리한다.
     public class RainWeapon : Weapon<RainWeaponData>
     {
         readonly List<Enemy> visible = new();
         ComponentPool<DamageZone> zonePool;
 
-        /// <summary>(범위 중심, 적을 골랐는지)</summary>
         public event Action<Vector2, bool> Cast;
 
-        /// <summary>(폭발 위치) — 최대 레벨 범위가 끝나며 폭발한 순간 (사운드 등). 범위는 풀 오브젝트라 무기가 대신 전달한다.</summary>
+        // 범위는 풀 오브젝트라 무기가 대신 전달한다
         public event Action<Vector2> Exploded;
 
-        readonly HashSet<DamageZone> hooked = new(); // 풀에서 처음 나온 범위에만 한 번 구독 (재사용될 때 중복 구독 방지)
+        readonly HashSet<DamageZone> hooked = new(); // 재사용될 때 중복 구독 방지
 
         public ComponentPool<DamageZone> ZonePool => zonePool;
 
@@ -58,7 +54,6 @@ namespace Game.Weapons
             return true;
         }
 
-        /// <summary>직교 카메라의 시야 사각형. 카메라가 없으면 fallback 한 점.</summary>
         public static Rect ViewRect(Camera camera, Vector2 fallback)
         {
             if (camera == null)

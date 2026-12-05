@@ -1,6 +1,6 @@
 namespace Game.Dialogue
 {
-    /// <summary>BOSS_SUMMONED: [보스 소환] 버튼으로 조기 소환한 직후 (낮음). 10분 자동 등장은 ELITE_SEEN이 맡는다.</summary>
+    // 10분 자동 등장은 ELITE_SEEN이 맡는다
     public class BossSummonedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.BOSS_SUMMONED;

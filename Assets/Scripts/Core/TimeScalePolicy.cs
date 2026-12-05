@@ -1,9 +1,6 @@
 namespace Game.Core
 {
-    /// <summary>
-    /// 상태별 게임 시간 배율. 일시정지 규칙을 한곳에 모아 두어, 각 시스템은 Time.deltaTime만 쓰면
-    /// Pause·LevelUp 중에 자동으로 멈춘다 (설계서 6-A절 "일시정지 규칙을 하나로 통일").
-    /// </summary>
+    // 일시정지 규칙을 한곳에 모아, 각 시스템은 Time.deltaTime만 쓰면 Pause·LevelUp 중에 멈춘다
     public static class TimeScalePolicy
     {
         public static float For(GameState state)

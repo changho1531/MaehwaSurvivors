@@ -3,10 +3,6 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 투사체형 무기 데이터 (설계서 7절, 예: 매화검기). 수치는 모두 ※ 예시값.
-    /// 신규 투사체형 무기는 이 에셋을 하나 더 만드는 것으로 추가한다.
-    /// </summary>
     [CreateAssetMenu(menuName = "Game/Weapons/Projectile Weapon", fileName = "ProjectileWeaponData")]
     public class ProjectileWeaponData : WeaponData
     {
@@ -20,7 +16,7 @@ namespace Game.Weapons
         [Min(0)] public int prewarmCount = 10;
 
         public float GetProjectileSpeed(int level) => Mathf.Max(0.1f, LevelTable.Get(projectileSpeedPerLevel, level));
-        // 관통 수는 정수표라 LevelTable(float)을 못 쓰고 같은 규칙(짧으면 마지막 값)을 직접 적용한다
+        // 정수표라 LevelTable(float)을 못 쓰고 같은 규칙(짧으면 마지막 값)을 직접 적용
         public int GetPierce(int level)
         {
             if (piercePerLevel == null || piercePerLevel.Length == 0)
@@ -29,7 +25,7 @@ namespace Game.Weapons
             return piercePerLevel[index];
         }
 
-        // 즉발형이라 쿨타임 0이면 매 프레임 발사되는 사고가 난다
+        // 즉발형이라 쿨타임 0이면 매 프레임 발사된다
         public override float GetCooldown(int level) => Mathf.Max(0.05f, base.GetCooldown(level));
 
         protected override void AppendStatChanges(int from, int to, List<string> lines)

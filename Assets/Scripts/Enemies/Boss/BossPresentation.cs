@@ -5,11 +5,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>
-    /// 보스 카메라 · 폭발 연출 (연출만): 등장 → 화면 흔들림, 페이즈 전환 → 붉은 폭발 + 흔들림 + 카메라가 잠깐 당겨짐,
-    /// 처치 → 슬로 모션 동안 폭발 + 보스 쪽으로 초점이 옮겨 가며 확대. BossSpawner · BossBehaviour 이벤트만 구독한다 (Observer) —
-    /// 보스 로직과 판정은 이 클래스의 존재를 모른다. 처치 연출은 게임 속도가 느려진 동안이라 실시간 기준.
-    /// </summary>
+    // 보스 카메라·폭발 연출만. 보스 이벤트를 구독만 하므로 보스 로직은 이 클래스를 모른다. 처치 연출은 슬로 모션 중이라 실시간 기준.
     public class BossPresentation : MonoBehaviour
     {
         [SerializeField] BossSpawner spawner;
@@ -64,7 +60,7 @@ namespace Game.Enemies.Boss
             if (behaviour != null)
                 behaviour.PhaseTransitionStarted += OnPhaseTransition;
             if (cameraFx != null)
-                cameraFx.Shake(appearShake, appearShakeSeconds); // 화면 밖에서 무언가 큰 것이 온다
+                cameraFx.Shake(appearShake, appearShakeSeconds);
         }
 
         void OnPhaseTransition()
@@ -81,7 +77,7 @@ namespace Game.Enemies.Boss
             PlayBurst(defeatBurst);
             if (cameraFx == null || boss == null)
                 return;
-            // 카메라는 플레이어 기준으로 따라가므로, 보스까지의 거리 × 비율만큼 초점을 옮긴다
+            // 카메라가 플레이어 기준이라 보스까지 거리 × 비율만큼 초점을 옮긴다
             Vector2 toBoss = boss.transform.position - cameraFx.transform.position + (Vector3)cameraFx.Offset;
             cameraFx.FocusAndZoom(toBoss * defeatFocus, defeatZoom, defeatSeconds);
             cameraFx.Shake(appearShake, defeatSeconds, unscaled: true);

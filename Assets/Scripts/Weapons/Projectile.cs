@@ -5,10 +5,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 직선으로 날아가 닿은 적에게 데미지를 주는 투사체. 관통 수가 0이면 첫 적에서, 남은 관통 수가 다하면 풀로 돌아간다.
-    /// 관통 -1은 무제한(최대 레벨 매화검기) — 비행 거리 끝까지 경로의 모든 적을 맞히고, 같은 적은 한 번만 맞는다.
-    /// </summary>
+    // 관통 수가 다하면 풀로 돌아간다. 관통 -1 = 무제한 (같은 적은 한 번만 맞는다)
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
     public class Projectile : MonoBehaviour
     {
@@ -73,7 +70,7 @@ namespace Game.Weapons
 
             enemy.TakeDamage(damage);
             if (pierceRemaining < 0)
-                return; // 무제한 관통: 비행 거리 끝에서만 사라진다
+                return;
             if (pierceRemaining == 0)
                 Despawn();
             else

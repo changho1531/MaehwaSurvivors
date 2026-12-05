@@ -12,10 +12,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [7-L] 사운드: 가짜 출력으로 바꿔 "이벤트 → 어떤 소리가 실제로 나갔나"를 확인한다.
-    /// 처치 · 피격 간격 · 레벨업 · 카드 · 보스 등장(BGM 전환) · 혈풍선 반복 · 일시정지 중 전투 소리 차단 · 성장 완료 · 결과 소리.
-    /// </summary>
+    // 가짜 출력으로 바꿔 "이벤트 → 어떤 소리가 실제로 나갔나"를 확인한다
     public class SoundTests
     {
         class FakeOutput : ISoundOutput
@@ -47,7 +44,7 @@ namespace Game.Tests.PlayMode
         {
             yield return scene.Load();
             scene.StopSpawningAndClear();
-            scene.Weapon.enabled = false; // 매화검기 발사 · 적 피격 소리가 섞이지 않게
+            scene.Weapon.enabled = false; // 다른 소리가 섞이지 않게
             audio = AudioManager.Current;
             Assert.IsNotNull(audio, "GameBootstrap이 AudioManager를 만들지 않았다");
             fake = new FakeOutput();
@@ -115,7 +112,7 @@ namespace Game.Tests.PlayMode
             scene.Level.AddXp(scene.Level.RequiredXp);
             Assert.AreEqual(GameState.LevelUp, GameManager.Current.CurrentState);
             Assert.AreEqual(1, fake.Count(SoundId.LevelUp));
-            yield return WaitRealtime(0.4f); // 입력 잠금 · 차례 등장
+            yield return WaitRealtime(0.4f); // 입력 잠금·차례 등장
             Assert.AreEqual(2, fake.Count(SoundId.Card_Appear), "카드 2장 = 등장 소리 2번");
             Assert.IsTrue(scene.LevelUpFlow.Choose(0));
             Assert.AreEqual(1, fake.Count(SoundId.Card_Select));
@@ -144,7 +141,7 @@ namespace Game.Tests.PlayMode
                     whirl = pattern;
             Assert.IsNotNull(whirl);
             var health = scene.Player.GetComponent<PlayerHealth>();
-            health.IncomingDamageMultiplier = 0f; // 회전 피해로 죽어 게임 오버가 되지 않게
+            health.IncomingDamageMultiplier = 0f; // 회전 피해로 게임 오버가 되지 않게
 
             bool executed = false, ended = false;
             behaviour.PatternExecuted += x => executed |= x == whirl;
@@ -188,7 +185,6 @@ namespace Game.Tests.PlayMode
         {
             var inventory = scene.Inventory;
             var catalog = inventory.Catalog.weapons;
-            // 마지막 무기 하나만 남기고 전부 최대 레벨
             for (int i = 0; i < catalog.Count; i++)
                 while (inventory.GetLevel(catalog[i]) < catalog[i].maxLevel - (i == catalog.Count - 1 ? 1 : 0))
                     inventory.Apply(catalog[i]);

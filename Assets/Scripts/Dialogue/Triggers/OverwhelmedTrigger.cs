@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    /// <summary>OVERWHELMED: 화면 안 적이 기준 수 이상인 상태가 기준 시간 넘게 지속 (중). 기준 아래로 내려갔다가 다시 쌓여야 다시 감지.</summary>
+    // 기준 아래로 내려갔다가 다시 쌓여야 다시 감지
     public class OverwhelmedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.OVERWHELMED;
@@ -14,7 +14,7 @@ namespace Game.Dialogue
 
         void Update()
         {
-            float dt = Time.deltaTime; // 게임 시간: 일시정지 · 카드 화면 동안은 지속 시간도 멈춘다
+            float dt = Time.deltaTime; // 게임 시간: 일시정지 중엔 지속 시간도 멈춘다
             if (!Director.IsOn || dt <= 0f)
                 return;
 
@@ -30,8 +30,7 @@ namespace Game.Dialogue
                 return;
             }
             heldFor += dt;
-            // 받아들여졌을 때만 "말했음"으로 — 쌓이는 동안 포위 대사가 먼저 나가 간격에 걸리면 영영 말하지 못했다.
-            // 압도된 상태가 이어지는 동안은 다음 기회(간격이 지난 뒤)에 다시 시도한다 (강적 첫 조우와 같은 방식)
+            // 받아들여졌을 때만 "말했음"으로 — 간격에 걸려도 상태가 이어지면 다음 기회에 다시 시도
             if (!raised && heldFor > Settings.overwhelmedSeconds)
                 raised = Raise($"화면 안 적 {visible}마리");
         }

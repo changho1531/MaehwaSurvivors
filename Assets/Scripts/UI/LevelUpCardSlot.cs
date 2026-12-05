@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>레벨업 카드 1장 UI. 내용을 그리기만 하고, 클릭 처리는 LevelUpCardView가 연결한다.</summary>
+    // 그리기만 하고 클릭 처리는 LevelUpCardView가 연결한다
     public class LevelUpCardSlot : MonoBehaviour
     {
         [SerializeField] Button button;
@@ -31,7 +31,6 @@ namespace Game.UI
                 iconImage.sprite = card.Weapon.icon;
                 iconImage.enabled = card.Weapon.icon != null;
             }
-            // 신규: 한 줄 설명 / 강화: 수치표에서 계산한 변화 목록 (7-D절)
             if (card.IsNew)
             {
                 kindText.text = "신규";

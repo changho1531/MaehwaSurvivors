@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    /// <summary>웨이브 전환 · [보스 소환](조기 소환). 10분 자동 등장은 버튼 소리 없이 보스 등장 소리만.</summary>
+    // 10분 자동 등장은 버튼 소리 없이 보스 등장 소리만
     public class WaveSounds : SoundBinder
     {
         [SerializeField] WaveDirector waves;

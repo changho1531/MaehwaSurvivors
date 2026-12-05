@@ -3,7 +3,6 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>프레임 순서: 1회 재생은 마지막에 멈춤, 반복은 loopFrom부터 (자하호신강 = 펼침 1회 + 유지 반복).</summary>
     public class FrameAnimationTests
     {
         [TestCase(0, false, 0, 0)]

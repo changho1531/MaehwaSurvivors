@@ -6,11 +6,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>
-    /// 지면 강타의 충격파 고리 (8-C). 0 → 최대 반경으로 퍼지며, 고리(두께)가 플레이어를 지나가는 순간 1회만 판정한다.
-    /// 이미 지나간 안쪽에 서 있으면 맞지 않는다. 한 프레임에 고리가 플레이어를 건너뛰어도 놓치지 않도록
-    /// "이전 반경 ~ 지금 반경" 구간 전체로 판정한다. 게임 시간 기준.
-    /// </summary>
+    // 고리가 플레이어를 지나가는 순간 1회 판정. 한 프레임에 건너뛰어도 놓치지 않게 "이전 반경 ~ 지금 반경" 구간으로 판정한다.
     public class ShockwaveRing : MonoBehaviour
     {
         [SerializeField] Color color = new(1f, 0.22f, 0.18f, 0.9f);
@@ -87,7 +83,7 @@ namespace Game.Enemies.Boss
             }
         }
 
-        // 원/링 그림은 지름 1 (반경 0.5) — 판정 반경에 맞춰 키운다
+        // 그림은 지름 1
         void SetVisualRadius(float radius) => transform.localScale = Vector3.one * Mathf.Max(0.01f, radius * 2f);
     }
 }

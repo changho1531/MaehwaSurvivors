@@ -12,12 +12,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [저주술사 8-B절] 거리 유지(물러나지 않음), 5초마다 경고 → 장판, 화면 밖이면 안 쏨, 장판 데미지(자하호신강 감소 포함),
-    /// 저주(×0.8, 벗어난 뒤 2초, 중첩 없음, 매화보와 곱연산), 10초마다 도병 2마리(상한 내), 넉백 면역,
-    /// 웨이브 3/4/5 등장 간격 · 동시 최대 수 · 보스전 미등장, 죽어도 장판 · 소환 유지.
-    /// 시간을 기다리는 테스트는 게임 속도를 올려 짧게 돌린다.
-    /// </summary>
+    // 시간을 기다리는 테스트는 게임 속도를 올려 짧게 돌린다
     public class SorcererTests
     {
         readonly InGameScene scene = new();
@@ -146,7 +141,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator C4_Zone_WarningNoDamage_Then15OverThreeSeconds()
         {
             var sorcerer = Spawn(new Vector2(4f, 0f));
-            yield return new WaitForFixedUpdate(); // 대상(플레이어)을 한 번 읽은 뒤
+            yield return new WaitForFixedUpdate(); // 대상을 한 번 읽은 뒤
             float hp = health.CurrentHp;
             sorcerer.CastZone(scene.Player.transform.position);
             yield return WaitGameSeconds(0.9f);
@@ -164,7 +159,7 @@ namespace Game.Tests.PlayMode
         {
             var sorcerer = Spawn(new Vector2(4f, 0f));
             yield return new WaitForFixedUpdate();
-            health.IncomingDamageMultiplier = 0.8f; // 자하호신강 Lv1 막이 켜진 상태
+            health.IncomingDamageMultiplier = 0.8f; // 호신강 Lv1 막이 켜진 상태
             float hp = health.CurrentHp;
             sorcerer.CastZone(scene.Player.transform.position);
             sorcerer.CastZone((Vector2)scene.Player.transform.position + new Vector2(0f, 5f)); // 밖
@@ -187,7 +182,7 @@ namespace Game.Tests.PlayMode
             Assert.IsTrue(curse.IsCursed, "장판 안이면 저주");
             Assert.AreEqual(movement.MoveSpeed * 0.8f, movement.CurrentSpeed, 0.001f);
 
-            // 장판 밖으로 옮긴다 → 그 순간부터 2초
+            // 장판 밖으로 → 그 순간부터 2초
             var body = scene.Player.GetComponent<Rigidbody2D>();
             body.position += new Vector2(0f, 4f);
             scene.Player.transform.position = body.position;
@@ -208,7 +203,7 @@ namespace Game.Tests.PlayMode
         public void C7_Curse_MultipliesWithStepBoost()
         {
             var movement = scene.Player;
-            movement.SpeedMultiplier = 1.25f; // 매화보 최대 가속 (15% + 10%)
+            movement.SpeedMultiplier = 1.25f; // 매화보 최대 가속
             curse.Apply(0.2f, 2f);
             Assert.AreEqual(movement.MoveSpeed * 1f, movement.CurrentSpeed, 0.001f, "1.25 × 0.8 = 기본 속도");
             movement.SpeedMultiplier = 1.15f; // 맞아서 가속 꺼짐
@@ -323,19 +318,19 @@ namespace Game.Tests.PlayMode
             var waves = spawner.Waves;
             Assert.AreEqual(0, spawner.AdvanceSpecials(100f), "웨이브 1 · 2에는 없음");
 
-            waves.Advance(240f); // 웨이브 3
+            waves.Advance(240f);
             Assert.AreEqual(1, spawner.AdvanceSpecials(0.01f), "웨이브 시작 순간 첫 1마리");
             Assert.AreEqual(0, spawner.AdvanceSpecials(39f));
             Assert.AreEqual(1, spawner.AdvanceSpecials(1.1f), "40초 간격");
             Assert.AreEqual(0, spawner.AdvanceSpecials(40f), "동시 최대 2 → 건너뜀");
             Assert.AreEqual(2, spawner.PoolOf(sorcererPrefab).CountActive);
 
-            waves.Advance(360f); // 웨이브 4: 최대 3, 30초
+            waves.Advance(360f); // 웨이브 4
             Assert.AreEqual(1, spawner.AdvanceSpecials(0.01f));
             Assert.AreEqual(0, spawner.AdvanceSpecials(30f), "3마리 → 건너뜀");
 
             spawner.PoolOf(sorcererPrefab).ReleaseAll();
-            waves.Advance(480f); // 웨이브 5: 20초
+            waves.Advance(480f); // 웨이브 5
             Assert.AreEqual(1, spawner.AdvanceSpecials(0.01f));
             Assert.AreEqual(1, spawner.AdvanceSpecials(20f));
 

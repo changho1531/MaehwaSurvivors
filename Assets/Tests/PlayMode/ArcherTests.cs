@@ -9,10 +9,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [8-A절 혈영궁수] 사거리 밖 접근·안에서 정지, 0.5초 떨림 후 그 순간 플레이어 위치로 발사, 2초 간격,
-    /// 떨림 중 이탈 시 취소, 화살 1회 데미지·다른 적 통과·비행 거리 끝 소멸, 일시정지 중 정지. (스폰 구성은 WaveTests)
-    /// </summary>
     public class ArcherTests
     {
         readonly InGameScene scene = new();
@@ -88,7 +84,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator A2_WindupHalfSecond_ThenFiresAtPlayerPosition_AtSetSpeed()
         {
             var archer = SpawnArcher(new Vector2(2.5f, 0f));
-            yield return new WaitForFixedUpdate(); // 행동은 물리 스텝에서 돈다
+            yield return new WaitForFixedUpdate();
             Assert.IsTrue(archer.IsWindingUp, "사거리 안: 바로 떨림 시작");
             float windupStart = Time.time;
 
@@ -121,7 +117,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator A4_PlayerLeavesDuringWindup_ShotCancelled_ArcherFollows()
         {
             var archer = SpawnArcher(new Vector2(2.5f, 0f));
-            yield return new WaitForFixedUpdate(); // 행동은 물리 스텝에서 돈다
+            yield return new WaitForFixedUpdate();
             Assert.IsTrue(archer.IsWindingUp);
 
             MovePlayer((Vector2)scene.Player.transform.position + new Vector2(-6f, 0f));
@@ -150,7 +146,7 @@ namespace Game.Tests.PlayMode
             var archer = SpawnArcher(new Vector2(2.5f, 0f));
             yield return WaitUntil(() => shots.Count > 0, 1f);
             var arrow = shots[0].arrow;
-            // 쏜 직후 옆으로 비킨다 (조준은 쏘는 순간의 위치라 이제 빗나간다). 사거리 안이라 궁수는 그대로 있다.
+            // 조준은 쏘는 순간의 위치라 옆으로 비키면 빗나간다
             MovePlayer((Vector2)scene.Player.transform.position + new Vector2(0f, 1.5f));
             float startHp = health.CurrentHp;
             Vector2 start = arrow.transform.position;

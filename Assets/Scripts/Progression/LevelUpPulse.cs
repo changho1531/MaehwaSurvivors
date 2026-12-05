@@ -4,11 +4,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    /// <summary>
-    /// 레벨업 순간 플레이어 주변으로 금색 고리가 퍼진다 (연출만). PlayerLevel.LeveledUp만 구독한다 (Observer).
-    /// 레벨업 직후 카드가 뜨며 게임 시간이 멈추므로 실시간 기준 — 카드 뒤에서도 끝까지 퍼진다.
-    /// 고리는 처음 한 번 만들어 두고 재사용한다 (레벨업마다 생성/파괴하지 않음).
-    /// </summary>
+    // 레벨업 직후 카드로 게임 시간이 멈추므로 실시간 기준이라 카드 뒤에서도 끝까지 퍼진다
     public class LevelUpPulse : MonoBehaviour
     {
         [SerializeField] PlayerLevel level;
@@ -38,7 +34,7 @@ namespace Game.Progression
                 go.transform.SetParent(transform, false);
                 go.transform.localPosition = new Vector3(0f, centerHeight, 0f);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = ProceduralCircle.Ring; // 지름 1칸 링 (자하호신강 · 저주 장판과 같은 코드 그림)
+                sr.sprite = ProceduralCircle.Ring;
                 sr.sortingOrder = sortingOrder;
                 sr.enabled = false;
                 renderers[i] = sr;

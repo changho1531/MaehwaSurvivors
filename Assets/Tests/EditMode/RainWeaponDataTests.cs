@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[만천화우 7-F절] 카드 문구, 화면 사각형.</summary>
     public class RainWeaponDataTests
     {
         [Test]

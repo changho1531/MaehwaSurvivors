@@ -3,7 +3,6 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[HUD] 생존 시간 표기 mm:ss.</summary>
     public class RunStatsTests
     {
         [TestCase(0f, "00:00")]

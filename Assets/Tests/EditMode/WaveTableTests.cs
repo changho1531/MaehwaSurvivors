@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[웨이브 9-B절] 경과 시간 → 웨이브 번호, 이동속도 상한, 구성 비율 고르기.</summary>
     public class WaveTableTests
     {
         WaveTable table;

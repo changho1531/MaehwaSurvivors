@@ -7,17 +7,13 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [시연용 스폰 증가 7-D절 2] 조정 목표 측정: 매화검기 Lv1만 가진 채 제자리에 서 있을 때, 2분 시점 화면 안 적 수가
-    /// 화면의 약 1/5(약 35마리 ※)인지 본다. 측정값은 콘솔에 "[SpawnBalance]"로 남겨 작업정리에 옮긴다.
-    /// 무적 + 자석 끄기로 "죽거나 레벨업해서 조건이 바뀌는" 일을 막는다.
-    /// </summary>
+    // 매화검기 Lv1로 제자리에서 2분 시점 화면 안 적 수를 측정한다. 무적 + 자석 끄기로 조건이 바뀌지 않게 한다.
     public class SpawnBalanceTests
     {
         const float MeasureAt = 120f;
         const int Target = 35;
-        const int Tolerance = 8; // ※ 무작위 스폰 편차 허용
-        const float Speed = 4f;   // 게임 시간 가속 (실제 대기 시간 단축)
+        const int Tolerance = 8; // 무작위 스폰 편차 허용
+        const float Speed = 4f; // 게임 시간 가속
 
         readonly InGameScene scene = new();
 
@@ -33,7 +29,7 @@ namespace Game.Tests.PlayMode
         {
             yield return scene.Load();
             Object.FindFirstObjectByType<PlayerHealth>().Invincible = true;
-            scene.Magnet.enabled = false; // XP를 먹지 않아 레벨업(무기 강화)이 일어나지 않게
+            scene.Magnet.enabled = false; // 레벨업(무기 강화)이 일어나지 않게
             Time.timeScale = Speed;
 
             int samples = 0;

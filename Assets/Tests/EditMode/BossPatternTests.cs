@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[보스 8-C절] 패턴 사용 조건(거리 · 페이즈), 고르기 규칙(직전 패턴 제외 · 쿨타임), 데이터 에셋 수치.</summary>
     public class BossPatternTests
     {
         const string Folder = "Assets/Data/Enemies/Boss/";

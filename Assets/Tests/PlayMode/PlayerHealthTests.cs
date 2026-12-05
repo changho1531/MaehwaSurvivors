@@ -7,10 +7,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [7-B절] 접촉 중 초당 데미지(무적 없음, 마리 수 합산), HP 0 → GameOver·시간 정지·Died 1회,
-    /// 레벨업과 겹치면 GameOver 우선, 일시정지 중 무피해, 피격 연출(틴트·복귀).
-    /// </summary>
     public class PlayerHealthTests
     {
         readonly InGameScene scene = new();
@@ -48,7 +44,7 @@ namespace Game.Tests.PlayMode
                 yield return new WaitForFixedUpdate();
         }
 
-        // 플레이어 콜라이더(발 위치) 옆에 두고 추적시켜 계속 밀고 들어오게 한다 → 접촉이 유지된다
+        // 추적시켜 계속 밀고 들어오게 해 접촉을 유지한다
         Game.Enemies.Enemy SpawnTouching(Vector2 side) => scene.SpawnAt(side * 0.9f, chase: true);
 
         [UnityTest]
@@ -83,9 +79,8 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator H2b_Surrounded_SixOrMoreTouchAtOnce()
         {
-            // 7-B 규칙 1-A: 적끼리 충돌하지 않으므로 8마리가 몰려들면 대부분(약 6마리 이상)이 동시에 닿는다.
+            // 적끼리 충돌하지 않으므로 8마리가 몰려들면 대부분이 동시에 닿는다
             Game.Enemies.Enemy first = null;
-            // 실제처럼 거리를 달리해 차례로 도착시킨다
             for (int i = 0; i < 8; i++)
             {
                 float a = i * Mathf.PI * 2f / 8;
@@ -93,7 +88,7 @@ namespace Game.Tests.PlayMode
                 first ??= e;
             }
             float dps = first.Data.contactDps;
-            yield return WaitFixed(0.8f); // 밀고 들어와 자리를 잡을 때까지 (최대 HP 100이라 짧게 잰다)
+            yield return WaitFixed(0.8f);
 
             float start = health.CurrentHp;
             yield return WaitFixed(0.5f);
@@ -110,7 +105,7 @@ namespace Game.Tests.PlayMode
 
             health.TakeDamage(health.MaxHp - 1f);
             Assert.IsFalse(health.IsDead);
-            // 같은 프레임에 여러 적이 마지막 데미지를 주는 상황 (Pause 전이 전에 연속 호출)
+            // 같은 프레임에 여러 적이 마지막 데미지를 주는 상황
             health.TakeDamage(5f);
             health.TakeDamage(5f);
             yield return null;
@@ -125,7 +120,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator H4_DeathAndLevelUpSameFrame_GameOverWins_NoCards()
         {
             health.TakeDamage(health.MaxHp - 1f);
-            // 같은 프레임: 접촉 사망 → 레벨업 XP 습득 (물리가 Update보다 먼저 도는 실제 순서)
+            // 물리가 Update보다 먼저 도는 실제 순서
             health.TakeDamage(10f);
             scene.Level.AddXp(scene.Level.RequiredXp);
             yield return null;
@@ -159,7 +154,7 @@ namespace Game.Tests.PlayMode
             Assert.IsTrue(feedback.IsBeingHit);
             Assert.Less(feedback.CurrentTint.g, 0.6f, "맞는 동안 빨간 틴트");
 
-            scene.Spawner.Pool.Release(enemy); // 데미지 중단
+            scene.Spawner.Pool.Release(enemy);
             float end = Time.time + 0.6f;
             while (Time.time < end)
                 yield return null;

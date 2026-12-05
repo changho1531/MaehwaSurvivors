@@ -4,10 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>
-    /// 공용 확인창 (설계서 7-C절): 문구 + [확인]/[취소]. 일시정지의 타이틀 이동, 타이틀의 나가기에서 같은 프리팹을 재사용한다.
-    /// 무엇을 확인하는지는 호출하는 쪽이 문구와 콜백으로 넘기므로, 확인창은 쓰임새를 모른다.
-    /// </summary>
+    // 공용 확인창. 무엇을 확인하는지는 호출하는 쪽이 문구와 콜백으로 넘기므로 쓰임새를 모른다.
     public class ConfirmDialog : MonoBehaviour
     {
         [SerializeField] GameObject panel;
@@ -40,7 +37,7 @@ namespace Game.UI
 
         public void Confirm() => Close(onConfirm);
 
-        /// <summary>[취소] 버튼, 또는 확인창이 떠 있을 때 ESC (7-C 예외).</summary>
+        // [취소] 버튼, 또는 확인창이 떠 있을 때 ESC
         public void Cancel() => Close(onCancel);
 
         void Close(Action callback)

@@ -11,13 +11,10 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// 한 판 통째로: 타이틀 [게임 시작] → 자동 전투(입력 없이 제자리) → 레벨업마다 첫 카드 선택 → 사망 → 결과 화면 → 재도전.
-    /// 개별 기능 테스트가 놓치는 "시스템끼리 이어 붙였을 때"의 문제(에러 로그, 멈춤, 상태 꼬임)를 잡는다.
-    /// </summary>
+    // 한 판 통째로 돌려, 기능 테스트가 놓치는 시스템 간 연결 문제(에러 로그·멈춤·상태 꼬임)를 잡는다
     public class FullRunSmokeTests
     {
-        const float Speed = 4f;          // 게임 시간 가속 (실제 대기 시간 단축)
+        const float Speed = 4f; // 게임 시간 가속
         const float MaxGameSeconds = 400f;
 
         [UnityTearDown]
@@ -57,8 +54,7 @@ namespace Game.Tests.PlayMode
             while (GameManager.Current.CurrentState != GameState.GameOver && stats.Elapsed < MaxGameSeconds)
             {
                 var state = GameManager.Current.CurrentState;
-                // 제자리에 선 봇은 멀리서 죽은 적의 구슬을 줍지 못해, 스폰 곡선에 따라 레벨업 전에 죽을 수 있다.
-                // 이 테스트는 밸런스가 아니라 흐름(레벨업 카드 포함)을 보므로 레벨업 1회분을 직접 준다. 밸런스는 SpawnBalanceTests.
+                // 제자리 봇은 구슬을 줍지 못해 레벨업 전에 죽을 수 있다. 흐름을 보려는 테스트라 레벨업 1회분을 직접 준다
                 if (!xpGranted && state == GameState.Play && stats.Elapsed >= 10f)
                 {
                     xpGranted = true;
@@ -90,7 +86,7 @@ namespace Game.Tests.PlayMode
             bool diedNaturally = GameManager.Current.CurrentState == GameState.GameOver;
             Debug.Log($"[SMOKE] 자연 사망 {(diedNaturally ? "예" : "아니오")}\n" + report);
 
-            // 밸런스상 안 죽을 수도 있다(그 자체는 기록만). 결과 화면 흐름을 보려고 강제로 사망시킨다.
+            // 안 죽을 수도 있어 결과 화면 흐름을 보려고 강제 사망
             if (!diedNaturally)
             {
                 Time.timeScale = 1f;
@@ -102,7 +98,6 @@ namespace Game.Tests.PlayMode
             Assert.GreaterOrEqual(levelUps, 1, "한 판에 최소 한 번은 레벨업");
             Assert.AreEqual(0f, Time.timeScale, "GameOver 중 시간 정지");
 
-            // 결과 화면 → 재도전
             float fadeEnd = Time.realtimeSinceStartup + 2f;
             while (Time.realtimeSinceStartup < fadeEnd)
                 yield return null;

@@ -8,11 +8,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [자하호신강 7-G절] 켜진 동안 받는 피해 감소(직접·접촉), 꺼진 뒤부터 쿨타임, 켜진 채 다시 켜지지 않음,
-    /// 최대 레벨에서만 꺼질 때 회복, 체력 가득이면 회복 0, 일시정지 중 정지, 피격 연출, 카탈로그 등록.
-    /// 주기를 짧게 하려고 카탈로그 에셋을 복제해 수치만 바꾼다 (에셋 원본은 건드리지 않는다).
-    /// </summary>
+    // 주기를 짧게 하려고 카탈로그 에셋을 복제해 수치만 바꾼다
     public class ShieldWeaponTests
     {
         readonly InGameScene scene = new();
@@ -179,7 +175,7 @@ namespace Game.Tests.PlayMode
             Acquire();
             yield return WaitUntil(() => shield.IsShieldActive, 1f);
             Time.timeScale = 0f;
-            float end = Time.realtimeSinceStartup + 1f; // 지속시간(0.6초)보다 길게
+            float end = Time.realtimeSinceStartup + 1f; // 지속시간보다 길게
             while (Time.realtimeSinceStartup < end)
                 yield return null;
             Assert.IsTrue(shield.IsShieldActive, "일시정지 중에는 꺼지지 않는다");

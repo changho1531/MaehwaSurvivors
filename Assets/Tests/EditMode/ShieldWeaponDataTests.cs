@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[자하호신강 7-G절] 감소율·지속, 최대 레벨 회복량, 카드 문구.</summary>
     public class ShieldWeaponDataTests
     {
         ShieldWeaponData data;

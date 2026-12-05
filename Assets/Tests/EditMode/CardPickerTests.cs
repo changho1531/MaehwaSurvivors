@@ -4,7 +4,6 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[레벨업 카드] 후보에서 2개 무작위 추출, 중복 없음, 부족하면 있는 만큼 (설계서 6절).</summary>
     public class CardPickerTests
     {
         readonly List<string> result = new();

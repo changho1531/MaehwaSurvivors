@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[기능 8] 오브젝트 풀링 — Instantiate/Destroy 대신 재사용.</summary>
     public class ComponentPoolTests
     {
         readonly List<Object> created = new();

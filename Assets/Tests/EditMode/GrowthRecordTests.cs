@@ -3,7 +3,6 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[7-I절 측정 기록] 레벨 도달 시각을 순서대로, 경험치를 30초 구간별로 모은다.</summary>
     public class GrowthRecordTests
     {
         [Test]

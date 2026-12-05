@@ -3,16 +3,12 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 매화보 꽃잎 연출 (설계서 7-H 연출). 새 그림 없이 기본 파티클: 움직일 때만 발밑에서 방출,
-    /// 가속 중에는 방출량·수명을 늘려 꼬리처럼 길게 남긴다. 월드 좌표로 시뮬레이션해 지나간 자리에 남는다.
-    /// 판정과 무관하며, 파티클 수치는 여기서 한 번에 설정해 인스펙터 값만으로 조정한다.
-    /// </summary>
+    // 움직일 때만 발밑에서 방출, 가속 중에는 길게. 월드 좌표 시뮬레이션이라 지나간 자리에 남는다.
     [RequireComponent(typeof(ParticleSystem))]
     public class PetalTrail : MonoBehaviour
     {
         [Header("※ 예시값")]
-        [SerializeField] Color color = new(0.788f, 0.482f, 0.580f, 1f); // 매화분홍 #C97B94
+        [SerializeField] Color color = new(0.788f, 0.482f, 0.580f, 1f); // #C97B94
         [SerializeField] Vector2 footOffset = new(0f, 0.05f);
         [SerializeField, Min(0f)] float spawnRadius = 0.25f;
         [SerializeField] Vector2 size = new(0.07f, 0.13f);
@@ -57,7 +53,6 @@ namespace Game.Weapons
             var emission = particles.emission;
             emission.rateOverTime = 0f;
 
-            // 사라질 때 투명해지게
             var fade = particles.colorOverLifetime;
             fade.enabled = true;
             var gradient = new Gradient();
@@ -74,7 +69,6 @@ namespace Game.Weapons
             particles.Play();
         }
 
-        /// <summary>moving: 움직이는 중이면 방출 / boosted: 가속 중이면 강하게·길게. 꺼지면 바로 평소로.</summary>
         public void SetState(bool moving, bool boosted)
         {
             IsEmitting = moving;

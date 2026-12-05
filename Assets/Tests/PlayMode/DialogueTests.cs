@@ -11,10 +11,6 @@ using Object = UnityEngine.Object;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [13절] AI 대사 (서버 없이 가짜 클라이언트로): 시작 대사 요청 내용, 성공 시 말풍선 · 표시 시간 후 사라짐,
-    /// 실패 시 화면 표시 없음, 체력 위험 재감지, 게임 오버 뒤 온 응답은 버림, 꺼짐 스위치.
-    /// </summary>
     public class DialogueTests
     {
         class FakeClient : IDialogueClient
@@ -30,7 +26,7 @@ namespace Game.Tests.PlayMode
                 if (result.HasValue)
                     done(result.Value);
                 else
-                    Pending.Add(done); // 응답 지연
+                    Pending.Add(done);
             }
         }
 
@@ -62,7 +58,7 @@ namespace Game.Tests.PlayMode
             yield return null;
         }
 
-        // 원본 에셋을 건드리지 않게 복사본으로 간격을 없앤다
+        // 원본 에셋을 건드리지 않게 복사본으로
         void UseQuickSettings(float bubbleSeconds = 4f)
         {
             settings = Object.Instantiate(director.Settings);
@@ -113,7 +109,7 @@ namespace Game.Tests.PlayMode
             UseQuickSettings();
             director.Bubble.Hide();
             fake.Reply = _ => DialogueResult.Fail("연결 실패 (테스트)");
-            LogAssert.ignoreFailingMessages = true; // 에디터 콘솔 경고는 의도된 것
+            LogAssert.ignoreFailingMessages = true; // 콘솔 경고는 의도된 것
             health.TakeDamage(health.MaxHp * 0.8f);
             yield return null;
             LogAssert.ignoreFailingMessages = false;
@@ -146,7 +142,7 @@ namespace Game.Tests.PlayMode
         {
             UseQuickSettings();
             director.Bubble.Hide();
-            fake.Reply = _ => null; // 응답 지연
+            fake.Reply = _ => null;
             health.TakeDamage(health.MaxHp * 0.75f);
             yield return null;
             Assert.AreEqual(1, fake.Pending.Count);
@@ -162,7 +158,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator D7_EliteSeen_WhileOtherPending_SaidLaterNotLost()
         {
             UseQuickSettings();
-            fake.Reply = _ => null; // 응답 지연
+            fake.Reply = _ => null;
             health.TakeDamage(health.MaxHp * 0.75f);
             yield return null;
             Assert.AreEqual(1, fake.Pending.Count);
@@ -189,7 +185,7 @@ namespace Game.Tests.PlayMode
             UseQuickSettings();
             settings.overwhelmedCount = 3;
             settings.overwhelmedSeconds = 0.1f;
-            fake.Reply = _ => null; // 응답 지연
+            fake.Reply = _ => null;
             health.TakeDamage(health.MaxHp * 0.75f);
             yield return null;
             Assert.AreEqual(1, fake.Pending.Count);

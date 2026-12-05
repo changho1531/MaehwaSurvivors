@@ -8,7 +8,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[기능 10~11 + 매화검기(설계서 7절)] 가장 가까운 적(사거리 무제한) 또는 바라보는 방향으로 발사, 비행 거리 제한, 맞은 적은 Dead.</summary>
     public class WeaponTests
     {
         readonly InGameScene scene = new();
@@ -85,7 +84,7 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator M6_FiresFromBodyCenter_NotFeet()
         {
-            // 7절 무기 원점: 발 위치 + 위쪽 오프셋(몸통 중앙)에서 발사
+            // 발 위치 + 위쪽 오프셋(몸통 중앙)에서 발사
             Vector2? firedAt = null;
             scene.Weapon.Fired += (p, _) => firedAt ??= p.transform.position;
             yield return WaitUntil(() => firedAt.HasValue, 1.5f);
@@ -144,7 +143,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator F10_FiresTowardNearestEnemy()
         {
             var far = scene.SpawnAt(new Vector2(-7f, 0f), chase: false);
-            // 아래쪽에 둔다: 시작 직후 위쪽(초기 바라보는 방향)으로 나간 검기에 맞지 않게.
+            // 시작 직후 위쪽으로 나간 검기에 맞지 않게 아래에 둔다
             var near = scene.SpawnAt(new Vector2(0f, -4f), chase: false);
 
             yield return WaitUntil(() => shots.Count > 0, 1.5f);
@@ -158,7 +157,7 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator F10_FiresOncePerSecond()
         {
-            // 한 발에 한 마리씩 처치되므로 여러 마리를 서로 다른 방향에 고정해 둔다.
+            // 한 발에 한 마리씩 처치되므로 서로 다른 방향에 고정
             for (int i = 0; i < 6; i++)
             {
                 float angle = i * 60f * Mathf.Deg2Rad;
@@ -204,7 +203,7 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator F11_ProjectileHitsOnlyOneEnemy()
         {
-            // 일직선으로 두 마리를 세워도 투사체 하나는 한 마리만 맞힌다 (관통은 무기 강화 단계에서).
+            // 관통이 없으면 일직선 두 마리 중 한 마리만 맞는다
             var first = scene.SpawnAt(new Vector2(3f, 0f), chase: false);
             var second = scene.SpawnAt(new Vector2(4.2f, 0f), chase: false);
 
@@ -235,7 +234,6 @@ namespace Game.Tests.PlayMode
             yield return WaitUntil(() => shots.Count > 0, 1.5f);
             Assert.IsNotEmpty(shots);
 
-            // 발사 직후 적을 멀리 치워 빗나가게 만든다.
             var away = new Vector2(0f, 50f);
             enemy.GetComponent<Rigidbody2D>().position = away;
             enemy.transform.position = away;
@@ -266,7 +264,7 @@ namespace Game.Tests.PlayMode
             yield return WaitUntil(() => shots.Count > 0, 1.5f);
             Assert.IsNotEmpty(shots);
 
-            // 다음 발사(쿨타임 0.8초) 전에 한 발로 셋 다 맞아야 한다
+            // 다음 발사 전에 한 발로 셋 다 맞아야 한다
             yield return Wait(0.6f);
             Assert.AreEqual(1, shots.Count);
             foreach (var enemy in line)

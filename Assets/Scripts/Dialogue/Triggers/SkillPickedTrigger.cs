@@ -3,10 +3,7 @@ using Game.Weapons;
 
 namespace Game.Dialogue
 {
-    /// <summary>
-    /// SKILL_PICKED: 대기 레벨업이 모두 끝나 Play로 돌아온 순간 1회 (중). 여러 장을 연달아 골랐으면 마지막 카드를 말한다.
-    /// 카드 화면 밖(개발자 모드 획득 등)에서 생긴 획득 · 강화는 세지 않는다.
-    /// </summary>
+    // 대기 레벨업이 모두 끝나 Play로 돌아온 순간 마지막 카드를 말한다. 카드 화면 밖 획득은 세지 않는다.
     public class SkillPickedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.SKILL_PICKED;

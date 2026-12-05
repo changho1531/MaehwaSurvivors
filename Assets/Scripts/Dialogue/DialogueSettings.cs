@@ -5,10 +5,6 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    /// <summary>
-    /// AI 캐릭터 대사 설정 (ScriptableObject 데이터). 수치를 코드가 아니라 에셋에 두어 인스펙터에서 바로 조정한다.
-    /// 모든 수치는 ※ 예시값.
-    /// </summary>
     [CreateAssetMenu(menuName = "Game/Dialogue Settings", fileName = "DialogueSettings")]
     public class DialogueSettings : ScriptableObject
     {
@@ -53,7 +49,6 @@ namespace Game.Dialogue
             public string label;
         }
 
-        /// <summary>글자 수에 비례한 말풍선 표시 시간. 짧은 말은 빨리, 긴 말은 읽을 시간을 준다.</summary>
         public float BubbleSeconds(int charCount) =>
             Mathf.Clamp(bubbleBaseSeconds + bubbleSecondsPerChar * charCount, bubbleMinSeconds, bubbleMaxSeconds);
     }

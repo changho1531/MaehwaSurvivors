@@ -4,11 +4,7 @@ using UnityEngine;
 
 namespace Game.Map
 {
-    /// <summary>
-    /// 바닥 장식 흩뿌리기 (설계서 9-A절 규칙 3~7). 맵을 일정 크기 구역으로 나누고, 카메라 주변 구역에만 장식을 둔다.
-    /// 구역 좌표를 시드로 배치를 정하므로 되돌아오면 같은 장식이 같은 자리에 있다.
-    /// 장식은 풀에서 꺼내고, 범위를 벗어난 구역의 장식은 풀로 돌려 재사용한다. 충돌체가 없어 이동을 막지 않는다.
-    /// </summary>
+    // 맵을 구역으로 나눠 카메라 주변 구역에만 장식을 풀에서 꺼내 둔다. 구역 좌표를 시드로 써서 되돌아와도 같은 자리에 같은 장식이 있다.
     public class DecorationScatter : MonoBehaviour
     {
         public struct Placement
@@ -43,7 +39,7 @@ namespace Game.Map
 
         void Awake()
         {
-            // 장식 하나 = SpriteRenderer만 있는 오브젝트. 프리팹 에셋 대신 비활성 견본을 풀 원본으로 쓴다.
+            // 프리팹 대신 비활성 견본을 풀 원본으로 쓴다
             var template = new GameObject("DecorationTemplate").AddComponent<SpriteRenderer>();
             template.sortingOrder = sortingOrder;
             template.transform.SetParent(transform, false);
@@ -58,7 +54,6 @@ namespace Game.Map
                 Refresh(follow.position);
         }
 
-        /// <summary>center 주변 구역을 채우고 멀어진 구역을 회수한다. 구역이 바뀔 때만 일한다.</summary>
         public void Refresh(Vector2 center)
         {
             var c = ChunkOf(center, chunkSize);
@@ -103,11 +98,10 @@ namespace Game.Map
         public static Vector2Int ChunkOf(Vector2 position, float chunkSize) =>
             new(Mathf.FloorToInt(position.x / chunkSize), Mathf.FloorToInt(position.y / chunkSize));
 
-        /// <summary>구역 하나의 장식 배치. 같은 (구역, 시드)면 항상 같은 결과 — 되돌아와도 풍경이 그대로인 이유.</summary>
         public static void Layout(Vector2Int chunk, int seed, float chunkSize, Vector2Int perChunk, int spriteCount, List<Placement> result)
         {
             result.Clear();
-            // UnityEngine.Random은 전역 상태라 다른 시스템(스폰 등)의 난수를 흐트러뜨리므로 구역 전용 난수를 쓴다
+            // UnityEngine.Random은 전역 상태라 스폰 등의 난수를 흐트러뜨리므로 전용 난수를 쓴다
             var rng = new System.Random(unchecked(chunk.x * 73856093 ^ chunk.y * 19349663 ^ seed * 83492791));
             int count = rng.Next(perChunk.x, perChunk.y + 1);
             var origin = (Vector2)chunk * chunkSize;

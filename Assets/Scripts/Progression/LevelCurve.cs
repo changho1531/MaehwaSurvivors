@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    /// <summary>
-    /// 레벨별 필요 경험치 표 (설계서 6-A절). 공식 대신 표로 두어 인스펙터에서 칸 하나만 고치면 되게 한다.
-    /// xpToNextLevel[0] = Lv1 → Lv2 에 필요한 XP. 표를 넘어선 레벨은 마지막 값을 계속 쓴다.
-    /// </summary>
+    // 공식 대신 표로 두어 칸 하나만 고치면 되게. [0] = Lv1 → Lv2, 표를 넘으면 마지막 값
     [CreateAssetMenu(menuName = "Game/Level Curve", fileName = "LevelCurve")]
     public class LevelCurve : ScriptableObject
     {

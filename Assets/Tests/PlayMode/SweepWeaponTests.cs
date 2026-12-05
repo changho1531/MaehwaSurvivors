@@ -7,7 +7,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[화산십이검 7절] 적 없이도 발동, 콤보 12타 균등 간격, 부채꼴 안 모든 적 반복 타격, 콤보 후 쿨타임, 콤보 중 레벨업·일시정지.</summary>
     public class SweepWeaponTests
     {
         readonly InGameScene scene = new();
@@ -23,8 +22,8 @@ namespace Game.Tests.PlayMode
             watchedHp.Clear();
             yield return scene.Load();
             scene.StopSpawningAndClear();
-            scene.Weapon.enabled = false; // 매화검기가 적을 처치해 결과가 흔들리지 않게
-            // 적이 없으면 바라보는 방향(위)으로 이미 발사했을 수 있다. 비행 중인 검기가 부채꼴 안 적을 맞히지 않게 회수.
+            scene.Weapon.enabled = false; // 매화검기가 결과를 흔들지 않게
+            // 이미 발사된 검기가 부채꼴 안 적을 맞히지 않게 회수
             scene.Weapon.Pool?.ReleaseAll();
 
             data = null;
@@ -41,8 +40,7 @@ namespace Game.Tests.PlayMode
             yield return null;
         }
 
-        // 타격 직후 관찰 대상 적의 HP를 기록한다. 프레임이 튀면 한 프레임에 여러 타격이 몰릴 수 있으므로
-        // (게임 시간 기준 스케줄을 따라잡음) 대기 시간이 아니라 "n번째 타격 직후 상태"로 검증한다.
+        // 프레임이 튀면 한 프레임에 여러 타격이 몰릴 수 있어 대기 시간이 아니라 "n번째 타격 직후 상태"로 검증한다
         Game.Enemies.Enemy watched;
         readonly List<float> watchedHp = new();
 
@@ -81,7 +79,7 @@ namespace Game.Tests.PlayMode
             Assert.AreEqual(data.hitCount, strikes.Count, "적이 없어도 발동해 12타");
             for (int i = 0; i < strikes.Count; i++)
                 Assert.AreEqual(i, strikes[i].index);
-            // 첫 타격은 발동 즉시, 마지막 타격은 (지속 시간 - 간격) 시점 → 12타가 지속 시간 동안 균등 분포
+            // 첫 타격은 즉시, 마지막은 (지속 시간 - 간격) 시점
             float interval = data.comboDuration / data.hitCount;
             float span = strikes[strikes.Count - 1].time - strikes[0].time;
             Assert.That(span, Is.EqualTo(data.comboDuration - interval).Within(0.1f), "12타가 콤보 지속 시간에 걸쳐 분포");
@@ -91,10 +89,10 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator S2_EnemyInFan_IsHitRepeatedly_OthersAreNot()
         {
-            var front = scene.SpawnAt(new Vector2(0f, 1.5f), chase: false);              // 바라보는 방향(위) 부채꼴 안
-            var behind = scene.SpawnAt(new Vector2(0f, -1.5f), chase: false);            // 등 뒤
+            var front = scene.SpawnAt(new Vector2(0f, 1.5f), chase: false); // 부채꼴 안
+            var behind = scene.SpawnAt(new Vector2(0f, -1.5f), chase: false); // 등 뒤
             var tooFar = scene.SpawnAt(new Vector2(0f, data.radius + 1.5f), chase: false); // 반경 밖
-            var side = scene.SpawnAt(new Vector2(2f, -0.5f), chase: false);              // 각도 밖
+            var side = scene.SpawnAt(new Vector2(2f, -0.5f), chase: false); // 각도 밖
             yield return null;
             float hp = front.CurrentHp;
             watched = front;
@@ -150,12 +148,12 @@ namespace Game.Tests.PlayMode
             watched = front;
 
             Acquire();
-            yield return WaitUntil(() => strikes.Count >= 1, 1f); // 0번 타격 (Lv1)
+            yield return WaitUntil(() => strikes.Count >= 1, 1f);
             Assert.IsTrue(sweep.IsAttacking);
             Assert.IsTrue(scene.Inventory.Upgrade(data), "콤보 도중 강화");
             Assert.AreNotEqual(data.GetDamage(1), data.GetDamage(2));
 
-            yield return WaitUntil(() => strikes.Count >= 2, 1f); // 1번 타격
+            yield return WaitUntil(() => strikes.Count >= 2, 1f);
             Assert.AreEqual(hp - data.GetDamage(1) * 2f, watchedHp[1], 0.001f, "진행 중인 콤보는 이전 레벨 수치로");
         }
 
@@ -196,7 +194,7 @@ namespace Game.Tests.PlayMode
             while (scene.Inventory.Upgrade(data)) { }
             Assert.AreEqual(0f, data.GetCooldown(sweep.Level), "최대 레벨 쿨타임 0 (수치표)");
 
-            // 첫 콤보는 Lv1로 시작했으므로 끝날 때까지 기다린 뒤, 콤보 경계를 넘는 동안 이펙트가 한 프레임도 꺼지지 않아야 한다
+            // 콤보 경계를 넘는 동안 이펙트가 한 프레임도 꺼지지 않아야 한다
             yield return WaitUntil(() => strikes.Count >= data.hitCount, data.comboDuration + 0.5f);
             int combosToWatch = 2;
             float end = Time.time + data.comboDuration * combosToWatch;

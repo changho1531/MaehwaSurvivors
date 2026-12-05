@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    /// <summary>소리 1종의 재생 허용 규칙 (SoundEntry에서 만든다).</summary>
     public readonly struct SoundRule
     {
         public readonly float MinInterval;
@@ -19,11 +18,8 @@ namespace Game.Audio
         }
     }
 
-    /// <summary>
-    /// 재생 허용 규칙 (설계서 7-L절): 같은 소리 최소 간격 · 동시 재생 상한 · 연속 획득 피치 상승.
-    /// 뱀서라이크는 처치 · 구슬 흡수가 초당 수십 번 일어나므로 "언제 소리를 생략하는가"를 여기 한곳에서 판단한다.
-    /// Unity를 모르는 순수 클래스이고 시간을 인자로 받으므로 EditMode에서 프레임 없이 검증한다.
-    /// </summary>
+    // 처치·구슬 흡수가 초당 수십 번이라 "언제 소리를 생략하나"(최소 간격·동시 상한·연속 피치 상승)를 한곳에서 판단한다.
+    // 시간을 인자로 받는 순수 클래스라 EditMode에서 검증한다.
     public class SoundGate
     {
         class Track
@@ -46,17 +42,14 @@ namespace Game.Audio
             resetSeconds = risingResetSeconds;
         }
 
-        /// <summary>
-        /// now에 id를 재생해도 되는지. 되면 재생한 것으로 기록하고 기본 피치(연속 상승 반영, 1 = 원래)를 돌려준다.
-        /// clipSeconds는 동시 재생 수를 세는 데 쓴다 (피치가 높으면 그만큼 빨리 끝난다).
-        /// </summary>
+        // 허용되면 재생으로 기록하고 피치를 돌려준다
         public bool TryPlay(SoundId id, SoundRule rule, float now, float clipSeconds, out float pitch)
         {
             pitch = 1f;
             if (!tracks.TryGetValue(id, out var track))
                 tracks[id] = track = new Track();
 
-            // 연속 상승은 "요청" 기준으로 센다: 간격 때문에 생략된 구슬도 연속으로 먹은 것이다
+            // 간격 때문에 생략된 요청도 연속 획득으로 센다
             if (rule.RisingPitch)
             {
                 track.Streak = now - track.LastRequested < resetSeconds ? track.Streak + 1 : 0;
@@ -66,7 +59,7 @@ namespace Game.Audio
             if (rule.MinInterval > 0f && now - track.LastPlayed < rule.MinInterval)
                 return false;
 
-            for (int i = track.EndTimes.Count - 1; i >= 0; i--) // 람다 없이 (초당 수십 번 불려 할당을 피한다)
+            for (int i = track.EndTimes.Count - 1; i >= 0; i--) // 람다 할당 회피
                 if (track.EndTimes[i] <= now)
                     track.EndTimes.RemoveAt(i);
             if (rule.MaxConcurrent > 0 && track.EndTimes.Count >= rule.MaxConcurrent)
@@ -80,7 +73,6 @@ namespace Game.Audio
             return true;
         }
 
-        /// <summary>지금 울리고 있다고 기록된 수 (테스트용)</summary>
         public int CountPlaying(SoundId id, float now)
         {
             if (!tracks.TryGetValue(id, out var track))
@@ -92,14 +84,10 @@ namespace Game.Audio
             return count;
         }
 
-        /// <summary>씬 이동 등으로 소리를 모두 정리했을 때 기록도 지운다.</summary>
         public void Reset() => tracks.Clear();
     }
 
-    /// <summary>
-    /// 게임 상태별로 낼 수 있는 소리 분류 (7-L 규칙 · 예외). 일시정지 중에는 UI만, 게임 오버 · 클리어 뒤에는 전투 소리를 새로 내지 않는다.
-    /// 레벨업 카드 중에는 게임 시간이 멈춰 전투 소리가 원래 생기지 않으므로 막지 않는다 (무공 Lv3 같은 카드 결과 소리는 나야 한다).
-    /// </summary>
+    // 일시정지 중엔 UI만, 게임 끝 뒤엔 전투 소리 없음. 레벨업 중엔 게임 시간이 멈춰 있어 막지 않는다 (카드 결과 소리는 나야 함).
     public static class SoundPolicy
     {
         public static bool Allows(SoundCategory category, GameState state) => category switch
@@ -108,7 +96,6 @@ namespace Game.Audio
             _ => true,
         };
 
-        /// <summary>BGM · 전투 소리를 멈춰 둘 상태 (재개하면 이어서)</summary>
         public static bool PausesCombat(GameState state) => state == GameState.Pause;
     }
 }

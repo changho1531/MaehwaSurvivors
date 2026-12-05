@@ -3,11 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 화산십이검 이펙트. 스킬 아트(검들이 모이는 지점 = 플레이어 위치)를 콤보 지속 시간 동안 한 번 재생하고,
-    /// 부채꼴 길이가 판정 반경과 같도록 스케일한다 (7-D절 3).
-    /// 판정과 같은 크기의 부채꼴 메시는 "보이는 범위 = 맞는 범위" 확인용으로 남겨 두고 showHitArea로 켠다. 타격마다 잠깐 밝아진다.
-    /// </summary>
+    // 아트를 콤보 시간 동안 1회 재생하고 판정 반경에 맞게 스케일한다. 판정 부채꼴 메시는 showHitArea로 켠다 (확인용).
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public class SweepEffect : MonoBehaviour
     {
@@ -19,7 +15,7 @@ namespace Game.Weapons
         [SerializeField] bool showHitArea;
 
         [Header("판정 확인용 부채꼴")]
-        [SerializeField] Color baseColor = new(0.788f, 0.482f, 0.580f, 0.25f); // 매화분홍 #C97B94
+        [SerializeField] Color baseColor = new(0.788f, 0.482f, 0.580f, 0.25f); // #C97B94
         [SerializeField] Color flashColor = new(1f, 1f, 1f, 0.55f);
         [SerializeField, Min(0.01f)] float flashSeconds = 0.06f;
         [SerializeField] int sortingOrder = 15;
@@ -39,7 +35,6 @@ namespace Game.Weapons
 
         public FrameAnimation Art => art;
 
-        /// <summary>+X 방향을 중심으로 한 부채꼴 메시 생성 + 아트 크기·재생 시간을 판정 반경·콤보 시간에 맞춤.</summary>
         public void Build(float radius, float angle, float comboDuration)
         {
             meshRenderer.enabled = showHitArea || art == null;

@@ -5,13 +5,8 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>
-    /// 게임오버 결과 화면 (MU-C-001, 설계서 7-B 규칙 5·7): GameOver 상태가 되면 멈춘 게임 화면 위로 페이드인하고
-    /// 생존 시간·처치 수를 보여 준다. [재도전]은 GameOver → Play(씬 재로드로 새 런), [타이틀로]는 GameOver → Title.
-    /// 게임 시간이 멈춰 있으므로 페이드는 실시간 기준. 버튼 연타는 첫 입력만 처리한다.
-    /// 게임 클리어(MU-C-002)도 같은 화면을 쓰고 제목 · 색 · 배경만 데이터(ResultStyle)로 바꾼다 (11절, 통합 확정).
-    /// 조기 소환으로 클리어하면 "조기 소환 클리어" + 보스를 부른 시각을 함께 보인다 (9절).
-    /// </summary>
+    // 게임오버·클리어 결과 화면. 같은 화면을 쓰고 제목·색·배경만 ResultStyle 데이터로 바꾼다.
+    // 게임 시간이 멈춰 있어 페이드는 실시간, 버튼 연타는 첫 입력만 처리한다.
     [System.Serializable]
     public class ResultStyle
     {
@@ -79,7 +74,6 @@ namespace Game.UI
 
         void Show(bool cleared)
         {
-            // 결과 세 가지: 게임 오버 / 조기 소환 클리어 / 일반 클리어 → 제목 · 색 · 시간 문구가 다르다
             bool early = cleared && stats.BossSummonedEarly;
             string elapsed = RunStats.Format(stats.Elapsed);
             ResultStyle style;
@@ -115,7 +109,7 @@ namespace Game.UI
             choiceMade = false;
             panel.SetActive(true);
             if (headerText != null)
-                UiTween.PopIn(headerText.transform, 1.6f, 0.45f, settings.fadeSeconds * 0.5f); // 페이드 중간에 제목이 내려앉음
+                UiTween.PopIn(headerText.transform, 1.6f, 0.45f, settings.fadeSeconds * 0.5f);
         }
 
         void Update()
@@ -129,11 +123,11 @@ namespace Game.UI
         void Choose(GameState next)
         {
             if (choiceMade)
-                return; // 연타 방지: 첫 입력만
+                return;
             choiceMade = true;
             retryButton.interactable = false;
             titleButton.interactable = false;
-            // 씬을 다시 불러와 적·구슬·투사체를 풀째로 정리한다 (GameManager가 전이에 맞춰 씬 로드).
+            // 씬을 다시 불러와 적·구슬·투사체를 풀째로 정리한다
             GameManager.TryChangeState(next);
         }
     }

@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[기능 10] 가장 가까운 적 탐색.</summary>
     public class EnemyRegistryTests
     {
         readonly List<GameObject> created = new();
@@ -28,7 +27,7 @@ namespace Game.Tests.EditMode
             go.transform.position = position;
             created.Add(go);
             var enemy = go.AddComponent<Enemy>();
-            // 에디트 모드에서는 OnEnable이 불리지 않으므로 HP를 직접 채워 살아 있는 상태로 만든다.
+            // 에디트 모드에선 OnEnable이 불리지 않아 HP를 직접 채운다
             typeof(Enemy).GetProperty(nameof(Enemy.CurrentHp))!.SetValue(enemy, hp);
             EnemyRegistry.Register(enemy);
             return enemy;

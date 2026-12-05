@@ -7,7 +7,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>[기능 7~9] 임시 근거리 적, 프리팹 + 풀링, 1초 주기 랜덤 스폰, 플레이어 추적.</summary>
     public class EnemyTests
     {
         readonly InGameScene scene = new();
@@ -18,7 +17,7 @@ namespace Game.Tests.PlayMode
             yield return scene.Load();
             Assert.IsNotNull(scene.Spawner, "InGame 씬에 EnemySpawner가 없다");
             if (scene.Weapon != null)
-                scene.Weapon.enabled = false; // 무기가 적을 처치하면 카운트가 흔들리므로 끈다.
+                scene.Weapon.enabled = false; // 무기가 적을 처치하면 카운트가 흔들린다
         }
 
         static IEnumerator Wait(float seconds)
@@ -81,7 +80,7 @@ namespace Game.Tests.PlayMode
                 Assert.IsFalse(scene.Spawner.Pool.IsActive(enemy), "처치된 적은 풀로 반환");
                 Assert.IsFalse(((IList<Enemy>)new List<Enemy>(EnemyRegistry.Active)).Contains(enemy));
 
-                // 같은 인스턴스를 다시 꺼내면 HP가 초기화되어야 한다.
+                // 다시 꺼낸 인스턴스는 HP가 초기화돼야 한다
                 var reused = scene.Spawner.Spawn();
                 Assert.AreEqual(created, scene.Spawner.Pool.TotalCreated);
                 Assert.AreEqual(reused.Data.maxHp, reused.CurrentHp);
@@ -121,7 +120,6 @@ namespace Game.Tests.PlayMode
 
             Assert.GreaterOrEqual(angles.Count, 5, "스폰 방향이 무작위로 퍼져야 한다");
 
-            // 스폰 지점은 화면 밖이어야 한다.
             float halfHeight = scene.Camera.orthographicSize;
             float halfWidth = halfHeight * scene.Camera.aspect;
             Assert.Greater(scene.Spawner.MinSpawnRadius, Mathf.Sqrt(halfWidth * halfWidth + halfHeight * halfHeight), "스폰 반경이 화면 대각선보다 커야 한다");
@@ -149,7 +147,6 @@ namespace Game.Tests.PlayMode
             var enemy = scene.SpawnAt(new Vector2(6f, 0f), chase: true);
             yield return Wait(0.2f);
 
-            // 플레이어를 적의 위쪽으로 순간 이동 → 적의 진행 방향도 위로 바뀌어야 한다.
             var playerBody = scene.Player.GetComponent<Rigidbody2D>();
             var newPos = (Vector2)enemy.transform.position + new Vector2(0f, 6f);
             playerBody.position = newPos;
@@ -178,7 +175,6 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator F9b_Enemies_DoNotCollide_ButSeparate()
         {
-            // 7-B 규칙 1-A: 적끼리는 물리 충돌 없음 + 약한 분리 힘
             scene.StopSpawningAndClear();
             var a = scene.SpawnAt(new Vector2(4f, 0f), chase: true);
             var b = scene.SpawnAt(new Vector2(4f, 0.05f), chase: true);

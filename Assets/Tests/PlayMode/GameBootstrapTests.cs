@@ -7,16 +7,13 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// 게임 흐름 관리자는 씬 진입점(GameBootstrap)만 만들고, 나머지는 Current로 읽기만 한다.
-    /// 진입점이 먼저 실행되므로 같은 씬의 화면(일시정지 · 결과)이 OnEnable에서 구독에 성공해야 한다.
-    /// </summary>
+    // 진입점이 먼저 실행되므로 같은 씬의 화면이 OnEnable에서 구독에 성공해야 한다
     public class GameBootstrapTests
     {
         readonly InGameScene scene = new();
 
         [UnitySetUp]
-        public IEnumerator Load() => scene.Load(); // 기존 매니저를 버리고 InGame을 새로 연다
+        public IEnumerator Load() => scene.Load(); // 기존 매니저를 버리고 새로 연다
 
         [UnityTearDown]
         public IEnumerator Restore()

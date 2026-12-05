@@ -14,11 +14,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [보스 혈각마존 8-C절] 등장(1마리, 화면 밖 위쪽, HP 바 · 문구), 화면 밖 패턴 없음, 거리별 패턴, 틈, 경고 방향 고정,
-    /// 페이즈 전환(패턴 끝난 뒤 · 첫 패턴 지면 강타), 충격파 1회 판정, 혈풍선 · 돌진 · 혈기탄, 자하호신강 감소, 넉백 면역,
-    /// 처치 → 정리 → GameClear(조기 소환 문구), 같은 프레임 사망은 클리어 우선.
-    /// </summary>
     public class BossTests
     {
         readonly InGameScene scene = new();
@@ -52,13 +47,12 @@ namespace Game.Tests.PlayMode
             yield return null;
         }
 
-        /// <summary>보스를 만들고 플레이어 기준 offset에 둔다 (화면 안).</summary>
         IEnumerator SpawnAt(Vector2 offset, float roll = -1f)
         {
             boss = bossSpawner.SpawnBoss();
             Assert.IsNotNull(boss);
             behaviour = boss.GetComponent<BossBehaviour>();
-            behaviour.FixedRoll = roll; // 첫 물리 스텝에서 바로 고를 수 있으므로 그 전에
+            behaviour.FixedRoll = roll; // 첫 물리 스텝에서 바로 고를 수 있어 그 전에
             behaviour.PatternStarted += n => started.Add(n);
             Place(offset);
             yield return new WaitForFixedUpdate();
@@ -174,7 +168,7 @@ namespace Game.Tests.PlayMode
             var locked = swing.LockedDirection;
             Assert.Less(locked.x, -0.9f, "경고 시작 순간의 플레이어 쪽 (보스가 오른쪽에 있으므로 왼쪽)");
 
-            MovePlayer(new Vector2(-4f, 3f)); // 경고 중 반대편으로
+            MovePlayer(new Vector2(-4f, 3f));
             yield return new WaitForFixedUpdate();
             yield return new WaitForFixedUpdate();
             Assert.AreEqual(locked, swing.LockedDirection, "경고 방향은 바뀌지 않는다");
@@ -216,11 +210,10 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator B7_Shockwave_HitsOnceWhenPassing_NotWhenAlreadyInside()
         {
-            yield return SpawnAt(new Vector2(30f, 0f)); // 화면 밖에 세워 둔다 (패턴 없음)
+            yield return SpawnAt(new Vector2(30f, 0f)); // 화면 밖 (패턴 없음)
             var slam = (GroundSlamPatternData)System.Array.Find(behaviour.Data.patterns, p => p is GroundSlamPatternData);
             var pool = PrefabPools.For(slam.ringPrefab);
 
-            // 3칸 밖에서: 고리가 지나갈 때 1회
             float hp = health.CurrentHp;
             var ring = pool.Get((Vector2)scene.Player.transform.position + new Vector2(3f, 0f));
             ring.Begin(6f, 1f, 0.5f, 15f, health, pool.Release);
@@ -228,7 +221,6 @@ namespace Game.Tests.PlayMode
             Assert.IsTrue(ring.HasHit || hp - health.CurrentHp > 0f);
             Assert.AreEqual(15f, hp - health.CurrentHp, 0.01f, "지나가는 순간 1회만");
 
-            // 고리가 지나간 안쪽으로 들어가면 맞지 않음
             hp = health.CurrentHp;
             var center = (Vector2)scene.Player.transform.position + new Vector2(5f, 0f);
             var ring2 = pool.Get(center);
@@ -283,7 +275,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator B17_ChargeTrail_FollowsBossWhileDashing()
         {
             health.Invincible = true;
-            yield return SpawnAt(new Vector2(6f, 0f), roll: 0f); // 돌진
+            yield return SpawnAt(new Vector2(6f, 0f), roll: 0f);
             yield return WaitUntil(() => behaviour.Current is ChargePattern c && !c.InWarning, 3f);
             var charge = (ChargePattern)behaviour.Current;
             for (int i = 0; i < 6; i++)
@@ -344,7 +336,7 @@ namespace Game.Tests.PlayMode
         public IEnumerator B11_Whirlwind_DamageWhileSpinning_ThenDizzy()
         {
             yield return SpawnAt(new Vector2(1f, 0f));
-            boss.GetComponent<Collider2D>().enabled = false; // 접촉 데미지 제외
+            boss.GetComponent<Collider2D>().enabled = false;
             boss.TakeDamage(boss.Data.maxHp * 0.6f);
             Time.timeScale = 2f;
             // 2페이즈 첫 패턴(지면 강타)이 끝난 뒤 혈풍선이 나오도록 다른 패턴을 쿨타임에 둔다
@@ -377,7 +369,7 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator B16_RequestPattern_IgnoresDistanceAndPhase()
         {
-            yield return SpawnAt(new Vector2(1f, 0f)); // 1페이즈 · 가까움 → 평소엔 돌진 · 혈풍선 불가
+            yield return SpawnAt(new Vector2(1f, 0f)); // 1페이즈·가까움 → 평소엔 돌진·혈풍선 불가
             boss.GetComponent<Collider2D>().enabled = false;
             foreach (var p in behaviour.Patterns)
                 if (p is WhirlwindPattern)

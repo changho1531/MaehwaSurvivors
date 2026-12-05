@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    /// <summary>SURROUNDED: 몸에 닿은 적이 기준 마리 이상 (높음). 풀렸다가 다시 생겨야 다시 감지한다.</summary>
+    // 풀렸다가 다시 생겨야 다시 감지
     public class SurroundedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.SURROUNDED;
@@ -22,10 +22,10 @@ namespace Game.Dialogue
             active = now;
         }
 
-        // 접촉 데미지는 적마다 따로 들어와 "지금 몇 마리가 닿아 있나"가 따로 없으므로 거리로 센다
+        // 접촉 데미지는 적마다 따로 들어와 닿은 수가 따로 없으므로 거리로 센다
         static int CountWithin(Vector2 center, float radius)
         {
-            float radiusSqr = radius * radius; // 제곱 거리로 비교해 제곱근 계산을 피한다
+            float radiusSqr = radius * radius;
             int count = 0;
             foreach (var enemy in EnemyRegistry.Active)
             {

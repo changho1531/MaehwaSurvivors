@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 namespace Game.Player
 {
-    /// <summary>WASD와 방향키를 동시에 지원하는 이동 입력 해석.</summary>
     public static class MoveInput
     {
         public static Vector2 Read(Keyboard keyboard)
@@ -16,7 +15,7 @@ namespace Game.Player
             float y = Axis(keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed,
                            keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed);
 
-            // 대각선 이동이 더 빨라지지 않도록 정규화한다.
+            // 대각선이 더 빨라지지 않게
             var move = new Vector2(x, y);
             return move.sqrMagnitude > 1f ? move.normalized : move;
         }

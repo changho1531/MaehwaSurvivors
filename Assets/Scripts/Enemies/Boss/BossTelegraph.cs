@@ -4,11 +4,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    /// <summary>
-    /// 보스 공격 경고 표시 (8-C 연출): 모두 붉은 반투명 + 테두리 — 저주술사(어두운 보라)와 색으로 구분.
-    /// 앞쪽 반원(휘두르기) · 직선(돌진) · 원(지면 강타 · 혈풍선) 세 모양을 코드로 만든 그림으로 그린다.
-    /// 보스 자식이지만 보스 크기(2배)의 영향을 받지 않게 월드 크기로 맞춘다.
-    /// </summary>
+    // 경고 표시. 붉은색으로 저주술사(보라)와 구분하고, 보스 크기에 영향받지 않게 월드 크기로 맞춘다.
     public class BossTelegraph : MonoBehaviour
     {
         static readonly Color FillColor = new(0.9f, 0.08f, 0.08f, 0.28f);
@@ -26,7 +22,6 @@ namespace Game.Enemies.Boss
         public bool IsFanShown => fan.gameObject.activeSelf;
         public bool IsLineShown => line.gameObject.activeSelf;
         public bool IsDiskShown => disk.gameObject.activeSelf;
-        /// <summary>현재 표시 중인 반원 · 직선의 방향</summary>
         public Vector2 Direction { get; private set; }
 
         public static BossTelegraph Create(Transform owner)
@@ -68,7 +63,6 @@ namespace Game.Enemies.Boss
             return r;
         }
 
-        /// <summary>앞쪽 반원 (휘두르기). strong = 실제로 휘두르는 순간</summary>
         public void ShowFan(Vector2 direction, float radius, bool strong = false)
         {
             Hide();
@@ -79,7 +73,6 @@ namespace Game.Enemies.Boss
             fan.gameObject.SetActive(true);
         }
 
-        /// <summary>진행 방향 직선 (돌진)</summary>
         public void ShowLine(Vector2 direction, float length, float width)
         {
             Hide();
@@ -89,11 +82,10 @@ namespace Game.Enemies.Boss
             line.gameObject.SetActive(true);
         }
 
-        /// <summary>발밑 원 (지면 강타) · 주변 원 (혈풍선)</summary>
         public void ShowDisk(float radius)
         {
             Hide();
-            disk.localScale = Vector3.one * (radius * 2f); // 원 그림 지름 1
+            disk.localScale = Vector3.one * (radius * 2f);
             disk.gameObject.SetActive(true);
         }
 
@@ -105,14 +97,13 @@ namespace Game.Enemies.Boss
         }
     }
 
-    /// <summary>경고 표시용 코드 그림 (흰색, 색은 렌더러에서).</summary>
     public static class TelegraphSprites
     {
         const int Size = 128;
         const float Edge = 0.06f;
         static Sprite halfDisk, halfDiskEdge, rect, rectEdge;
 
-        /// <summary>오른쪽(+x)을 향한 반원. 기준점 = 원의 중심, 반경 1</summary>
+        // +x를 향한 반원, 기준점 = 원 중심, 반경 1
         public static Sprite HalfDisk => halfDisk ??= Create("TelegraphHalfDisk", new Vector2(0.5f, 0.5f), Size / 2f, (u, v) => u >= 0f && u * u + v * v <= 1f);
 
         public static Sprite HalfDiskEdge => halfDiskEdge ??= Create("TelegraphHalfDiskEdge", new Vector2(0.5f, 0.5f), Size / 2f, (u, v) =>
@@ -121,13 +112,13 @@ namespace Game.Enemies.Boss
             return u >= -Edge && d <= 1f && (d >= 1f - Edge || Mathf.Abs(u) <= Edge);
         });
 
-        /// <summary>1×1, 기준점 = 왼쪽 가운데 (길이 방향으로 늘린다)</summary>
+        // 1×1, 기준점 = 왼쪽 가운데
         public static Sprite Rect => rect ??= Create("TelegraphRect", new Vector2(0f, 0.5f), Size, (u, v) => true);
 
         public static Sprite RectEdge => rectEdge ??= Create("TelegraphRectEdge", new Vector2(0f, 0.5f), Size, (u, v) =>
             Mathf.Abs(u) >= 1f - Edge * 0.5f || Mathf.Abs(v) >= 1f - Edge * 2f);
 
-        /// <summary>inside(u, v): u, v는 텍스처를 −1 ~ 1로 본 좌표</summary>
+        // inside(u, v): 텍스처를 −1 ~ 1로 본 좌표
         static Sprite Create(string name, Vector2 pivot, float pixelsPerUnit, System.Func<float, float, bool> inside)
         {
             var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false) { name = name, wrapMode = TextureWrapMode.Clamp };

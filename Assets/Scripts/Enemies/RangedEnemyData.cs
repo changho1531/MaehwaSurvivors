@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    /// <summary>
-    /// 원거리 적(혈영궁수) 데이터 (설계서 8-A절). 공통 스탯은 EnemyData, 원거리 전용 값만 여기에 — 무기 데이터와 같은 상속 구조.
-    /// 모든 수치는 ※ 예시값.
-    /// </summary>
     [CreateAssetMenu(menuName = "Game/Ranged Enemy Data", fileName = "RangedEnemyData")]
     public class RangedEnemyData : EnemyData
     {
@@ -25,7 +21,6 @@ namespace Game.Enemies
         [Min(0f)] public float shakeAmplitude = 0.06f;
         [Min(0f)] public float shakeFrequency = 30f;
 
-        /// <summary>화살 비행 거리 = 공격 사거리 (빗나가면 사거리 끝에서 사라짐).</summary>
         public float ArrowTravelDistance => attackRange;
     }
 }

@@ -2,14 +2,8 @@ using System.Collections.Generic;
 
 namespace Game.Dialogue
 {
-    /// <summary>
-    /// [흐름 ②] 대사 요청 문지기. "지금 서버에 요청해도 되나"만 판단하는 순수 C# 클래스.
-    ///   - 최소 간격: 마지막 대사가 뜬 뒤 20초 ※ → 대사가 너무 잦으면 시끄럽고 Groq 무료 한도에 걸린다
-    ///   - 요청 1건: 응답을 기다리는 중이면 새 요청 안 함
-    ///   - 자동 중지: 연속 3번 실패 ※ 하면 60초 ※ 쉼 → 꺼진 서버를 계속 두드리지 않는다
-    ///
-    /// MonoBehaviour가 아니고 시간을 밖에서 받으므로(now) Unity 실행 없이 EditMode 테스트로 바로 검증된다.
-    /// </summary>
+    // 대사 요청 가능 여부: 최소 간격(시끄러움·무료 한도), 응답 대기 중 1건만, 연속 실패 시 잠시 중지(꺼진 서버를 계속 두드리지 않게).
+    // 시간을 밖에서 받는 순수 클래스라 EditMode에서 검증한다.
     public class DialogueGate
     {
         readonly float minInterval;
@@ -20,7 +14,6 @@ namespace Game.Dialogue
         float pausedUntil = float.NegativeInfinity;
         int failStreak;
 
-        /// <summary>응답을 기다리는 요청이 있다.</summary>
         public bool InFlight { get; private set; }
 
         public DialogueGate(float minInterval, int failuresBeforePause, float pauseSeconds)
@@ -40,7 +33,6 @@ namespace Game.Dialogue
 
         public void OnSent() => InFlight = true;
 
-        /// <summary>대사가 화면에 떴다. 최소 간격은 이때부터 잰다.</summary>
         public void OnShown(float now)
         {
             InFlight = false;
@@ -48,7 +40,7 @@ namespace Game.Dialogue
             lastShownAt = now;
         }
 
-        /// <summary>응답이 왔지만 쓰지 않음(게임 오버 등). 실패도 성공도 아니다.</summary>
+        // 응답은 왔지만 쓰지 않음(게임 오버 등) — 실패도 성공도 아니다
         public void OnDiscarded() => InFlight = false;
 
         public void OnFailed(float now)
@@ -61,7 +53,7 @@ namespace Game.Dialogue
             pausedUntil = now + pauseSeconds;
         }
 
-        /// <summary>[흐름 ③] 같은 순간 여러 상황 중 우선순위가 가장 높은 것, 같으면 먼저 생긴 것. 없으면 -1.</summary>
+        // 우선순위가 같으면 먼저 생긴 것. 없으면 -1
         public static int PickIndex(IReadOnlyList<DialoguePriority> priorities)
         {
             int best = -1;

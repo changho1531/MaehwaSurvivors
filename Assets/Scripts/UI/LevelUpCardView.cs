@@ -5,10 +5,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    /// <summary>
-    /// 레벨업 선택 화면 (MU-B-003). LevelUpFlow의 이벤트만 구독해 카드를 그리고, 클릭을 Choose(번호)로 전달한다.
-    /// 카드가 1장뿐이면 남는 슬롯은 숨긴다 (가로 레이아웃이라 남은 1장이 가운데로 온다).
-    /// </summary>
+    // LevelUpFlow 이벤트만 구독해 카드를 그리고 클릭을 Choose로 전달한다
     public class LevelUpCardView : MonoBehaviour
     {
         [SerializeField] LevelUpFlow flow;
@@ -25,19 +22,18 @@ namespace Game.UI
 
         GameObject chosenGhost;
 
-        /// <summary>(카드 번호) — 카드 한 장이 실제로 튀어나오기 시작한 순간 (차례 등장 지연 뒤). 사운드가 구독한다.</summary>
+        // 차례 등장 지연 뒤 실제로 튀어나오기 시작한 순간
         public event System.Action<int> CardAppeared;
 
         public GameObject Panel => panel;
         public IReadOnlyList<LevelUpCardSlot> Slots => slots;
-        /// <summary>선택 연출 중인 고른 카드의 잔상 (없으면 null)</summary>
         public GameObject ChosenGhost => chosenGhost;
 
         void Awake()
         {
             for (int i = 0; i < slots.Length; i++)
             {
-                int index = i; // 클로저가 반복 변수를 공유하지 않도록 복사
+                int index = i;
                 slots[i].Button.onClick.AddListener(() => flow.Choose(index));
             }
             panel.SetActive(false);
@@ -67,7 +63,7 @@ namespace Game.UI
                     slots[i].Hide();
             }
             panel.SetActive(true);
-            // 카드가 차례로 튀어나온다. 카드 중에는 게임 시간이 멈춰 있어 실시간 기준 (입력 잠금 0.2초와 비슷한 길이)
+            // 카드 중에는 게임 시간이 멈춰 있어 실시간 기준
             for (int i = 0; i < cards.Count && i < slots.Length; i++)
             {
                 int index = i;
@@ -75,8 +71,7 @@ namespace Game.UI
             }
         }
 
-        // 흐름은 고르는 즉시 다음 카드 / Play로 넘어가므로(로직 지연 없음), 고른 카드의 잔상 사본을 화면 위에 남겨 커졌다 흩어지게 한다.
-        // 카드 화면 밖(캔버스 바로 아래)에 두어 패널이 닫혀도, 다음 카드가 떠도 끝까지 재생된다. 실시간 기준.
+        // 흐름은 고르는 즉시 다음으로 넘어가므로, 고른 카드의 잔상 사본을 캔버스 바로 아래 두어 패널이 닫혀도 끝까지 재생한다
         void OnCardChosen(int index)
         {
             if (index < 0 || index >= slots.Length)

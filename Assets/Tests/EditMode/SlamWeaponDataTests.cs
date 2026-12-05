@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
-    /// <summary>[낙매진각 7-E절] 넉백 목표 지점·속도 계산, 카드 문구.</summary>
     public class SlamWeaponDataTests
     {
         SlamWeaponData data;

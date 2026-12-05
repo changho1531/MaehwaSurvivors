@@ -2,7 +2,6 @@ using Game.Weapons;
 
 namespace Game.Audio
 {
-    /// <summary>낙매진각 내려찍기.</summary>
     public class SlamSounds : WeaponTypeSounds<SlamWeapon>
     {
         protected override void Bind(SlamWeapon weapon) => weapon.Slammed += OnSlammed;

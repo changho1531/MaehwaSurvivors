@@ -5,12 +5,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    /// <summary>
-    /// 자하호신강 막 연출 (설계서 7-G 연출). 판정과 무관한 순수 표시.
-    /// 막 프레임 그림(fillFrames)이 있으면 그것을 재생하고, 없으면 코드로 만든 원/링 스프라이트를 쓴다 (그림만 교체, 코드 그대로).
-    /// 켜질 때 링이 퍼짐 → 켜져 있는 동안 숨 쉬기 → 맞으면 흰 번쩍임 → 마지막 1초 깜빡임 → 꺼질 때 회복량 표시.
-    /// 모두 게임 시간 기준이라 일시정지 중에는 그대로 멈춘다.
-    /// </summary>
+    // 막 연출 (판정과 무관). 프레임 그림이 없으면 코드로 만든 원을 써서 그림만 교체하면 된다.
     public class ShieldEffect : MonoBehaviour
     {
         [Tooltip("비우면 코드로 만든 부드러운 원")]
@@ -27,7 +22,7 @@ namespace Game.Weapons
         [Header("※ 예시값")]
         [Tooltip("막 반경(월드 단위). 캐릭터를 감싸는 정도")]
         [SerializeField, Min(0.1f)] float radius = 0.8f;
-        [SerializeField] Color color = new(0.62f, 0.38f, 0.92f, 0.38f);        // 보라 (자하 紫霞)
+        [SerializeField] Color color = new(0.62f, 0.38f, 0.92f, 0.38f); // 보라 (자하 紫霞)
         [SerializeField] Color hitFlashColor = new(1f, 1f, 1f, 0.75f);
         [SerializeField] Color healTextColor = new(0.45f, 0.95f, 0.45f, 1f);
         [SerializeField] int sortingOrder = 14;
@@ -59,7 +54,7 @@ namespace Game.Weapons
 
         void Awake()
         {
-            // 채움 그림 우선순위: 애니메이션 프레임 → 단일 그림 → 코드로 만든 원
+            // 애니메이션 프레임 → 단일 그림 → 코드로 만든 원
             Sprite fillStart;
             if (fillFrames != null && fillFrames.Length > 0)
                 fillStart = fillFrames[0];
@@ -100,7 +95,7 @@ namespace Game.Weapons
         void OnDamaged(float amount)
         {
             if (IsVisible)
-                hitElapsed = 0f; // 줄여서 맞았다
+                hitElapsed = 0f;
         }
 
         public void Begin(float seconds)

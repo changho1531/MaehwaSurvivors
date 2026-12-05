@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace Game.Editor
 {
-    /// <summary>Build Settings 씬 목록을 게임 흐름 순서(Title → InGame)로 맞춘다.</summary>
     static class BuildScenes
     {
         static readonly string[] Ordered =

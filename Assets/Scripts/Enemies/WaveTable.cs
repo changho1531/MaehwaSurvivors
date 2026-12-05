@@ -4,11 +4,7 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    /// <summary>
-    /// 웨이브 표 (설계서 9-B절). 시간 구간마다 ① 적 구성 비율 ② 한 번에 내보내는 수(묶음) ③ 이동속도 배율을 정한다.
-    /// 스폰 간격은 기존 SpawnCurve 그대로이고, 웨이브는 "무엇을·몇 마리씩·얼마나 빠르게"만 바꾼다.
-    /// 웨이브 수·시각·비율은 전부 인스펙터에서 조정한다 (코드 수정 없이 밸런스 조정). 모든 값은 ※ 예시값.
-    /// </summary>
+    // 시간 구간마다 적 구성 비율·묶음 수·속도 배율. 스폰 간격은 SpawnCurve 그대로다.
     [CreateAssetMenu(menuName = "Game/Wave Table", fileName = "WaveTable")]
     public class WaveTable : ScriptableObject
     {
@@ -19,10 +15,7 @@ namespace Game.Enemies
             [Range(0f, 1f)] public float ratio = 0.25f;
         }
 
-        /// <summary>
-        /// 구성 비율에 섞지 않고 따로 나오는 적 (저주술사, 8-B절). 간격마다 1마리, 동시 최대 수에 닿아 있으면 그 회차는 건너뛴다.
-        /// 비율에 넣으면 무리에 섞여 나오고 수도 들쭉날쭉해 "노려서 잡는" 특수몹이 되지 않는다.
-        /// </summary>
+        // 비율에 섞으면 무리에 묻히고 수도 들쭉날쭉해 "노려서 잡는" 특수몹이 되지 않으므로 따로 낸다
         [Serializable]
         public class Special
         {
@@ -32,7 +25,7 @@ namespace Game.Enemies
             [Min(1)] public int maxAlive = 2;
         }
 
-        /// <summary>한 구간의 스폰 설정. 비율 합이 1보다 작으면 나머지는 기본 적(도병)이 채운다.</summary>
+        // 비율 합이 1보다 작으면 나머지는 기본 적
         [Serializable]
         public class Settings
         {
@@ -44,7 +37,7 @@ namespace Game.Enemies
             [Tooltip("적 기본 이동속도에 곱하는 배율 (상한 적용)")]
             [Min(0f)] public float speedMultiplier = 1f;
 
-            /// <summary>roll(0~1 난수)로 고른 적. null이면 기본 적.</summary>
+            // null이면 기본 적
             public Enemy Pick(float roll)
             {
                 float cumulative = 0f;
@@ -87,7 +80,6 @@ namespace Game.Enemies
 
         public int WaveCount => waves.Length;
 
-        /// <summary>경과 시간이 속한 웨이브 번호 (1부터). 보스 단계 여부는 따지지 않는다.</summary>
         public int GetWaveNumber(float seconds)
         {
             int number = 1;
@@ -100,11 +92,9 @@ namespace Game.Enemies
         public Settings GetSettings(int waveNumber) =>
             waves.Length == 0 ? bossPhase : waves[Mathf.Clamp(waveNumber - 1, 0, waves.Length - 1)].settings;
 
-        /// <summary>min(적 기본 속도 × 배율, 플레이어 기본 이동속도 × 상한 비율)</summary>
         public float GetEnemySpeed(float baseSpeed, float multiplier, float playerBaseSpeed) =>
             Mathf.Min(baseSpeed * multiplier, playerBaseSpeed * enemySpeedCapRatio);
 
-        /// <summary>표에 나오는 모든 적 프리팹 (풀 미리 채우기·테스트용)</summary>
         public void CollectPrefabs(List<Enemy> result)
         {
             void Add(Settings settings)

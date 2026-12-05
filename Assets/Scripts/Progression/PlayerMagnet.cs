@@ -5,11 +5,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    /// <summary>
-    /// 플레이어 쪽에서 반경 안 구슬만 조회해 끌어당기고, 닿으면 습득한다 (설계서 6-A절 규칙 3~4).
-    /// 구슬은 계산하지 않으므로 맵 전체 구슬 수와 무관하게 비용은 "반경 안 구슬 수"에만 비례한다.
-    /// 조회는 XP 전용 레이어 + 미리 할당한 버퍼(NonAlloc)라 매 프레임 GC가 생기지 않는다.
-    /// </summary>
+    // 구슬이 아니라 플레이어 쪽에서 반경 안 구슬만 조회해, 비용이 맵 전체 구슬 수와 무관하다. NonAlloc 버퍼라 GC도 없다.
     [RequireComponent(typeof(PlayerLevel))]
     public class PlayerMagnet : MonoBehaviour
     {
@@ -24,7 +20,7 @@ namespace Game.Progression
         public XpSettings Settings => settings;
         public int PullingCount => pulling.Count;
 
-        /// <summary>끌림 속도는 항상 플레이어 최고 속도보다 빨라야 구슬이 따라붙는다 (6-A절 데이터).</summary>
+        // 플레이어 최고 속도보다 빨라야 따라붙는다
         public float PullSpeed => movement != null ? Mathf.Max(settings.pullSpeed, movement.MoveSpeed * 1.5f) : settings.pullSpeed;
 
         void Awake()
@@ -37,7 +33,6 @@ namespace Game.Progression
 
         void Update()
         {
-            // 일시정지(LevelUp·Pause) 중에는 조회·이동 모두 하지 않는다.
             float dt = Time.deltaTime;
             if (dt <= 0f)
                 return;
@@ -67,7 +62,7 @@ namespace Game.Progression
             for (int i = pulling.Count - 1; i >= 0; i--)
             {
                 var orb = pulling[i];
-                // 성장 완료 등으로 이미 풀에 돌아간 구슬은 목록에서만 뺀다.
+                // 이미 풀에 돌아간 구슬은 목록에서만 뺀다
                 if (orb == null || !orb.isActiveAndEnabled || !orb.IsPulled)
                 {
                     pulling.RemoveAt(i);

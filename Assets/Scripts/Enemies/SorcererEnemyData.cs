@@ -4,9 +4,6 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    /// <summary>
-    /// 저주술사 데이터 (설계서 8-B절). 공통 스탯은 EnemyData, 저주 장판 · 소환 값만 여기에. 모든 수치는 ※ 예시값.
-    /// </summary>
     [CreateAssetMenu(menuName = "Game/Sorcerer Enemy Data", fileName = "SorcererEnemyData")]
     public class SorcererEnemyData : EnemyData
     {

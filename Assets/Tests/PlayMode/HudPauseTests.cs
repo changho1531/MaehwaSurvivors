@@ -11,10 +11,6 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    /// <summary>
-    /// [7-C절] ESC 일시정지(페이드인, ESC/버튼 재개, 페이드 중 즉시 재개), 카드 선택 중 일시정지 → 카드로 복귀,
-    /// 타이틀 이동 확인창(취소·ESC·확인), 결과 화면 ESC 무시, 생존 시간 표시, HP·XP 바.
-    /// </summary>
     public class HudPauseTests : InGameInputFixture
     {
         readonly InGameScene scene = new();
@@ -227,7 +223,7 @@ namespace Game.Tests.PlayMode
             health.TakeDamage(health.MaxHp * 0.5f);
             Assert.AreEqual(0.5f, hud.HpBar.ShownFill, 0.001f, "채움은 즉시 줄어든다");
             Assert.AreEqual(1f, hud.HpBar.ShownTrail, 0.001f, "잔상은 잠깐 남는다");
-            health.TakeDamage(health.MaxHp * 0.1f); // 따라가기 전에 더 깎여도
+            health.TakeDamage(health.MaxHp * 0.1f);
             yield return WaitRealtime(1.2f);
             Assert.AreEqual(0.4f, hud.HpBar.ShownTrail, 0.01f, "잔상이 마지막 값까지 따라온다");
 
