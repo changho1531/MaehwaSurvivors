@@ -6,8 +6,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 콤보 동안 타격마다 지금 위치·방향으로 새로 판정해, 움직이면 부채꼴도 따라간다.
-    // 데미지는 콤보 시작 때 잡아 두어 콤보 중 레벨업해도 이전 수치로 끝난다.
+    /// <summary>
+    /// 부채꼴 연속 베기 (화산십이검). 콤보 동안 타격마다 지금 위치 · 방향으로 새로 판정해, 움직이면 부채꼴도 따라간다.
+    /// 데미지는 콤보 시작 때 잡아 두어 콤보 중 레벨업해도 이전 수치로 끝난다.
+    /// </summary>
     public class SweepWeapon : Weapon<SweepWeaponData>
     {
         readonly List<Enemy> targets = new();
@@ -18,6 +20,7 @@ namespace Game.Weapons
         int hitsDone;
         float comboDamage;
 
+        /// <summary>(타격 번호 0~, 이번 타격에 맞은 적 수)</summary>
         public event Action<int, int> Struck;
 
         public SweepEffect Effect => effect;
@@ -95,13 +98,16 @@ namespace Game.Weapons
             Struck?.Invoke(index, hitEnemies);
         }
 
+        /// <summary>point가 origin에서 direction을 중심으로 한 부채꼴(반경, 전체 각도) 안에 있는가.</summary>
         public static bool IsInFan(Vector2 origin, Vector2 direction, float radius, float angle, Vector2 point)
         {
             var offset = point - origin;
+            // 제곱끼리 비교해 제곱근 계산을 피한다
             if (offset.sqrMagnitude > radius * radius)
                 return false;
             if (offset.sqrMagnitude < 0.0001f)
                 return true; // 플레이어와 겹친 적도 맞는다
+            // 바라보는 방향과 적 방향 사이 각이 부채꼴 반각 이하면 안쪽
             return Vector2.Angle(direction, offset) <= angle * 0.5f;
         }
     }

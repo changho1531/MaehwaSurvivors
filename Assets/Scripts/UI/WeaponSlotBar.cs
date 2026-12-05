@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 표시만 한다: 무기의 GetSlotState()만 읽어 그리므로 종류별 분기가 없고 새 무기가 생겨도 그대로다
+    /// <summary>
+    /// HUD 무기 슬롯 6칸 (좌측 하단). 표시만 한다:
+    /// 무기의 GetSlotState()만 읽어 그리므로 종류별 분기가 없고 새 무기가 생겨도 그대로다.
+    /// </summary>
     public class WeaponSlotBar : MonoBehaviour
     {
         [SerializeField] WeaponInventory inventory;

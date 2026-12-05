@@ -3,20 +3,26 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // 계산은 XpProgress에 맡기고 이벤트로 알리기만 한다. HUD와 레벨업 흐름은 서로를 모른다.
+    /// <summary>
+    /// 플레이어의 경험치·레벨.
+    /// 계산은 XpProgress에 맡기고 이벤트로 알리기만 한다. HUD와 레벨업 흐름은 서로를 모른다.
+    /// </summary>
     public class PlayerLevel : MonoBehaviour
     {
         [SerializeField] LevelCurve curve;
 
         XpProgress progress;
 
-        // 성장 완료 시 (필요, 필요)로 꽉 찬 값
+        /// <summary>성장 완료 시 (필요, 필요)로 꽉 찬 값</summary>
         public event Action<int, int> XpChanged;
 
+        /// <summary>(이번에 오른 레벨 수)</summary>
         public event Action<int> LeveledUp;
 
+        /// <summary>성장 완료 진입 (HUD의 MAX 표시용).</summary>
         public event Action Maxed;
 
+        /// <summary>(실제로 받은 경험치) — 개발용 측정 기록</summary>
         public event Action<int> XpAdded;
 
         public int Level => Progress.Level;
@@ -43,6 +49,7 @@ namespace Game.Progression
 
         public void DiscardPending() => Progress.DiscardPending();
 
+        /// <summary>성장 완료: 남은 대기 폐기, 경험치 바를 꽉 찬 상태로 고정.</summary>
         public void MarkMaxed()
         {
             if (IsMaxed)

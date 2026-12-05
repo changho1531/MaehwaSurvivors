@@ -7,7 +7,10 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 진입점이 먼저 실행되므로 같은 씬의 화면이 OnEnable에서 구독에 성공해야 한다
+    /// <summary>
+    /// 게임 흐름 관리자는 씬 진입점(GameBootstrap)만 만들고, 나머지는 Current로 읽기만 한다.
+    /// 진입점이 먼저 실행되므로 같은 씬의 화면이 OnEnable에서 구독에 성공해야 한다
+    /// </summary>
     public class GameBootstrapTests
     {
         readonly InGameScene scene = new();

@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>무기 구조: 레벨별 수치표 조회, 바라보는 방향 규칙.</summary>
     public class WeaponDataTests
     {
         [Test]

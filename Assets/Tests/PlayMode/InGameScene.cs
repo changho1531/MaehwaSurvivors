@@ -10,6 +10,7 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>InGame 씬을 로드하고 테스트에 필요한 핵심 오브젝트를 찾아 두는 헬퍼.</summary>
     public class InGameScene
     {
         public PlayerMovement Player { get; private set; }
@@ -49,6 +50,7 @@ namespace Game.Tests.PlayMode
             Assert.IsNotNull(Player, "InGame 씬에 PlayerMovement가 없다");
         }
 
+        /// <summary>자동 스폰을 멈추고, 현재 활성인 적을 모두 풀로 돌려 깨끗한 상태로 만든다.</summary>
         public void StopSpawningAndClear()
         {
             if (Spawner == null)
@@ -57,6 +59,7 @@ namespace Game.Tests.PlayMode
             Spawner.ReleaseAll();
         }
 
+        /// <summary>웨이브 표에 나오는 궁수 프리팹 (ArcherBehaviour가 붙은 첫 적).</summary>
         public Enemy ArcherPrefab
         {
             get
@@ -72,7 +75,10 @@ namespace Game.Tests.PlayMode
             }
         }
 
-        // chase=false면 제자리 고정, prefab이 없으면 기본 적
+        /// <summary>
+        /// 풀에서 적을 꺼내 플레이어 기준 offset 위치에 둔다.
+        /// chase=false면 제자리 고정, prefab이 없으면 기본 적
+        /// </summary>
         public Enemy SpawnAt(Vector2 offset, bool chase, Enemy prefab = null)
         {
             prefab ??= Spawner.BasePrefab;

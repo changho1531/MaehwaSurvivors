@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>이동 여부 + 바라보는 방향 → 재생 클립·좌우 반전.</summary>
     public class PlayerAnimatorTests
     {
         [Test]

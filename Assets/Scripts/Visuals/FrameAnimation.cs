@@ -2,8 +2,11 @@ using UnityEngine;
 
 namespace Game.Visuals
 {
-    // 켜질 때마다 처음부터 재생해, 풀에서 다시 꺼낸 투사체도 별도 호출이 필요 없다.
-    // Animator 대신: 에셋 없이 프레임 배열만으로 되고 재생 길이를 무기 데이터에 맞출 수 있다.
+    /// <summary>
+    /// 스킬 이펙트 프레임 재생.
+    /// 켜질 때마다 처음부터 재생해, 풀에서 다시 꺼낸 투사체도 별도 호출이 필요 없다.
+    /// Animator 대신: 에셋 없이 프레임 배열만으로 되고 재생 길이를 무기 데이터에 맞출 수 있다.
+    /// </summary>
     public class FrameAnimation : MonoBehaviour
     {
         [SerializeField] SpriteRenderer target;
@@ -19,6 +22,7 @@ namespace Game.Visuals
         public int CurrentFrame { get; private set; }
         public int FrameCount => frames == null ? 0 : frames.Length;
 
+        /// <summary>한 번 재생에 걸리는 시간을 맞춘다 (화산십이검: 콤보 지속 시간 동안 1회).</summary>
         public void SetDuration(float seconds)
         {
             if (FrameCount > 0 && seconds > 0f)
@@ -40,7 +44,10 @@ namespace Game.Visuals
             Show(FrameIndex(index, FrameCount, loop, loopFromFrame));
         }
 
-        // 반복이면 첫 바퀴 뒤 loopFrom부터, 아니면 마지막 프레임에 멈춘다
+        /// <summary>
+        /// 경과 프레임 수 → 보여 줄 프레임.
+        /// 반복이면 첫 바퀴 뒤 loopFrom부터, 아니면 마지막 프레임에 멈춘다
+        /// </summary>
         public static int FrameIndex(int elapsedFrames, int count, bool loop, int loopFrom = 0)
         {
             if (count <= 0)
@@ -50,6 +57,8 @@ namespace Game.Visuals
             if (!loop)
                 return count - 1;
             loopFrom = Mathf.Clamp(loopFrom, 0, count - 1);
+            // 첫 바퀴 뒤 지난 프레임 수를 반복 구간 길이(count − loopFrom)로 나눈 나머지 → 반복 구간 안의 위치
+            // 예) 8프레임, loopFrom 3, 경과 10 → 3 + (10 − 8) % 5 = 5
             return loopFrom + (elapsedFrames - count) % (count - loopFrom);
         }
 

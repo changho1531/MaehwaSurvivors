@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Game.Player
 {
+    /// <summary>WASD와 방향키를 동시에 지원하는 이동 입력 해석.</summary>
     public static class MoveInput
     {
         public static Vector2 Read(Keyboard keyboard)

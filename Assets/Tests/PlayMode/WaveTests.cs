@@ -9,7 +9,10 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 시간을 기다리지 않도록 WaveDirector.Advance로 건너뛴다
+    /// <summary>
+    /// [웨이브 ] 시간 → 웨이브 전환과 문구, 웨이브별 묶음 수, 구성 비율, 이동속도 상한, 일시정지 중 정지, 조기 소환 버튼(6분 전 없음 / 이후 클릭 → 즉시 보스 단계, 스폰 설정 변경 / 10분 자동 등장 시 숨김).
+    /// 시간을 기다리지 않도록 WaveDirector.Advance로 건너뛴다
+    /// </summary>
     public class WaveTests
     {
         readonly InGameScene scene = new();

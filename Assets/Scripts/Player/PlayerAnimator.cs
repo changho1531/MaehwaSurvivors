@@ -2,10 +2,13 @@ using UnityEngine;
 
 namespace Game.Player
 {
-    // 왼쪽은 오른쪽 그림을 좌우 반전
+    /// <summary>플레이어 그림이 보여 줄 4방향.</summary>
     public enum PlayerSpriteDirection { Front, Back, Right, Left }
 
-    // 그림 방향도 무기와 같은 PlayerFacing을 기준으로 해 그림과 공격 방향이 어긋나지 않게 한다
+    /// <summary>
+    /// 이동 여부 + 바라보는 방향 → 재생할 걷기 클립을 정한다.
+    /// 방향은 무기와 같은 PlayerFacing을 기준으로 해 그림과 공격 방향이 어긋나지 않게 한다.
+    /// </summary>
     [DefaultExecutionOrder(15)] // PlayerFacing(10)이 이번 프레임 방향을 정한 뒤에 그림을 고른다
     [RequireComponent(typeof(Animator), typeof(SpriteRenderer), typeof(PlayerFacing))]
     public class PlayerAnimator : MonoBehaviour
@@ -48,7 +51,10 @@ namespace Game.Player
             animator.Play(state, 0, 0f);
         }
 
-        // 정확히 45° 대각선은 좌우 그림 (옆모습이 진행 방향을 더 잘 보여 줌)
+        /// <summary>
+        /// 정지면 방향과 관계없이 Idle(정면 첫 프레임, 임시).
+        /// 정확히 45° 대각선은 좌우 그림 (옆모습이 진행 방향을 더 잘 보여 줌)
+        /// </summary>
         public static (int state, bool flipX) Resolve(bool moving, Vector2 facing)
         {
             if (!moving)

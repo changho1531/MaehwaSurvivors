@@ -4,14 +4,18 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Audio
 {
-    // 효과음·BGM 재생기. 요청 → 상태 허용(SoundPolicy) → 간격·동시 수(SoundGate) → 음성 풀 재생.
-    // 게임 코드는 이 클래스를 모르고 연결부(SoundBinder)가 이벤트를 듣고 부른다. 씬을 넘어 유지해 버튼 소리가 씬 이동에 끊기지 않는다.
+    /// <summary>
+    /// 효과음·BGM 재생기. 요청 → 상태 허용(SoundPolicy) → 간격·동시 수(SoundGate) → 음성 풀 재생.
+    /// 게임 코드는 이 클래스를 모르고 연결부(SoundBinder)가 이벤트를 듣고 부른다. 씬을 넘어 유지해 버튼 소리가 씬 이동에 끊기지 않는다.
+    /// </summary>
     public class AudioManager : MonoBehaviour
     {
         static AudioManager instance;
 
+        /// <summary>이미 있는 AudioManager. 없으면 null (새로 만들지 않는다). 연결부는 이것만 쓴다.</summary>
         public static AudioManager Current => instance;
 
+        /// <summary>없으면 만든다. 씬 진입점(GameBootstrap)에서만 부른다.</summary>
         public static AudioManager EnsureCreated(SoundLibrary library)
         {
             if (instance == null && library != null)
@@ -34,7 +38,10 @@ namespace Game.Audio
         public SoundLibrary Library => library;
         public BgmPlayer Music { get; private set; }
 
-        // 테스트가 가짜로 바꾼다. null이면 원래 음성 풀
+        /// <summary>
+        /// 실제로 소리를 내는 쪽.
+        /// 테스트가 가짜로 바꾼다. null이면 원래 음성 풀
+        /// </summary>
         public ISoundOutput Output
         {
             get => output;
@@ -87,7 +94,10 @@ namespace Game.Audio
             Music.Tick(Time.unscaledDeltaTime);
         }
 
-        // 낼 수 없으면 조용히 생략하고 false
+        /// <summary>
+        /// 효과음 1회.
+        /// 낼 수 없으면 조용히 생략하고 false
+        /// </summary>
         public bool Play(SoundId id)
         {
             var entry = Resolve(id);
@@ -98,7 +108,7 @@ namespace Game.Audio
             return output.Play(id, entry.clip, entry.category, entry.volume * library.sfxVolume, pitch, false) >= 0;
         }
 
-        // 길이가 정해지지 않은 소리용. StopLoop에 넘길 번호, 못 내면 -1
+        /// <summary>길이가 정해지지 않은 소리용. StopLoop에 넘길 번호, 못 내면 -1</summary>
         public int PlayLoop(SoundId id)
         {
             var entry = Resolve(id);

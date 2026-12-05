@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>슬롯 상태 계산과 아이콘이 없을 때의 글자.</summary>
     public class WeaponSlotStateTests
     {
         [Test]

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    // 정지 그림 1장뿐인 적을 걷는 것처럼: 이동 방향 좌우 반전 + 위아래 통통. 걷기 프레임이 있으면 그것을 재생한다.
+    /// <summary>정지 그림 1장뿐인 적을 걷는 것처럼: 이동 방향 좌우 반전 + 위아래 통통. 걷기 프레임이 있으면 그것을 재생한다.</summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class EnemyArtMotion : MonoBehaviour
     {
@@ -50,8 +50,12 @@ namespace Game.Enemies
                 art.flipX = ShouldFlip(v.x, artFacesRight);
         }
 
-        // |sin|: 걷기 시작 순간이 0이라 튀지 않는다
+        /// <summary>
+        /// |sin| 곡선: 바닥(0)에서 튀어 올랐다 내려오기를 반복.
+        /// |sin|: 걷기 시작 순간이 0이라 튀지 않는다
+        /// </summary>
         public static float BobOffset(float walkTime, float height, float bobsPerSecond) =>
+            // |sin(π × 초당 횟수 × t)|: sin 반주기마다 0 → 1 → 0을 반복해 "바닥에서 튀어 오르기"가 된다
             Mathf.Abs(Mathf.Sin(walkTime * bobsPerSecond * Mathf.PI)) * height;
 
         public static bool ShouldFlip(float velocityX, bool artFacesRight) => artFacesRight ? velocityX < 0f : velocityX > 0f;

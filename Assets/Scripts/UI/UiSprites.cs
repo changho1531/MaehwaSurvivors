@@ -2,16 +2,17 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // Image Filled는 스프라이트가 있어야 동작하므로, 그림 에셋 없이 쓰는 기본 스프라이트
+    /// <summary>코드로 만든 UI 기본 스프라이트. Image Filled는 스프라이트가 있어야 동작하므로 그림 에셋 없이 쿨타임 덮개 · 테두리 게이지를 그리는 데 쓴다.</summary>
     public static class UiSprites
     {
         const int Size = 64;
         static Sprite solid;
         static Sprite outline;
 
+        /// <summary>흰색 꽉 찬 사각형</summary>
         public static Sprite Solid => solid != null ? solid : solid = Create("UiSolid", (x, y) => true);
 
-        // 두께 = 크기의 1/16
+        /// <summary>흰색 사각 테두리 (두께 = 크기의 1/16)</summary>
         public static Sprite Outline => outline != null ? outline : outline = Create("UiOutline", (x, y) =>
         {
             const int t = Size / 16;
@@ -20,7 +21,7 @@ namespace Game.UI
 
         static Sprite edgeGlow;
 
-        // 가장자리만 진하고 가운데는 투명
+        /// <summary>가장자리만 진하고 가운데는 투명 (화면 가장자리 번쩍임)</summary>
         public static Sprite EdgeGlow
         {
             get

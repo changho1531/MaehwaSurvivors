@@ -8,6 +8,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>XP·레벨: 구슬 드롭·유지·자석 습득, LevelUp 전이·연속 카드·입력 잠금, 성장 완료.</summary>
     public class XpTests
     {
         readonly InGameScene scene = new();

@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // 레벨 도달 시각·구간별 경험치 기록. 필요 경험치 표는 실제 플레이 기록으로 계산해야 해서 둔다.
+    /// <summary>
+    /// 개발용 성장 측정 기록: 레벨 도달 시각 · 30초 구간별 경험치.
+    /// 필요 경험치 표는 실제 플레이 기록으로 계산해야 해서 둔다. 순수 클래스라 EditMode에서 테스트한다.
+    /// </summary>
     public class GrowthRecord
     {
         readonly float bucketSeconds;
@@ -32,6 +35,7 @@ namespace Game.Progression
             xpPerBucket[index] += amount;
         }
 
+        /// <summary>콘솔에 붙여 넣기 좋은 표 형태</summary>
         public string Format(string ending, float elapsed)
         {
             var sb = new StringBuilder();

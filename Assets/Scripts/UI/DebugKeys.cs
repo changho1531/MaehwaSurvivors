@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 시연용 디버그 키 (에디터·Development Build에서만). 기존 시스템의 공개 진입점만 불러 디버그 전용 우회 경로를 만들지 않는다.
+    /// <summary>시연용 디버그 키 (에디터·Development Build에서만). 기존 시스템의 공개 진입점만 불러 디버그 전용 우회 경로를 만들지 않는다.</summary>
     public class DebugKeys : MonoBehaviour
     {
         [SerializeField] PlayerLevel playerLevel;
@@ -48,27 +48,30 @@ namespace Game.UI
             if (keyboard.f5Key.wasPressedThisFrame) ToggleFastestSpawn();
         }
 
-        // F1: 평소와 같은 레벨업 흐름을 탄다
+        /// <summary>F1: 평소와 같은 레벨업 흐름을 탄다</summary>
         public void LevelUpNow() => playerLevel.AddXp(playerLevel.RequiredXp);
 
-        // F2
+        /// <summary>F2: 무적 켜기/끄기.</summary>
         public void ToggleInvincible()
         {
             playerHealth.Invincible = !playerHealth.Invincible;
             RefreshLabel();
         }
 
-        // F3
+        /// <summary>F3: 지정 무기 즉시 획득 (이미 있으면 무시).</summary>
         public void AcquireQuickWeapon() => inventory.Acquire(quickAcquireWeapon);
 
-        // F4: 강화 이벤트·성장 완료 판정도 평소처럼 일어난다
+        /// <summary>
+        /// F4: 보유 무기 전부 최대 레벨 (특수 효과 시연용).
+        /// F4: 강화 이벤트·성장 완료 판정도 평소처럼 일어난다
+        /// </summary>
         public void MaxOwnedWeapons()
         {
             foreach (var weapon in inventory.Owned)
                 while (inventory.Upgrade(weapon.Data)) { }
         }
 
-        // F5
+        /// <summary>F5: 스폰 속도 최대(곡선의 하한) 켜기/끄기.</summary>
         public void ToggleFastestSpawn()
         {
             spawner.ForceFastest = !spawner.ForceFastest;

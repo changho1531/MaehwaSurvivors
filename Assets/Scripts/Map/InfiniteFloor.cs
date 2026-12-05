@@ -2,7 +2,10 @@ using UnityEngine;
 
 namespace Game.Map
 {
-    // 바닥을 Tiled로 넓게 깔고 카메라를 따라 바닥 1장 단위로만 순간 이동시켜, 무늬가 미끄러지지 않고 끝없이 이어져 보인다
+    /// <summary>
+    /// 끝없는 바닥. 바닥을 Tiled로 넓게 깔고 카메라를 따라 바닥 1장 단위로만 순간 이동시켜,
+    /// 무늬가 미끄러지지 않고 끝없이 이어져 보인다.
+    /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public class InfiniteFloor : MonoBehaviour
     {
@@ -31,6 +34,7 @@ namespace Game.Map
             transform.position = new Vector3(p.x, p.y, transform.position.z);
         }
 
+        /// <summary>가장 가까운 바닥 1장 경계로 맞춘다. 이 격자 위에서만 움직이면 무늬가 화면에서 움직이지 않는다.</summary>
         public static Vector2 Snap(Vector2 position, Vector2 tileSize) =>
             new(Mathf.Round(position.x / tileSize.x) * tileSize.x, Mathf.Round(position.y / tileSize.y) * tileSize.y);
     }

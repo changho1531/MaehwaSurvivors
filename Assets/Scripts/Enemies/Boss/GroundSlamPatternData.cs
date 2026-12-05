@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 고리가 지나가는 순간에만 맞으므로 고리보다 빨리 달아나야 한다
+    /// <summary>
+    /// 보스 패턴 지면 강타 (2페이즈): 웅크렸다가 내려찍어 충격파 고리를 퍼뜨린다.
+    /// 고리가 지나가는 순간에만 맞으므로 고리보다 빨리 달아나야 한다.
+    /// </summary>
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Ground Slam", fileName = "BossPattern_GroundSlam")]
     public class GroundSlamPatternData : BossPatternData
     {
@@ -27,6 +30,7 @@ namespace Game.Enemies.Boss
         public override BossPattern CreateRuntime() => new GroundSlamPattern(this);
     }
 
+    /// <summary>지면 강타 패턴의 실행부: 내려찍는 순간 충격파 고리를 만든다.</summary>
     public class GroundSlamPattern : BossPattern<GroundSlamPatternData>
     {
         float elapsed;

@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>최종 성장 구조: 매화검기 Lv1 시작 → 카드 17번 → 6종 모두 Lv3(성장 완료), 플레이어 Lv18, 측정 기록 17줄.</summary>
     public class FinalGrowthTests
     {
         readonly InGameScene scene = new();

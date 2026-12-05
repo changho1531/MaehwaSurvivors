@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    // 사거리 밖이면 다가가고, 안이면 멈춰 떨림(쏘기 직전 신호) → 그 순간 플레이어 위치로 1발 → 대기를 반복한다. 물러나지 않는다.
+    /// <summary>
+    /// 혈영궁수 행동: 사거리 밖이면 다가가고, 안이면 멈춰 떨림(쏘기 직전 신호) → 그 순간 플레이어 위치로 1발 → 대기를 반복한다.
+    /// 가까이 와도 물러나지 않는다.
+    /// </summary>
     public class ArcherBehaviour : EnemyBehaviour
     {
         [Tooltip("떨림 연출로 흔들 그림(자식). 몸통(물리)을 흔들지 않도록 그림만 움직인다")]
@@ -18,6 +21,7 @@ namespace Game.Enemies
         float cooldownRemaining;
         ArtShake shake;
 
+        /// <summary>(발사한 화살)</summary>
         public event Action<Arrow> Fired;
 
         public bool IsWindingUp => windupRemaining >= 0f;

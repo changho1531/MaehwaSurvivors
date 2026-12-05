@@ -4,7 +4,10 @@ using UnityEngine.UI;
 
 namespace Game.Audio
 {
-    // 카드·재개·보스 소환 버튼은 고유 소리가 있어 클릭 목록에서 뺀다. 일시정지는 버튼이든 ESC든 FSM 전이 하나로 듣는다.
+    /// <summary>
+    /// UI 소리 연결부: 버튼 클릭 · 일시정지 열기 / 닫기.
+    /// 카드 · 재개 · 보스 소환 버튼은 고유 소리가 있어 클릭 목록에서 뺀다. 일시정지는 버튼이든 ESC든 FSM 전이 하나로 듣는다.
+    /// </summary>
     public class UiSounds : SoundBinder
     {
         [Tooltip("누르면 UI_Click을 낼 버튼들")]

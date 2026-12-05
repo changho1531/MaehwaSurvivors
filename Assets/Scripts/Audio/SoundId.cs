@@ -1,6 +1,9 @@
 namespace Game.Audio
 {
-    // 이름 = 파일 이름에서 "SFX_"를 뺀 것. enum이라 오타가 컴파일 오류로 잡힌다.
+    /// <summary>
+    /// 효과음 ID.
+    /// 이름 = 파일 이름에서 "SFX_"를 뺀 것. enum이라 오타가 컴파일 오류로 잡힌다.
+    /// </summary>
     public enum SoundId
     {
         None = 0,
@@ -45,10 +48,14 @@ namespace Game.Audio
         Result_GameOver,
     }
 
+    /// <summary>소리 분류. 일시정지 · 게임 끝에서 무엇을 남길지 이것으로 정한다 (SoundPolicy).</summary>
     public enum SoundCategory
     {
+        /// <summary>전투 · 게임 진행 소리. 일시정지 중에는 멈추고, 게임 오버 · 클리어 뒤에는 새로 나지 않는다</summary>
         Combat,
+        /// <summary>버튼 · 카드 · 일시정지 열고 닫기. 언제든 나고, 일시정지 중에도 멈추지 않는다</summary>
         UI,
+        /// <summary>결과 화면 소리. 게임이 끝난 뒤에도 난다</summary>
         Result,
     }
 }

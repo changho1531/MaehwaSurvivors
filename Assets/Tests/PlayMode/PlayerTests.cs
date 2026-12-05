@@ -6,6 +6,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>임시 플레이어 오브젝트와 WASD/방향키 이동, 카메라 추적.</summary>
     public class PlayerTests : InGameInputFixture
     {
         readonly InGameScene scene = new();

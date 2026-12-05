@@ -8,7 +8,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 주기를 짧게 하려고 무기 데이터는 복제해 수치만 바꾼다
+    /// <summary>
+    /// [HUD 무기 슬롯 ] 시작 1칸(매화검기), 얻은 순서로 채움, 레벨 1 → 2 → MAX, 쿨타임 덮개 = 1 − 진행률, 자하호신강 지속 중 게이지 감소 → 꺼지면 덮개, 매화보 덮개 없음 · 가속 중 강조, 아이콘 없으면 첫 글자, 일시정지 중 표시 정지, 레벨업 카드 아이콘.
+    /// </summary>
     public class WeaponSlotTests
     {
         readonly InGameScene scene = new();

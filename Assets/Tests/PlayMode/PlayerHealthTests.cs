@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>접촉 중 초당 데미지(무적 없음, 마리 수 합산), HP 0 → GameOver·시간 정지·Died 1회, 레벨업과 겹치면 GameOver 우선, 일시정지 중 무피해, 피격 연출(틴트·복귀).</summary>
     public class PlayerHealthTests
     {
         readonly InGameScene scene = new();

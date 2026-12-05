@@ -5,7 +5,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 관통 수가 다하면 풀로 돌아간다. 관통 -1 = 무제한 (같은 적은 한 번만 맞는다)
+    /// <summary>
+    /// 직선으로 날아가 닿은 적에게 데미지를 주는 투사체.
+    /// 관통 수가 다하면 풀로 돌아간다. 관통 -1 = 무제한 (같은 적은 한 번만 맞는다)
+    /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
     public class Projectile : MonoBehaviour
     {

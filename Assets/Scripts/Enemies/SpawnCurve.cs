@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    // 경과 시간 → 스폰 간격. 밸런스를 코드가 아니라 에셋에서 조정한다.
+    /// <summary>경과 시간 → 스폰 간격. 밸런스를 코드가 아니라 에셋에서 조정한다.</summary>
     [CreateAssetMenu(menuName = "Game/Spawn Curve", fileName = "SpawnCurve")]
     public class SpawnCurve : ScriptableObject
     {
@@ -13,6 +13,7 @@ namespace Game.Enemies
 
         public float GetInterval(float seconds) => Mathf.Max(AbsoluteMin, intervalBySeconds.Evaluate(seconds));
 
+        /// <summary>곡선의 하한(가장 빠른 간격). 디버그 "스폰 속도 최대"가 쓴다.</summary>
         public float Fastest
         {
             get

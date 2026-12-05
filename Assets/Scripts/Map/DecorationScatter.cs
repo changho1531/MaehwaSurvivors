@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Map
 {
-    // 맵을 구역으로 나눠 카메라 주변 구역에만 장식을 풀에서 꺼내 둔다. 구역 좌표를 시드로 써서 되돌아와도 같은 자리에 같은 장식이 있다.
+    /// <summary>
+    /// 바닥 장식 흩뿌리기.
+    /// 맵을 구역으로 나눠 카메라 주변 구역에만 장식을 풀에서 꺼내 둔다. 구역 좌표를 시드로 써서 되돌아와도 같은 자리에 같은 장식이 있다.
+    /// </summary>
     public class DecorationScatter : MonoBehaviour
     {
         public struct Placement
@@ -54,6 +57,7 @@ namespace Game.Map
                 Refresh(follow.position);
         }
 
+        /// <summary>center 주변 구역을 채우고 멀어진 구역을 회수한다. 구역이 바뀔 때만 일한다.</summary>
         public void Refresh(Vector2 center)
         {
             var c = ChunkOf(center, chunkSize);
@@ -98,10 +102,13 @@ namespace Game.Map
         public static Vector2Int ChunkOf(Vector2 position, float chunkSize) =>
             new(Mathf.FloorToInt(position.x / chunkSize), Mathf.FloorToInt(position.y / chunkSize));
 
+        /// <summary>구역 하나의 장식 배치. 같은 (구역, 시드)면 항상 같은 결과 — 되돌아와도 풍경이 그대로인 이유.</summary>
         public static void Layout(Vector2Int chunk, int seed, float chunkSize, Vector2Int perChunk, int spriteCount, List<Placement> result)
         {
             result.Clear();
-            // UnityEngine.Random은 전역 상태라 스폰 등의 난수를 흐트러뜨리므로 전용 난수를 쓴다
+            // UnityEngine.Random은 전역 상태라 스폰 등의 난수를 흐트러뜨리므로 전용 난수를 쓴다.
+            // 시드 = 구역 좌표 해시: 서로 다른 큰 소수를 곱해 XOR(^)로 섞으면 이웃 구역끼리도 시드가 겹치지 않는다.
+            // unchecked: 곱셈 오버플로를 오류 없이 넘긴다 (해시라 값이 넘쳐도 상관없음)
             var rng = new System.Random(unchecked(chunk.x * 73856093 ^ chunk.y * 19349663 ^ seed * 83492791));
             int count = rng.Next(perChunk.x, perChunk.y + 1);
             var origin = (Vector2)chunk * chunkSize;

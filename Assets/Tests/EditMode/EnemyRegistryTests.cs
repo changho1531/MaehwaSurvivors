@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>가장 가까운 적 탐색.</summary>
     public class EnemyRegistryTests
     {
         readonly List<GameObject> created = new();

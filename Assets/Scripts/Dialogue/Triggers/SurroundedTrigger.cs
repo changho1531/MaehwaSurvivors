@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    // 풀렸다가 다시 생겨야 다시 감지
+    /// <summary>SURROUNDED: 몸에 닿은 적이 기준 마리 이상 (높음).</summary>
     public class SurroundedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.SURROUNDED;

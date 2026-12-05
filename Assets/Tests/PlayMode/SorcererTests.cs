@@ -12,7 +12,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 시간을 기다리는 테스트는 게임 속도를 올려 짧게 돌린다
+    /// <summary>
+    /// [저주술사 ] 거리 유지(물러나지 않음), 5초마다 경고 → 장판, 화면 밖이면 안 쏨, 장판 데미지(자하호신강 감소 포함), 저주(×0.8, 벗어난 뒤 2초, 중첩 없음, 매화보와 곱연산), 10초마다 도병 2마리(상한 내), 넉백 면역, 웨이브 3/4/5 등장 간격 · 동시 최대 수 · 보스전 미등장, 죽어도 장판 · 소환 유지.
+    /// </summary>
     public class SorcererTests
     {
         readonly InGameScene scene = new();

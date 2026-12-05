@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    // 보이지 않는 곳에서 맞는 불공정을 막기 위해 특수 공격은 화면 안에서만 시작한다. 카메라가 없으면 항상 화면 안.
+    /// <summary>화면 안에 있는지 판단. 보이지 않는 곳에서 맞는 불공정을 막기 위해 적의 특수 공격은 화면 안에서만 시작한다.</summary>
     public static class ScreenCheck
     {
         public static bool IsVisible(Vector2 worldPosition, float margin = 0f)

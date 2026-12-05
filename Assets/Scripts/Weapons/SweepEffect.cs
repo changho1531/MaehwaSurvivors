@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 아트를 콤보 시간 동안 1회 재생하고 판정 반경에 맞게 스케일한다. 판정 부채꼴 메시는 showHitArea로 켠다 (확인용).
+    /// <summary>
+    /// 화산십이검 이펙트.
+    /// 아트를 콤보 시간 동안 1회 재생하고 판정 반경에 맞게 스케일한다. 판정 부채꼴 메시는 showHitArea로 켠다 (확인용).
+    /// </summary>
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public class SweepEffect : MonoBehaviour
     {
@@ -35,6 +38,7 @@ namespace Game.Weapons
 
         public FrameAnimation Art => art;
 
+        /// <summary>+X 방향을 중심으로 한 부채꼴 메시 생성 + 아트 크기·재생 시간을 판정 반경·콤보 시간에 맞춤.</summary>
         public void Build(float radius, float angle, float comboDuration)
         {
             meshRenderer.enabled = showHitArea || art == null;
@@ -47,6 +51,8 @@ namespace Game.Weapons
             var vertices = new Vector3[segments + 2];
             var triangles = new int[segments * 3];
             vertices[0] = Vector3.zero;
+            // 부채꼴 메시: 0번 정점 = 중심, 1~segments+1번 = −반각 ~ +반각 사이 호 위의 점.
+            // 삼각형은 (중심, 호의 i번째 점, i+1번째 점)을 이어 붙여 만든다
             float half = angle * 0.5f * Mathf.Deg2Rad;
             for (int i = 0; i <= segments; i++)
             {

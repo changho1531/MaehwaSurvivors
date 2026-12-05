@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // 레벨업 직후 카드로 게임 시간이 멈추므로 실시간 기준이라 카드 뒤에서도 끝까지 퍼진다
+    /// <summary>
+    /// 레벨업 순간 플레이어 주변으로 금색 고리가 퍼진다 (연출만).
+    /// 레벨업 직후 카드로 게임 시간이 멈추므로 실시간 기준이라 카드 뒤에서도 끝까지 퍼진다
+    /// </summary>
     public class LevelUpPulse : MonoBehaviour
     {
         [SerializeField] PlayerLevel level;

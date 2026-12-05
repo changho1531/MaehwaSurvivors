@@ -3,8 +3,11 @@ using System.Collections.Generic;
 
 namespace Game.Core
 {
-    // [FSM] bool 플래그 여러 개로는 "일시정지 중 레벨업" 같은 잘못된 조합이 생기므로, 상태 하나 + 허용 전이표로 제한한다.
-    // Pause는 진입 전 상태를 기억해 그 상태로만 재개한다.
+    /// <summary>
+    /// [패턴: State Machine(FSM)] 게임 흐름 Title / Play / Pause / LevelUp / GameOver / GameClear.
+    /// bool 플래그 여러 개로는 "일시정지 중 레벨업" 같은 잘못된 조합이 생기므로, 상태 하나 + 허용 전이표로 제한한다.
+    /// Pause는 진입 전 상태를 기억해 그 상태로만 재개한다.
+    /// </summary>
     public class GameStateMachine
     {
         static readonly Dictionary<GameState, GameState[]> Transitions = new()
@@ -18,10 +21,12 @@ namespace Game.Core
             { GameState.GameClear, new[] { GameState.Play, GameState.Title } },
         };
 
+        /// <summary>(이전 상태, 새 상태)</summary>
         public event Action<GameState, GameState> StateChanged;
 
         public GameState Current { get; private set; }
 
+        /// <summary>Pause에 들어오기 직전 상태. 재개할 곳이다. Pause가 아닐 때는 의미 없음.</summary>
         public GameState StateBeforePause { get; private set; } = GameState.Play;
 
         public GameStateMachine(GameState initial = GameState.Title)
@@ -49,6 +54,7 @@ namespace Game.Core
             return true;
         }
 
+        /// <summary>Pause → 진입 전 상태로 복귀. Pause가 아니면 false.</summary>
         public bool TryResume()
         {
             return Current == GameState.Pause && TryChangeState(StateBeforePause);

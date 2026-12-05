@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
+    /// <summary>투사체형 무기 데이터 (매화검기). 신규 투사체형 무기는 이 에셋을 하나 더 만드는 것으로 추가한다.</summary>
     [CreateAssetMenu(menuName = "Game/Weapons/Projectile Weapon", fileName = "ProjectileWeaponData")]
     public class ProjectileWeaponData : WeaponData
     {

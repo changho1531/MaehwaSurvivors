@@ -2,7 +2,10 @@ using System.Collections.Generic;
 
 namespace Game.Enemies.Boss
 {
-    // 후보 = 쿨타임 끝 + 거리·페이즈 조건. 직전 패턴은 대안이 있을 때만 뺀다. 순수 규칙이라 EditMode에서 검증한다.
+    /// <summary>
+    /// 패턴 고르기 규칙.
+    /// 후보 = 쿨타임 끝 + 거리·페이즈 조건. 직전 패턴은 대안이 있을 때만 뺀다. 순수 규칙이라 EditMode에서 검증한다.
+    /// </summary>
     public static class BossPatternSelector
     {
         public static BossPattern Choose(IReadOnlyList<BossPattern> patterns, int phase, float distance, BossPattern last, float roll, List<BossPattern> buffer)

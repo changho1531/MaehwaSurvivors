@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 보스 HP 바. 한 번만 쓰는 단순한 막대라 부품을 코드로 만든다.
+    /// <summary>보스 HP 바 (이름 + 50% 표시선). 한 번만 쓰는 단순한 막대라 부품을 코드로 만든다.</summary>
     public class BossHpBar : MonoBehaviour
     {
         [SerializeField] BossSpawner spawner;

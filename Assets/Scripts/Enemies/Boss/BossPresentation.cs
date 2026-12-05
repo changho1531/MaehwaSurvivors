@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 보스 카메라·폭발 연출만. 보스 이벤트를 구독만 하므로 보스 로직은 이 클래스를 모른다. 처치 연출은 슬로 모션 중이라 실시간 기준.
+    /// <summary>보스 카메라·폭발 연출만. 보스 이벤트를 구독만 하므로 보스 로직은 이 클래스를 모른다. 처치 연출은 슬로 모션 중이라 실시간 기준.</summary>
     public class BossPresentation : MonoBehaviour
     {
         [SerializeField] BossSpawner spawner;

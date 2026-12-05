@@ -4,8 +4,10 @@ using UnityEngine;
 
 namespace Game.Player
 {
-    // 중첩 없이 다시 걸리면 남은 시간만 되돌린다 — 저주술사가 여럿이어도 움직일 수 없게 되지 않는다.
-    // 장판이 안에 있는 동안 매 프레임 Apply를 불러 "안에 있는 동안 + 벗어난 뒤 N초"가 따로 셀 필요 없이 된다.
+    /// <summary>
+    /// 저주 상태: 걸려 있는 동안 이동 감속. 다시 걸리면 남은 시간만 되돌린다(중첩 없음) — 저주술사가 여럿이어도 움직일 수 없게 되지 않는다.
+    /// 장판이 안에 있는 동안 매 프레임 Apply를 불러 "안에 있는 동안 + 벗어난 뒤 N초"가 따로 셀 필요 없이 된다.
+    /// </summary>
     public class PlayerCurse : MonoBehaviour
     {
         [Tooltip("발밑 저주 기운 색 (어두운 보라 — 자하호신강의 밝은 보라 막과 구분) ※")]
@@ -20,6 +22,7 @@ namespace Game.Player
         ParticleSystem aura;
         float remaining;
 
+        /// <summary>(걸림 여부) — 연출, (이후) AI 대사</summary>
         public event Action<bool> Changed;
 
         public bool IsCursed { get; private set; }
@@ -46,6 +49,7 @@ namespace Game.Player
                 health.Died -= Clear;
         }
 
+        /// <summary>저주를 건다. 이미 걸려 있으면 남은 시간만 seconds로 되돌린다 (중첩 없음).</summary>
         public void Apply(float slowRatio, float seconds)
         {
             if (health != null && health.IsDead)

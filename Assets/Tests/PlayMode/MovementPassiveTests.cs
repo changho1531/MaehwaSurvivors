@@ -8,7 +8,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 대기 시간을 줄이려고 카탈로그 에셋을 복제해 무피격 시간만 바꾼다
+    /// <summary>
+    /// [매화보 ] 레벨별 이동속도 배율, 최대 레벨 무피격 가속(켜짐·맞으면 꺼짐·다시 켜짐), Lv2 이하 가속 없음, 줄어든 피해도 맞은 것, 기본 이동속도 고정(화살·XP 끌림), 일시정지 중 정지, 꽃잎, 카탈로그 등록.
+    /// </summary>
     public class MovementPassiveTests
     {
         readonly InGameScene scene = new();

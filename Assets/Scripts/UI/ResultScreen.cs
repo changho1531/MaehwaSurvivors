@@ -5,8 +5,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 게임오버·클리어 결과 화면. 같은 화면을 쓰고 제목·색·배경만 ResultStyle 데이터로 바꾼다.
-    // 게임 시간이 멈춰 있어 페이드는 실시간, 버튼 연타는 첫 입력만 처리한다.
+    /// <summary>결과 화면 종류별 제목 · 색 · 배경 데이터.</summary>
     [System.Serializable]
     public class ResultStyle
     {
@@ -15,6 +14,10 @@ namespace Game.UI
         public Color backgroundColor = new(0f, 0f, 0f, 0.75f);
     }
 
+    /// <summary>
+    /// 게임오버 · 클리어 결과 화면. 멈춘 게임 화면 위로 페이드인하고 생존 시간 · 처치 수를 보여 준다.
+    /// 같은 화면을 쓰고 제목 · 색 · 배경만 ResultStyle로 바꾼다. 게임 시간이 멈춰 있어 페이드는 실시간, 버튼 연타는 첫 입력만.
+    /// </summary>
     public class ResultScreen : MonoBehaviour
     {
         [SerializeField] RunStats stats;

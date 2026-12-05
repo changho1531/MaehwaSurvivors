@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 무기 컴포넌트 생성은 WeaponData에 맡겨 유형별 분기가 없다
+    /// <summary>보유 무기와 레벨: 획득 · 강화, 카드 후보 조회, 성장 완료 판정. 무기 컴포넌트 생성은 WeaponData에 맡겨 유형별 분기가 없다.</summary>
     public class WeaponInventory : MonoBehaviour
     {
         [SerializeField] WeaponCatalog catalog;
@@ -17,8 +17,10 @@ namespace Game.Weapons
 
         public event Action<Weapon> WeaponAcquired;
 
+        /// <summary>(무기, 새 레벨)</summary>
         public event Action<Weapon, int> WeaponUpgraded;
 
+        /// <summary>카탈로그의 모든 무기가 최대 레벨이 된 순간 한 번 (성장 완료).</summary>
         public event Action AllWeaponsMaxed;
 
         public WeaponCatalog Catalog => catalog;
@@ -39,6 +41,7 @@ namespace Game.Weapons
             return null;
         }
 
+        /// <summary>보유 레벨. 없으면 0.</summary>
         public int GetLevel(WeaponData data)
         {
             var weapon = Find(data);
@@ -77,9 +80,10 @@ namespace Game.Weapons
             return true;
         }
 
+        /// <summary>카드 선택 반영: 미보유면 신규 획득, 보유 중이면 강화.</summary>
         public bool Apply(WeaponData data) => Find(data) == null ? Acquire(data) : Upgrade(data);
 
-        // 후보 = 미보유 + 최대 레벨 미만 보유 무기
+        /// <summary>후보 = 미보유 + 최대 레벨 미만 보유 무기</summary>
         public void GetCandidates(List<WeaponData> result)
         {
             result.Clear();

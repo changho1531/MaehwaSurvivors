@@ -5,7 +5,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 구슬 2,000개 + 이동 + 자석 동작 중 프레임 시간 측정. 구슬은 스스로 계산하지 않으므로 수가 늘어도 거의 변하지 않아야 한다.
+    /// <summary>구슬 2,000개 + 이동 + 자석 동작 중 프레임 시간 측정. 구슬은 스스로 계산하지 않으므로 수가 늘어도 거의 변하지 않아야 한다.</summary>
     public class XpLoadTests
     {
         const int OrbCount = 2000;
@@ -50,7 +50,7 @@ namespace Game.Tests.PlayMode
             Assert.Less(loaded.AvgMs, FrameBudgetMs, "평균 프레임 시간이 60FPS 예산 안이어야 한다");
         }
 
-        // 로직 시간은 자석 Update 구간만 따로 잰다
+        /// <summary>플레이어를 반경 15 원 위로 돌리며 프레임 시간을 잰다.</summary>
         IEnumerator MovePlayerAndMeasure(FrameStats stats)
         {
             var body = scene.Player.GetComponent<Rigidbody2D>();

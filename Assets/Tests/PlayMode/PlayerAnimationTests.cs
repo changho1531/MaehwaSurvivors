@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>플레이어 스프라이트·애니메이션: 키 1칸·화면 높이 약 10%, 방향별 걷기 클립, 왼쪽 반전, 정지 = 정면 첫 프레임.</summary>
     public class PlayerAnimationTests : InGameInputFixture
     {
         readonly InGameScene scene = new();

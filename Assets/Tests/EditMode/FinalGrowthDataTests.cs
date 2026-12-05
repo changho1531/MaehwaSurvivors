@@ -5,6 +5,7 @@ using UnityEditor;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>최종 성장 구조: 실제 에셋 값: 카탈로그 6종 · 모두 최대 Lv3, 최대 레벨 효과가 Lv3에서 켜짐, 필요 XP 17칸.</summary>
     public class FinalGrowthDataTests
     {
         const string CatalogPath = "Assets/Data/Weapons/WeaponCatalog_Final.asset";

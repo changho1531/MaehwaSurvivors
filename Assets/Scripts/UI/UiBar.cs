@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 가로 게이지. 값은 즉시 바뀌고 그림만 따라간다: 늘어날 땐 부드럽게(경험치), 줄어들 땐 잔상이 남았다 따라온다(HP).
+    /// <summary>가로 게이지. 값은 즉시 바뀌고 그림만 따라간다: 늘어날 땐 부드럽게(경험치), 줄어들 땐 잔상이 남았다 따라온다(HP).</summary>
     public class UiBar : MonoBehaviour
     {
         [SerializeField] RectTransform fill;
@@ -17,6 +17,7 @@ namespace Game.UI
         bool initialized;
 
         public float Ratio { get; private set; } = 1f;
+        /// <summary>지금 그려진 채움 / 잔상 끝 (연출 중에는 Ratio와 다를 수 있다)</summary>
         public float ShownFill => fill.anchorMax.x;
         public float ShownTrail => trail != null ? trail.anchorMax.x : ShownFill;
 

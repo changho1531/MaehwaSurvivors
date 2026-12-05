@@ -8,7 +8,10 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 보스 단계 이벤트에 보스를 화면 밖 위쪽에 만들고, 처치되면 슬로 모션 → 화면 정리 → GameClear. 한 판 1마리라 풀을 쓰지 않는다.
+    /// <summary>
+    /// 보스 등장 · 처치. 보스 단계 이벤트에 화면 밖 위쪽에 보스를 만들고, 처치되면 슬로 모션 → 화면 정리 → GameClear.
+    /// 한 판 1마리라 풀을 쓰지 않는다.
+    /// </summary>
     public class BossSpawner : MonoBehaviour
     {
         [SerializeField] WaveDirector waves;
@@ -30,8 +33,9 @@ namespace Game.Enemies.Boss
         float fightStartedAt;
         float fightSeconds;
 
+        /// <summary>(보스) — HP 바, 등장 문구, (이후) AI 대사 ELITE_SEEN</summary>
         public event Action<Enemy> BossSpawned;
-        // HP 0이 된 순간 (클리어 화면은 연출 뒤)
+        /// <summary>HP 0이 된 순간 (클리어 화면은 연출 뒤)</summary>
         public event Action BossDefeated;
 
         public Enemy Boss { get; private set; }
@@ -59,6 +63,7 @@ namespace Game.Enemies.Boss
 
         void OnBossPhaseStarted(bool early, float at) => SpawnBoss();
 
+        /// <summary>보스 생성. 이미 있으면 그대로 (BossPhaseStarted 한 번에 1마리).</summary>
         public Enemy SpawnBoss()
         {
             if (Boss != null || bossPrefab == null || player == null)
@@ -148,7 +153,7 @@ namespace Game.Enemies.Boss
             GameManager.TryChangeState(GameState.GameClear);
         }
 
-        // 개발용 측정: 보스에게 준 초당 데미지·처치 시간 → HP 확정용
+        /// <summary>개발용 측정: 보스에게 준 초당 데미지·처치 시간 → HP 확정용</summary>
         public string MeasurementLine
         {
             get

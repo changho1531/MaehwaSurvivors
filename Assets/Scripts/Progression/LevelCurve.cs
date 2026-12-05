@@ -2,7 +2,10 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // 공식 대신 표로 두어 칸 하나만 고치면 되게. [0] = Lv1 → Lv2, 표를 넘으면 마지막 값
+    /// <summary>
+    /// 레벨별 필요 경험치 표.
+    /// 공식 대신 표로 두어 칸 하나만 고치면 되게. [0] = Lv1 → Lv2, 표를 넘으면 마지막 값
+    /// </summary>
     [CreateAssetMenu(menuName = "Game/Level Curve", fileName = "LevelCurve")]
     public class LevelCurve : ScriptableObject
     {

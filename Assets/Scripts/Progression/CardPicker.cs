@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Game.Progression
 {
-    // 중복 없이 최대 count개, 부족하면 있는 만큼
+    /// <summary>레벨업 카드 후보에서 서로 다른 항목을 최대 count개 무작위로 뽑는다 (부족하면 있는 만큼).</summary>
     public static class CardPicker
     {
         public static void Pick<T>(IReadOnlyList<T> candidates, int count, System.Random random, List<T> result)

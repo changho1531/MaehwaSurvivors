@@ -9,9 +9,11 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    // AI 대사 흐름: 감지기 Report → DialogueGate가 요청 가능 여부 판단 → LateUpdate에 우선순위 최고 하나 선택
-    // → 게임 상태를 담아 서버에 비동기 요청 → 성공 시 말풍선, 실패 시 콘솔 로그만.
-    // 감지기는 기존 이벤트를 구독만 하므로, 대사나 서버가 꺼져도 게임은 똑같이 돈다.
+    /// <summary>
+    /// AI 대사의 중심(지휘자). 흐름: 감지기 Report → DialogueGate가 요청 가능 여부 판단 → LateUpdate에 우선순위 최고 하나 선택
+    /// → 게임 상태를 담아 서버에 비동기 요청 → 성공 시 말풍선, 실패 시 콘솔 로그만.
+    /// 감지기는 기존 이벤트를 구독만 하므로, 대사나 서버가 꺼져도 게임은 똑같이 돈다.
+    /// </summary>
     public class DialogueDirector : MonoBehaviour
     {
         [SerializeField] DialogueSettings settings;
@@ -23,6 +25,7 @@ namespace Game.Dialogue
         [SerializeField] WaveDirector waves;
         [SerializeField] LevelUpFlow levelUpFlow;
 
+        /// <summary>이번 프레임에 들어온 상황 후보. LateUpdate에서 하나만 골라 쓰고 비운다.</summary>
         readonly List<(DialogueSituation situation, DialoguePriority priority, string detail)> pending = new();
 
         DialogueGate gate;
@@ -36,22 +39,26 @@ namespace Game.Dialogue
         public LevelUpFlow LevelUpFlow => levelUpFlow;
         public SpeechBubble Bubble => bubble;
 
-        // 판마다 새 ID → 서버 Chat Memory도 새 대화
+        /// <summary>판마다 새 ID → 서버 Chat Memory도 새 대화.</summary>
         public string RunId { get; } = Guid.NewGuid().ToString("N");
 
-        // 테스트가 씬 로드 전에 넣는 가짜 클라이언트
+        /// <summary>테스트가 씬 로드 전에 넣는 가짜 클라이언트 — 서버 없이 규칙을 검증한다.</summary>
         public static IDialogueClient ClientOverride { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => ClientOverride = null;
 
+        /// <summary>감지 · 요청을 할지. 설정에서 꺼져 있거나 게임 오버 · 클리어 뒤에는 감지기도 쉰다.</summary>
         public bool IsOn => settings != null && settings.enabled && !runEnded;
 
+        /// <summary>마지막으로 보낸 요청 (테스트 · 디버그용)</summary>
         public DialogueRequest LastRequest { get; private set; }
 
+        /// <summary>마지막 응답: 성공이면 LastLine, 실패면 LastError (개발자 모드 시연 창에 표시)</summary>
         public string LastLine { get; private set; }
         public string LastError { get; private set; }
 
+        /// <summary>지금 상황을 알리면 받아들여지는지 / 서버 응답을 기다리는 중인지 (시연 창 상태 표시)</summary>
         public bool CanRequestNow => IsOn && gate != null && gate.CanRequest(Now);
         public bool WaitingForReply => gate != null && gate.InFlight;
 
@@ -60,6 +67,7 @@ namespace Game.Dialogue
 
         void Awake() => Configure(settings);
 
+        /// <summary>설정을 바꾸고 요청 규칙을 처음 상태로 (테스트에서 수치를 줄일 때).</summary>
         public void Configure(DialogueSettings newSettings)
         {
             settings = newSettings;
@@ -90,7 +98,10 @@ namespace Game.Dialogue
                 bubble.Hide();
         }
 
-        // 받아들여졌는지 돌려주는 이유: "한 판 1회" 상황은 받아들여졌을 때만 소진해야 다른 대사에 밀려 사라지지 않는다
+        /// <summary>
+        /// [흐름 ① → ②] 감지기가 상황을 알린다.
+        /// 받아들여졌는지 돌려주는 이유: "한 판 1회" 상황은 받아들여졌을 때만 소진해야 다른 대사에 밀려 사라지지 않는다
+        /// </summary>
         public bool Report(DialogueSituation situation, DialoguePriority priority, string detail = null)
         {
             if (!IsOn || gate == null || !gate.CanRequest(Now))
@@ -113,6 +124,7 @@ namespace Game.Dialogue
 
             LastRequest = request;
             gate.OnSent();
+            // 처음 한 번만 만든다: client가 null일 때만(??=) 대입. 테스트용 가짜(ClientOverride)가 있으면 그것, 없으면(??) 진짜 클라이언트
             client ??= ClientOverride ?? new DialogueClient(settings.serverUrl, settings.timeoutSeconds);
             client.Send(request, OnResult);
         }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 보스 등장·페이즈 전환 알림 (문구 + 화면 가장자리 붉은 번쩍임). 이벤트만 구독한다.
+    /// <summary>보스 등장·페이즈 전환 알림 (문구 + 화면 가장자리 붉은 번쩍임). 이벤트만 구독한다.</summary>
     public class BossAlertView : MonoBehaviour
     {
         [SerializeField] BossSpawner spawner;

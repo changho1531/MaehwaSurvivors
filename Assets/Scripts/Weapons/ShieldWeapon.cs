@@ -4,8 +4,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // "막이 켜진 시간 = 공격 진행 시간"으로 봐서, 꺼진 뒤부터 쿨타임·중복 켜짐 방지가 공통 루프로 보장된다.
-    // 감소는 PlayerHealth의 받는 피해 배율 하나로 처리해 데미지 공급원은 막을 모른다.
+    /// <summary>
+    /// 주기형 피해 감소막 (자하호신강). "막이 켜진 시간 = 공격 진행 시간"으로 봐서, 꺼진 뒤부터 쿨타임 · 중복 켜짐 방지가 공통 루프로 보장된다.
+    /// 감소는 PlayerHealth의 받는 피해 배율 하나로 처리해 데미지 공급원은 막을 모른다.
+    /// </summary>
     public class ShieldWeapon : Weapon<ShieldWeaponData>
     {
         PlayerHealth health;
@@ -14,9 +16,9 @@ namespace Game.Weapons
         float duration;
         bool healOnEnd; // 켜질 때 수치로 끝까지 (중간 레벨업은 다음 발동부터)
 
-        // (감소율, 지속시간)
+        /// <summary>(감소율, 지속시간)</summary>
         public event Action<float, float> ShieldStarted;
-        // (회복량, 0이면 회복 없음)
+        /// <summary>(회복량, 0이면 회복 없음)</summary>
         public event Action<float> ShieldEnded;
 
         public bool IsShieldActive => IsAttacking;

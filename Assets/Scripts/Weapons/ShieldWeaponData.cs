@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 공격하지 않아 데미지 표는 쓰지 않는다. 쿨타임은 막이 꺼진 뒤부터 센다
+    /// <summary>주기형 피해 감소막 데이터 (자하호신강). 공격하지 않아 데미지 표는 쓰지 않고, 쿨타임은 막이 꺼진 뒤부터 센다.</summary>
     [CreateAssetMenu(menuName = "Game/Weapons/Shield Weapon", fileName = "ShieldWeaponData")]
     public class ShieldWeaponData : WeaponData
     {

@@ -3,7 +3,7 @@ using Game.Enemies;
 
 namespace Game.Dialogue
 {
-    // 종류마다 한 판 1회
+    /// <summary>ELITE_SEEN: 특수몹 · 보스가 화면에 처음 들어옴 (높음).</summary>
     public class EliteSeenTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.ELITE_SEEN;

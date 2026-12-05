@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 패턴 추가 = 데이터 클래스 + 런타임 클래스 + 에셋 1개, BossBehaviour 수정 없음 (무기와 같은 구조)
+    /// <summary>
+    /// 보스 패턴 하나의 데이터: 사용 조건(페이즈 · 거리), 쿨타임, 경고 시간, 데미지.
+    /// 패턴 추가 = 데이터 클래스 + 런타임 클래스 + 에셋 1개, BossBehaviour 수정 없음 (무기와 같은 구조).
+    /// </summary>
     public abstract class BossPatternData : ScriptableObject
     {
         [Tooltip("이벤트 · 테스트 · 측정 로그에 쓰는 이름")]
@@ -27,7 +30,7 @@ namespace Game.Enemies.Boss
 
         public float GetCooldown(int phase) => Mathf.Max(0f, LevelTable.Get(cooldownPerPhase, phase));
 
-        // 보스마다 쿨타임 등 진행 상태를 따로 가지도록
+        /// <summary>보스마다 쿨타임 등 진행 상태를 따로 가지도록</summary>
         public abstract BossPattern CreateRuntime();
     }
 }

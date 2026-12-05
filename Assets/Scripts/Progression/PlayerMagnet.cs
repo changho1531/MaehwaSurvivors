@@ -5,7 +5,10 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // 구슬이 아니라 플레이어 쪽에서 반경 안 구슬만 조회해, 비용이 맵 전체 구슬 수와 무관하다. NonAlloc 버퍼라 GC도 없다.
+    /// <summary>
+    /// 플레이어 쪽에서 반경 안 구슬만 조회해 끌어당기고, 닿으면 습득한다.
+    /// 비용이 맵 전체 구슬 수와 무관하고, NonAlloc 버퍼라 매 프레임 GC도 없다.
+    /// </summary>
     [RequireComponent(typeof(PlayerLevel))]
     public class PlayerMagnet : MonoBehaviour
     {
@@ -20,7 +23,7 @@ namespace Game.Progression
         public XpSettings Settings => settings;
         public int PullingCount => pulling.Count;
 
-        // 플레이어 최고 속도보다 빨라야 따라붙는다
+        /// <summary>플레이어 최고 속도보다 빨라야 따라붙는다</summary>
         public float PullSpeed => movement != null ? Mathf.Max(settings.pullSpeed, movement.MoveSpeed * 1.5f) : settings.pullSpeed;
 
         void Awake()

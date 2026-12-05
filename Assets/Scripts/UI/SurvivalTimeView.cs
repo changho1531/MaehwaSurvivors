@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 초가 바뀔 때만 다시 쓴다
+    /// <summary>HUD 우측 상단 생존 시간 mm:ss.</summary>
     public class SurvivalTimeView : MonoBehaviour
     {
         [SerializeField] RunStats stats;

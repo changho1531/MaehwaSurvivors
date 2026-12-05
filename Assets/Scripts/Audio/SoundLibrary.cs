@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Game.Audio
 {
+    /// <summary>소리 1종의 데이터. 값은 전부 ※ — 코드가 아니라 이 에셋에서 조정한다.</summary>
     [Serializable]
     public class SoundEntry
     {
@@ -23,7 +24,7 @@ namespace Game.Audio
         public SoundRule Rule => new(minInterval, maxConcurrent, risingPitch);
     }
 
-    // 소리 ID → 클립·볼륨·간격 규칙. 소리 조정은 코드가 아니라 이 에셋에서 한다.
+    /// <summary>소리 ID → 클립·볼륨·간격 규칙. 소리 조정은 코드가 아니라 이 에셋에서 한다.</summary>
     [CreateAssetMenu(menuName = "Game/Sound Library", fileName = "SoundLibrary")]
     public class SoundLibrary : ScriptableObject
     {

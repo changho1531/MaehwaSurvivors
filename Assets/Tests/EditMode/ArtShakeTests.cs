@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>적 그림 떨림 공용 계산: 가로만, 시작은 제자리, 멈추면 제자리 (궁수 · 저주술사 · 보스 공용).</summary>
     public class ArtShakeTests
     {
         [Test]

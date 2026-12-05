@@ -17,7 +17,7 @@ using Object = UnityEngine.Object;
 
 namespace Game.Tests.PlayMode
 {
-    // 실제 대사 서버로 8종 상황을 일으켜 대사·응답 시간을 Library/TestResults/dialogue-live.txt에 남긴다. 서버가 꺼져 있으면 Ignore.
+    /// <summary>실제 대사 서버로 8종 상황을 일으켜 대사·응답 시간을 Library/TestResults/dialogue-live.txt에 남긴다. 서버가 꺼져 있으면 Ignore.</summary>
     public class DialogueLiveTests
     {
         const string ReportPath = "Library/TestResults/dialogue-live.txt";

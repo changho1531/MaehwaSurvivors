@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
+    /// <summary>보스 패턴 휘두르기: 붙어 있을 때 앞쪽 반원을 한 번 벤다.</summary>
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Swing", fileName = "BossPattern_Swing")]
     public class SwingPatternData : BossPatternData
     {
@@ -22,6 +23,7 @@ namespace Game.Enemies.Boss
         public override BossPattern CreateRuntime() => new SwingPattern(this);
     }
 
+    /// <summary>휘두르기 패턴의 실행부: 경고 순간 방향을 고정하고 반원 안이면 1회 데미지.</summary>
     public class SwingPattern : BossPattern<SwingPatternData>
     {
         Vector2 direction;
@@ -29,6 +31,7 @@ namespace Game.Enemies.Boss
 
         public SwingPattern(SwingPatternData data) : base(data) { }
 
+        /// <summary>마지막으로 휘두른 결과 (테스트용)</summary>
         public bool LastHit { get; private set; }
         public Vector2 LockedDirection => direction;
 

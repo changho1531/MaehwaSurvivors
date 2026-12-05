@@ -5,7 +5,10 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // LevelUpFlow 이벤트만 구독해 카드를 그리고 클릭을 Choose로 전달한다
+    /// <summary>
+    /// 레벨업 선택 화면.
+    /// LevelUpFlow 이벤트만 구독해 카드를 그리고 클릭을 Choose로 전달한다
+    /// </summary>
     public class LevelUpCardView : MonoBehaviour
     {
         [SerializeField] LevelUpFlow flow;
@@ -22,11 +25,12 @@ namespace Game.UI
 
         GameObject chosenGhost;
 
-        // 차례 등장 지연 뒤 실제로 튀어나오기 시작한 순간
+        /// <summary>차례 등장 지연 뒤 실제로 튀어나오기 시작한 순간</summary>
         public event System.Action<int> CardAppeared;
 
         public GameObject Panel => panel;
         public IReadOnlyList<LevelUpCardSlot> Slots => slots;
+        /// <summary>선택 연출 중인 고른 카드의 잔상 (없으면 null)</summary>
         public GameObject ChosenGhost => chosenGhost;
 
         void Awake()

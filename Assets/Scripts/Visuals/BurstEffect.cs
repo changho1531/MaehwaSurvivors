@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace Game.Visuals
 {
-    // 그림 속 원이 판정 반경과 같게 스케일해 "보이는 원 = 밀려나는 테두리"로 보여 준다
+    /// <summary>
+    /// 원형으로 한 번 터지는 이펙트 (낙매진각 내려찍기 등).
+    /// 그림 속 원이 판정 반경과 같게 스케일해 "보이는 원 = 밀려나는 테두리"로 보여 준다
+    /// </summary>
     public class BurstEffect : MonoBehaviour
     {
         [SerializeField] FrameAnimation art;
@@ -16,6 +19,7 @@ namespace Game.Visuals
 
         public FrameAnimation Art => art;
 
+        /// <summary>그림 크기 그대로 1회 재생 (저주 시전 · 소환 연기). 풀에서 꺼냈으면 끝날 때 releaseToPool로 돌려보낸다.</summary>
         public void Play(Vector2 position, Action<BurstEffect> releaseToPool = null) => Play(position, artRadiusAtScale1, releaseToPool);
 
         // overrideSeconds > 0이면 프리팹 길이 대신 이 시간 동안 재생

@@ -5,8 +5,10 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // ESC: 확인창 닫기 → 재개 → 일시정지 순. 재개는 FSM이 기억한 직전 상태로 가므로 어디서 멈췄는지 몰라도 된다.
-    // 화면 표시는 StateChanged 구독으로만 정해 버튼·ESC가 같은 경로를 탄다.
+    /// <summary>
+    /// 일시정지 화면. ESC: 확인창 닫기 → 재개 → 일시정지 순.
+    /// 재개는 FSM이 기억한 직전 상태로 가므로 어디서 멈췄는지 몰라도 된다. 화면 표시는 StateChanged 구독으로만 정해 버튼 · ESC가 같은 경로를 탄다.
+    /// </summary>
     public class PauseMenu : MonoBehaviour
     {
         const string QuitToTitleMessage = "정말 나가시겠습니까?";

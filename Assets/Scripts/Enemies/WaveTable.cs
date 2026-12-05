@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Enemies
 {
-    // 시간 구간마다 적 구성 비율·묶음 수·속도 배율. 스폰 간격은 SpawnCurve 그대로다.
+    /// <summary>
+    /// 웨이브 표.
+    /// 시간 구간마다 적 구성 비율·묶음 수·속도 배율. 스폰 간격은 SpawnCurve 그대로다.
+    /// </summary>
     [CreateAssetMenu(menuName = "Game/Wave Table", fileName = "WaveTable")]
     public class WaveTable : ScriptableObject
     {
@@ -15,7 +18,7 @@ namespace Game.Enemies
             [Range(0f, 1f)] public float ratio = 0.25f;
         }
 
-        // 비율에 섞으면 무리에 묻히고 수도 들쭉날쭉해 "노려서 잡는" 특수몹이 되지 않으므로 따로 낸다
+        /// <summary>비율에 섞으면 무리에 묻히고 수도 들쭉날쭉해 "노려서 잡는" 특수몹이 되지 않으므로 따로 낸다</summary>
         [Serializable]
         public class Special
         {
@@ -25,7 +28,7 @@ namespace Game.Enemies
             [Min(1)] public int maxAlive = 2;
         }
 
-        // 비율 합이 1보다 작으면 나머지는 기본 적
+        /// <summary>비율 합이 1보다 작으면 나머지는 기본 적</summary>
         [Serializable]
         public class Settings
         {
@@ -37,7 +40,7 @@ namespace Game.Enemies
             [Tooltip("적 기본 이동속도에 곱하는 배율 (상한 적용)")]
             [Min(0f)] public float speedMultiplier = 1f;
 
-            // null이면 기본 적
+            /// <summary>roll(0~1 난수)로 고른 적.</summary>
             public Enemy Pick(float roll)
             {
                 float cumulative = 0f;
@@ -80,6 +83,7 @@ namespace Game.Enemies
 
         public int WaveCount => waves.Length;
 
+        /// <summary>경과 시간이 속한 웨이브 번호 (1부터). 보스 단계 여부는 따지지 않는다.</summary>
         public int GetWaveNumber(float seconds)
         {
             int number = 1;
@@ -92,9 +96,11 @@ namespace Game.Enemies
         public Settings GetSettings(int waveNumber) =>
             waves.Length == 0 ? bossPhase : waves[Mathf.Clamp(waveNumber - 1, 0, waves.Length - 1)].settings;
 
+        /// <summary>min(적 기본 속도 × 배율, 플레이어 기본 이동속도 × 상한 비율)</summary>
         public float GetEnemySpeed(float baseSpeed, float multiplier, float playerBaseSpeed) =>
             Mathf.Min(baseSpeed * multiplier, playerBaseSpeed * enemySpeedCapRatio);
 
+        /// <summary>표에 나오는 모든 적 프리팹 (풀 미리 채우기·테스트용)</summary>
         public void CollectPrefabs(List<Enemy> result)
         {
             void Add(Settings settings)

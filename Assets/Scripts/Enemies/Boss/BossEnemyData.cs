@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 공통 스탯은 EnemyData, 페이즈·틈·패턴 목록은 여기, 패턴별 수치는 각 패턴 에셋에
+    /// <summary>
+    /// 보스 혈각마존 데이터.
+    /// 공통 스탯은 EnemyData, 페이즈·틈·패턴 목록은 여기, 패턴별 수치는 각 패턴 에셋에
+    /// </summary>
     [CreateAssetMenu(menuName = "Game/Boss Enemy Data", fileName = "BossEnemyData")]
     public class BossEnemyData : EnemyData
     {

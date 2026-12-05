@@ -5,7 +5,10 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 그리기만 하고 클릭 처리는 LevelUpCardView가 연결한다
+    /// <summary>
+    /// 레벨업 카드 1장 UI.
+    /// 그리기만 하고 클릭 처리는 LevelUpCardView가 연결한다
+    /// </summary>
     public class LevelUpCardSlot : MonoBehaviour
     {
         [SerializeField] Button button;

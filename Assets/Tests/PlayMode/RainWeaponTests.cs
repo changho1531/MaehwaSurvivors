@@ -9,6 +9,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>만천화우: 화면 안 적 선택, 범위 지속 데미지, 고정, 최대 레벨 끝 폭발, 겹침 합산, 즉발(쿨타임 바로 시작).</summary>
     public class RainWeaponTests
     {
         const float TestHp = 100f; // 2초 데미지 + 폭발을 다 받아도 죽지 않게

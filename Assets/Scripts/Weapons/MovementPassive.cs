@@ -4,8 +4,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 상시 이동속도 증가. 쿨타임이 없어 공통 공격 루프는 쓰지 않고 카드·레벨 관리만 Weapon 틀을 쓴다.
-    // 최대 레벨: 일정 시간 안 맞으면 추가 속도, 맞으면 바로 끈다.
+    /// <summary>
+    /// 상시 이동속도 증가. 쿨타임이 없어 공통 공격 루프는 쓰지 않고 카드·레벨 관리만 Weapon 틀을 쓴다.
+    /// 최대 레벨: 일정 시간 안 맞으면 추가 속도, 맞으면 바로 끈다.
+    /// </summary>
     public class MovementPassive : Weapon<MovementPassiveData>
     {
         PlayerMovement movement;
@@ -13,6 +15,7 @@ namespace Game.Weapons
         PetalTrail petals;
         float sinceLastHit;
 
+        /// <summary>(가속 켜짐 여부) — 꽃잎 연출·테스트용</summary>
         public event Action<bool> BoostChanged;
 
         public bool IsBoosted { get; private set; }
@@ -41,6 +44,7 @@ namespace Game.Weapons
 
         protected override bool TryStartAttack() => false;
 
+        /// <summary>쿨타임이 없어 항상 준비 완료(덮개 없음), 최대 레벨 가속 중에만 강조.</summary>
         public override WeaponSlotState GetSlotState() => new(1f, false, 0f, IsBoosted);
 
         protected override void Update()

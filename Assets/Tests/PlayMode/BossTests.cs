@@ -14,6 +14,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>
+    /// [보스 혈각마존 ] 등장(1마리, 화면 밖 위쪽, HP 바 · 문구), 화면 밖 패턴 없음, 거리별 패턴, 틈, 경고 방향 고정, 페이즈 전환(패턴 끝난 뒤 · 첫 패턴 지면 강타), 충격파 1회 판정, 혈풍선 · 돌진 · 혈기탄, 자하호신강 감소, 넉백 면역, 처치 → 정리 → GameClear(조기 소환 문구), 같은 프레임 사망은 클리어 우선.
+    /// </summary>
     public class BossTests
     {
         readonly InGameScene scene = new();
@@ -47,6 +50,7 @@ namespace Game.Tests.PlayMode
             yield return null;
         }
 
+        /// <summary>보스를 만들고 플레이어 기준 offset에 둔다 (화면 안).</summary>
         IEnumerator SpawnAt(Vector2 offset, float roll = -1f)
         {
             boss = bossSpawner.SpawnBoss();

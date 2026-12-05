@@ -2,9 +2,10 @@ using UnityEngine;
 
 namespace Game.Audio
 {
+    /// <summary>BGM 곡 종류 (일반 · 보스).</summary>
     public enum BgmTrack { None, Normal, Boss }
 
-    // BGM 교차 전환·페이드아웃. AudioSource 2개를 번갈아 쓰고, 실시간으로 진행해 게임 오버(timeScale 0)에도 페이드된다.
+    /// <summary>BGM 교차 전환·페이드아웃. AudioSource 2개를 번갈아 쓰고, 실시간으로 진행해 게임 오버(timeScale 0)에도 페이드된다.</summary>
     public class BgmPlayer
     {
         readonly AudioSource[] sources = new AudioSource[2];
@@ -35,6 +36,7 @@ namespace Game.Audio
 
         float Volume => library != null ? library.bgmVolume : 0.5f;
 
+        /// <summary>곡 전환 (seconds 동안 교차). 같은 곡이 이미 나오고 있으면 그대로.</summary>
         public void Play(BgmTrack track, float seconds)
         {
             if (track == Current)
@@ -60,6 +62,7 @@ namespace Game.Audio
             BeginFade(seconds);
         }
 
+        /// <summary>지금 곡을 seconds 동안 줄여 끈다 (클리어 · 게임 오버).</summary>
         public void FadeOut(float seconds)
         {
             Current = BgmTrack.None;
@@ -68,6 +71,7 @@ namespace Game.Audio
             BeginFade(seconds);
         }
 
+        /// <summary>즉시 정지 (씬 이동).</summary>
         public void Stop()
         {
             foreach (var source in sources)
@@ -92,6 +96,7 @@ namespace Game.Audio
             Tick(0f);
         }
 
+        /// <summary>AudioManager가 매 프레임 실시간 간격으로 부른다.</summary>
         public void Tick(float unscaledDt)
         {
             if (fadeProgress >= 1f)

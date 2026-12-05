@@ -6,7 +6,10 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 고리가 플레이어를 지나가는 순간 1회 판정. 한 프레임에 건너뛰어도 놓치지 않게 "이전 반경 ~ 지금 반경" 구간으로 판정한다.
+    /// <summary>
+    /// 지면 강타의 충격파 고리.
+    /// 고리가 플레이어를 지나가는 순간 1회 판정. 한 프레임에 건너뛰어도 놓치지 않게 "이전 반경 ~ 지금 반경" 구간으로 판정한다.
+    /// </summary>
     public class ShockwaveRing : MonoBehaviour
     {
         [SerializeField] Color color = new(1f, 0.22f, 0.18f, 0.9f);

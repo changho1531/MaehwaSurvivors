@@ -3,9 +3,13 @@ using System.Collections.Generic;
 
 namespace Game.Dialogue
 {
+    /// <summary>같은 프레임에 상황이 겹칠 때 무엇을 말할지 정하는 순서. 위기(포위 · 체력)가 높다.</summary>
     public enum DialoguePriority { Low, Mid, High }
 
-    // 이름 그대로 JSON에 들어가고 서버가 뜻풀이 문장으로 바꾼다
+    /// <summary>
+    /// 서버에 보내는 상황 코드.
+    /// 이름 그대로 JSON에 들어가고 서버가 뜻풀이 문장으로 바꾼다
+    /// </summary>
     public enum DialogueSituation
     {
         SKILL_PICKED,
@@ -19,7 +23,7 @@ namespace Game.Dialogue
         BOSS_SUMMONED,
     }
 
-    // 필드 이름이 서버 DialogueRequest(record)와 같아야 한다
+    /// <summary>Unity → 서버 요청 JSON. 필드 이름이 서버 DialogueRequest(record)와 같아야 한다.</summary>
     [Serializable]
     public class DialogueRequest
     {
@@ -33,6 +37,7 @@ namespace Game.Dialogue
         public string detail;
     }
 
+    /// <summary>요청에 담는 무공 이름과 레벨.</summary>
     [Serializable]
     public class SkillEntry
     {
@@ -40,12 +45,14 @@ namespace Game.Dialogue
         public int level;
     }
 
+    /// <summary>서버 → Unity 응답 JSON: {"line": "..."}</summary>
     [Serializable]
     public class DialogueLine
     {
         public string line;
     }
 
+    /// <summary>통신 결과: 성공이면 Line, 실패면 Error(콘솔에 남길 이유).</summary>
     public readonly struct DialogueResult
     {
         public readonly string Line;
@@ -62,6 +69,7 @@ namespace Game.Dialogue
         public static DialogueResult Fail(string error) => new(null, error);
     }
 
+    /// <summary>서버 통신 창구. 진짜는 DialogueClient, 테스트는 가짜 구현을 넣어 서버 없이 규칙을 검증한다.</summary>
     public interface IDialogueClient
     {
         void Send(DialogueRequest request, Action<DialogueResult> done);

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Player
 {
-    // 무적 깜빡임이 없으므로, 맞는 동안 빨간 틴트 + HP 바 흔들림으로 "지금 맞고 있다"를 알린다
+    /// <summary>피격 연출. 무적 깜빡임이 없으므로, 맞는 동안 빨간 틴트 + HP 바 흔들림으로 "지금 맞고 있다"를 알린다.</summary>
     public class DamageFeedback : MonoBehaviour
     {
         [SerializeField] PlayerHealth health;

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    // [Observer] 사운드 연결부 공통. 기존 이벤트를 구독해 Play만 부르므로, 새 무기·적 소리는 연결부 하나만 추가하면 된다 (OCP).
+    /// <summary>[Observer] 사운드 연결부 공통. 기존 이벤트를 구독해 Play만 부르므로, 새 무기·적 소리는 연결부 하나만 추가하면 된다 (OCP).</summary>
     public abstract class SoundBinder : MonoBehaviour
     {
         protected static bool Play(SoundId id) => AudioManager.Current != null && AudioManager.Current.Play(id);
@@ -13,7 +13,10 @@ namespace Game.Audio
         protected static GameStateMachine Fsm => GameManager.Current != null ? GameManager.Current.StateMachine : null;
     }
 
-    // 적은 풀에서 계속 꺼내지고 돌아가므로 EnemyRegistry 등록·해제 때 구독·해제한다
+    /// <summary>
+    /// 적 종류 하나의 소리 연결부.
+    /// 적은 풀에서 계속 꺼내지고 돌아가므로 EnemyRegistry 등록·해제 때 구독·해제한다
+    /// </summary>
     public abstract class EnemyTypeSounds<TBehaviour> : SoundBinder where TBehaviour : Component
     {
         protected abstract void Bind(TBehaviour target);
@@ -51,7 +54,10 @@ namespace Game.Audio
         }
     }
 
-    // 무기는 카드로 얻을 때 붙으므로 WeaponAcquired로 구독한다
+    /// <summary>
+    /// 무기 종류 하나의 소리 연결부.
+    /// 무기는 카드로 얻을 때 붙으므로 WeaponAcquired로 구독한다
+    /// </summary>
     public abstract class WeaponTypeSounds<TWeapon> : SoundBinder where TWeapon : Weapon
     {
         [SerializeField] protected WeaponInventory inventory;

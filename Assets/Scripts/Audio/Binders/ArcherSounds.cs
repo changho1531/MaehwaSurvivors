@@ -2,7 +2,7 @@ using Game.Enemies;
 
 namespace Game.Audio
 {
-    // 화면 안에서 쏜 것만 (안 보이는 소리는 소음)
+    /// <summary>혈영궁수 화살 발사 소리. 화면 안에서 쏜 것만 낸다 (안 보이는 소리는 소음).</summary>
     public class ArcherSounds : EnemyTypeSounds<ArcherBehaviour>
     {
         protected override void Bind(ArcherBehaviour archer) => archer.Fired += OnFired;

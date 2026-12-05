@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.Editor
 {
-    // 게임 레이어 등록. XP 레이어는 아무것과도 충돌하지 않게 해 구슬 수천 개가 물리 계산에 끼지 않게 한다 (OverlapCircle 조회는 충돌 행렬과 무관).
+    /// <summary>게임 레이어 등록. XP 레이어는 아무것과도 충돌하지 않게 해 구슬 수천 개가 물리 계산에 끼지 않게 한다 (OverlapCircle 조회는 충돌 행렬과 무관).</summary>
     [InitializeOnLoad]
     static class ProjectLayers
     {
@@ -46,6 +46,7 @@ namespace Game.Editor
             }
         }
 
+        /// <summary>이름의 레이어가 없으면 preferredIndex(비어 있을 때) 또는 첫 빈 칸에 만든다.</summary>
         static int EnsureLayer(string name, int preferredIndex)
         {
             int existing = LayerMask.NameToLayer(name);

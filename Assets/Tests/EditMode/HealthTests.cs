@@ -3,6 +3,7 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>플레이어 HP: 무적 시간 없음, 0에서 멈춤, 사망 판정 1회.</summary>
     public class HealthTests
     {
         [Test]

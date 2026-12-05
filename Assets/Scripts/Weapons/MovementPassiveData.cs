@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 공격·쿨타임이 없어 베이스의 데미지·쿨타임 표는 쓰지 않는다 (0)
+    /// <summary>상시 이동속도 증가 데이터 (매화보). 공격 · 쿨타임이 없어 베이스의 데미지 · 쿨타임 표는 쓰지 않는다 (0).</summary>
     [CreateAssetMenu(menuName = "Game/Weapons/Movement Passive", fileName = "MovementPassiveData")]
     public class MovementPassiveData : WeaponData
     {
@@ -20,7 +20,7 @@ namespace Game.Weapons
 
         public float GetSpeedBonus(int level) => Mathf.Max(0f, LevelTable.Get(speedBonusPerLevel, level));
 
-        // 합연산: 1 + 레벨 증가율 + 가속 추가 속도
+        /// <summary>합연산: 1 + 레벨 증가율 + 가속 추가 속도</summary>
         public float GetSpeedMultiplier(int level, bool boosted) => 1f + GetSpeedBonus(level) + (boosted ? boostBonus : 0f);
 
         protected override void AppendStatChanges(int from, int to, List<string> lines)

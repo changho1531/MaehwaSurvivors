@@ -9,6 +9,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>낙매진각: 범위 데미지, 테두리까지 넉백, 넉백 시간, 넉백 중 접촉 데미지 없음, 면역, 궁수 취소, 최대 레벨 장판.</summary>
     public class SlamWeaponTests
     {
         readonly InGameScene scene = new();

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // [데이터 기반 설계] 무기 데이터 공통. 수치는 공식이 아니라 레벨별 표로 두어 칸 하나만 고치면 된다.
+    /// <summary>[데이터 기반 설계] 무기 데이터 공통. 수치는 공식이 아니라 레벨별 표로 두어 칸 하나만 고치면 된다.</summary>
     public abstract class WeaponData : ScriptableObject
     {
         public string displayName = "무기";
@@ -38,7 +38,10 @@ namespace Game.Weapons
         // 0 = 끝나자마자 다음 공격. 즉발형은 매 프레임 공격하게 되므로 하위 클래스에서 하한을 둔다
         public virtual float GetCooldown(int level) => Mathf.Max(0f, LevelTable.Get(cooldownPerLevel, level));
 
-        // 카드 문구를 수치표에서 계산해, 표를 고치면 카드도 따라 바뀐다
+        /// <summary>
+        /// 강화 카드 문구 : from → from+1 레벨에서 값이 바뀌는 항목만, 최대 레벨이 되면 특수 효과 한 줄을 덧붙인다.
+        /// 카드 문구를 수치표에서 계산해, 표를 고치면 카드도 따라 바뀐다
+        /// </summary>
         public void DescribeUpgrade(int from, List<string> lines)
         {
             lines.Clear();
@@ -47,17 +50,24 @@ namespace Game.Weapons
                 lines.Add(maxLevelEffect);
         }
 
+        /// <summary>유형별 수치가 있는 하위 클래스는 override해서 항목을 덧붙인다.</summary>
         protected virtual void AppendStatChanges(int from, int to, List<string> lines)
         {
             StatChange.Append(lines, "공격력", LevelTable.Get(damagePerLevel, from), LevelTable.Get(damagePerLevel, to));
             StatChange.Append(lines, "쿨타임", LevelTable.Get(cooldownPerLevel, from), LevelTable.Get(cooldownPerLevel, to), "초");
         }
 
-        // 무기 유형 추가 = 데이터·무기 하위 클래스 한 쌍. WeaponInventory는 유형을 몰라도 된다 (OCP)
+        /// <summary>
+        /// 이 데이터에 맞는 무기 컴포넌트를 owner에 붙인다.
+        /// 무기 유형 추가 = 데이터·무기 하위 클래스 한 쌍. WeaponInventory는 유형을 몰라도 된다 (OCP)
+        /// </summary>
         public abstract Weapon AddRuntimeTo(GameObject owner);
     }
 
-    // 표가 짧으면 마지막 값 (빈 칸 때문에 0이 되는 사고 방지)
+    /// <summary>
+    /// 레벨별 수치표 조회.
+    /// 표가 짧으면 마지막 값 (빈 칸 때문에 0이 되는 사고 방지)
+    /// </summary>
     public static class LevelTable
     {
         public static float Get(float[] table, int level)
@@ -68,7 +78,7 @@ namespace Game.Weapons
         }
     }
 
-    // 값이 같으면 줄을 만들지 않는다
+    /// <summary>수치 변화 한 줄 ("공격력 +2", "쿨타임 -0.05초").</summary>
     public static class StatChange
     {
         public static void Append(List<string> lines, string label, float from, float to, string unit = "")

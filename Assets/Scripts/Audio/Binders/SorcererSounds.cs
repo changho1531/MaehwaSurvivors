@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Game.Audio
 {
+    /// <summary>저주술사 소리 연결부: 저주 장판 시전 · 도병 소환.</summary>
     public class SorcererSounds : EnemyTypeSounds<SorcererBehaviour>
     {
         protected override void Bind(SorcererBehaviour sorcerer)

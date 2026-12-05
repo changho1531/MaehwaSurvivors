@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 가짜 출력으로 바꿔 "이벤트 → 어떤 소리가 실제로 나갔나"를 확인한다
+    /// <summary>사운드: 가짜 출력으로 바꿔 "이벤트 → 어떤 소리가 실제로 나갔나"를 확인한다.</summary>
     public class SoundTests
     {
         class FakeOutput : ISoundOutput

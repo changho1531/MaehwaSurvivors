@@ -3,6 +3,7 @@ using UnityEngine.Serialization;
 
 namespace Game.Enemies
 {
+    /// <summary>[데이터 기반 설계: ScriptableObject] 적 스탯 데이터. 코드가 아니라 에셋에 수치를 두어, 밸런스 조정 · 새 적 추가에 코드 수정이 없다. 모든 수치는 ※ 예시값.</summary>
     [CreateAssetMenu(menuName = "Game/Enemy Data", fileName = "EnemyData")]
     public class EnemyData : ScriptableObject
     {

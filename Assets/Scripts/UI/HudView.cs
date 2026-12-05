@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // HP·경험치 바. 이벤트를 구독해 바뀔 때만 갱신한다.
+    /// <summary>상단 HUD: HP 바, 경험치 바 + "Lv N". 이벤트를 구독해 바뀔 때만 갱신한다.</summary>
     public class HudView : MonoBehaviour
     {
         [SerializeField] PlayerHealth health;

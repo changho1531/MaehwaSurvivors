@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Pooling
 {
-    // [Object Pool] 초당 수십 개씩 생기고 사라지는 적·투사체·구슬을 Instantiate/Destroy하면 GC로 프레임이 튀므로, 꺼 두었다가 다시 켜서 쓴다
+    /// <summary>[Object Pool] 초당 수십 개씩 생기고 사라지는 적·투사체·구슬을 Instantiate/Destroy하면 GC로 프레임이 튀므로, 꺼 두었다가 다시 켜서 쓴다</summary>
     public class ComponentPool<T> where T : Component
     {
         readonly T prefab;
@@ -16,6 +16,7 @@ namespace Game.Pooling
         public int CountActive => active.Count;
         public int CountInactive => inactive.Count;
 
+        /// <summary>풀이 지금까지 Instantiate 한 총 개수. 재사용이 일어나면 늘지 않는다.</summary>
         public int TotalCreated { get; private set; }
 
         public ComponentPool(T prefab, Transform parent, int prewarmCount = 0, int maxActive = 0)
@@ -61,6 +62,7 @@ namespace Game.Pooling
             inactive.Push(item);
         }
 
+        /// <summary>활성 오브젝트를 전부 반환한다 (예: 성장 완료 시 맵의 구슬 일괄 제거).</summary>
         public void ReleaseAll()
         {
             releaseBuffer.Clear();

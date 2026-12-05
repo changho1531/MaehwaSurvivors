@@ -6,11 +6,12 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    // 플레이 시작 → 일반곡, 보스 등장 → 보스곡, 게임 끝 → 페이드아웃 뒤 결과 소리
+    /// <summary>인게임 BGM 흐름: 플레이 시작 → 일반곡, 보스 등장 → 보스곡, 게임 끝 → 페이드아웃 뒤 결과 소리.</summary>
     public class MusicDirector : SoundBinder
     {
         [SerializeField] BossSpawner bossSpawner;
 
+        /// <summary>결과 소리를 기다리는 중 (테스트용)</summary>
         public bool IsWaitingForResult { get; private set; }
 
         static BgmPlayer Music => AudioManager.Current != null ? AudioManager.Current.Music : null;

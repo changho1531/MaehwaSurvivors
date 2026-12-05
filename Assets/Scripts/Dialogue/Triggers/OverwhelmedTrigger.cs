@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Dialogue
 {
-    // 기준 아래로 내려갔다가 다시 쌓여야 다시 감지
+    /// <summary>OVERWHELMED: 화면 안 적이 기준 수 이상인 상태가 기준 시간 넘게 지속 (중).</summary>
     public class OverwhelmedTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.OVERWHELMED;

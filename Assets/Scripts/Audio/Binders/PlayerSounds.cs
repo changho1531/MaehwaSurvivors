@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    // 접촉 피해는 물리 스텝마다 들어오므로 피격음 간격은 SoundLibrary에서 막는다
+    /// <summary>
+    /// 플레이어 소리 연결부: 피격 · 사망 · 저주 걸림 · 경험치 흡수.
+    /// 접촉 피해는 물리 스텝마다 들어오므로 피격음 간격은 SoundLibrary에서 막는다.
+    /// </summary>
     public class PlayerSounds : SoundBinder
     {
         [SerializeField] PlayerHealth health;

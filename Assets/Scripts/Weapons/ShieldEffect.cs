@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 막 연출 (판정과 무관). 프레임 그림이 없으면 코드로 만든 원을 써서 그림만 교체하면 된다.
+    /// <summary>자하호신강 막 연출 (판정과 무관). 프레임 그림이 없으면 코드로 만든 원을 써서 그림만 교체하면 된다.</summary>
     public class ShieldEffect : MonoBehaviour
     {
         [Tooltip("비우면 코드로 만든 부드러운 원")]
@@ -139,6 +139,7 @@ namespace Game.Weapons
             float diameter = radius * 2f;
             if (fill.enabled)
             {
+                // 숨 쉬기: 크기가 1 ± breatheAmount 사이를 초당 breatheSpeed번 오간다
                 float breathe = 1f + Mathf.Sin(elapsed * breatheSpeed * Mathf.PI * 2f) * breatheAmount;
                 fill.transform.localScale = Vector3.one * (diameter * breathe);
                 if (fillFrames != null && fillFrames.Length > 0)
@@ -146,6 +147,7 @@ namespace Game.Weapons
 
                 var c = IsFlashing ? Color.Lerp(color, hitFlashColor, 1f - hitElapsed / hitFlashSeconds) : color;
                 // 마지막 1초 깜빡임: 언제 꺼지는지 미리 알린다
+                // Repeat(x, 1) = x의 소수 부분. 한 주기의 앞 절반은 꺼짐, 뒤 절반은 켜짐 → 초당 blinkFrequency번 깜빡임
                 bool blinkOff = duration - elapsed <= blinkSeconds && Mathf.Repeat(elapsed * blinkFrequency, 1f) < 0.5f;
                 if (blinkOff)
                     c.a *= 0.35f;

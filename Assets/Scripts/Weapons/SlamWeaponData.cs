@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 범위 안의 적을 테두리까지 밀므로 범위가 곧 넉백 거리다
+    /// <summary>내려찍기형 무기 데이터 (낙매진각). 범위 안의 적을 테두리까지 밀므로 범위가 곧 넉백 거리다.</summary>
     [CreateAssetMenu(menuName = "Game/Weapons/Slam Weapon", fileName = "SlamWeaponData")]
     public class SlamWeaponData : WeaponData
     {

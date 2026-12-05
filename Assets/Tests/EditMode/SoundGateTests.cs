@@ -4,6 +4,7 @@ using NUnit.Framework;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>재생 허용 규칙: 최소 간격, 동시 재생 상한, 구슬 연속 피치 상승 · 초기화, 상태별 분류 허용.</summary>
     public class SoundGateTests
     {
         const float Clip = 0.3f;

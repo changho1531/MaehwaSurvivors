@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>임시 근거리 적, 프리팹 + 풀링, 1초 주기 랜덤 스폰, 플레이어 추적.</summary>
     public class EnemyTests
     {
         readonly InGameScene scene = new();

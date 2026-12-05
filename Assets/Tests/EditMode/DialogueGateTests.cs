@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>대사 요청 규칙: 최소 간격, 요청 1건, 연속 실패 자동 중지, 우선순위, 말풍선 표시 시간.</summary>
     public class DialogueGateTests
     {
         static DialogueGate NewGate() => new(minInterval: 20f, failuresBeforePause: 3, pauseSeconds: 60f);

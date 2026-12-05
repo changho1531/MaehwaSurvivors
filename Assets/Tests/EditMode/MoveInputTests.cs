@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace Game.Tests.EditMode
 {
+    /// <summary>WASD와 방향키 동시 지원.</summary>
     public class MoveInputTests : InputTestFixture
     {
         Keyboard keyboard;

@@ -8,7 +8,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 주기를 짧게 하려고 카탈로그 에셋을 복제해 수치만 바꾼다
+    /// <summary>
+    /// [자하호신강 ] 켜진 동안 받는 피해 감소(직접·접촉), 꺼진 뒤부터 쿨타임, 켜진 채 다시 켜지지 않음, 최대 레벨에서만 꺼질 때 회복, 체력 가득이면 회복 0, 일시정지 중 정지, 피격 연출, 카탈로그 등록.
+    /// </summary>
     public class ShieldWeaponTests
     {
         readonly InGameScene scene = new();

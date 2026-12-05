@@ -10,6 +10,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>
+    /// 처치 수 집계, HUD 배치(HP 바 위 · XP 바 아래), 사망 → 결과 화면 페이드인(생존 시간·처치 수), 남은 오브젝트는 멈춘 채 유지, 재도전 = 씬 재로드로 새 런, 타이틀 이동, 버튼 연타는 첫 입력만.
+    /// </summary>
     public class ResultScreenTests
     {
         readonly InGameScene scene = new();

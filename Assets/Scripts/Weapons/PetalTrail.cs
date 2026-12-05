@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 움직일 때만 발밑에서 방출, 가속 중에는 길게. 월드 좌표 시뮬레이션이라 지나간 자리에 남는다.
+    /// <summary>
+    /// 매화보 꽃잎 연출.
+    /// 움직일 때만 발밑에서 방출, 가속 중에는 길게. 월드 좌표 시뮬레이션이라 지나간 자리에 남는다.
+    /// </summary>
     [RequireComponent(typeof(ParticleSystem))]
     public class PetalTrail : MonoBehaviour
     {
@@ -69,6 +72,7 @@ namespace Game.Weapons
             particles.Play();
         }
 
+        /// <summary>moving: 움직이는 중이면 방출 / boosted: 가속 중이면 강하게·길게. 꺼지면 바로 평소로.</summary>
         public void SetState(bool moving, bool boosted)
         {
             IsEmitting = moving;

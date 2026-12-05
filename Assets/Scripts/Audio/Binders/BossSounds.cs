@@ -6,7 +6,10 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    // 패턴 → 소리는 분기가 아니라 표(패턴 에셋 → 소리 ID)로 정해, 패턴을 추가해도 표에 한 줄만 늘린다
+    /// <summary>
+    /// 보스 소리 연결부: 등장 · 패턴 경고 · 패턴 실행 · 2페이즈 전환 · 처치.
+    /// 패턴 → 소리는 분기가 아니라 표(패턴 에셋 → 소리 ID)로 정해, 패턴을 추가해도 표에 한 줄만 늘린다.
+    /// </summary>
     public class BossSounds : SoundBinder
     {
         [Serializable]

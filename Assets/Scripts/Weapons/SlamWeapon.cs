@@ -7,13 +7,14 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 원 안의 모든 적에게 데미지를 주고 테두리까지 밀어내도록 요청한다 (이동은 Enemy가 처리)
+    /// <summary>내려찍기 (낙매진각). 원 안의 모든 적에게 데미지를 주고 테두리까지 밀어내도록 요청한다 (이동은 Enemy가 처리).</summary>
     public class SlamWeapon : Weapon<SlamWeaponData>
     {
         readonly List<Enemy> targets = new();
         ComponentPool<DamageZone> zonePool;
         BurstEffect effect;
 
+        /// <summary>(맞은 적 수)</summary>
         public event Action<int> Slammed;
 
         public ComponentPool<DamageZone> ZonePool => zonePool;
@@ -57,7 +58,10 @@ namespace Game.Weapons
             return true;
         }
 
-        // 중심과 겹친 적은 방향이 없어 fallback 방향으로
+        /// <summary>
+        /// 중심에서 바깥 방향으로 반경만큼 떨어진 지점.
+        /// 중심과 겹친 적은 방향이 없어 fallback 방향으로
+        /// </summary>
         public static Vector2 KnockbackTarget(Vector2 origin, Vector2 position, float radius, Vector2 fallback)
         {
             var offset = position - origin;

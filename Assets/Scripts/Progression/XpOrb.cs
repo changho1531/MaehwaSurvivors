@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // Update가 없다: 수천 개가 쌓여도 비용이 없도록 탐지·이동은 PlayerMagnet이 반경 안 구슬만 처리한다
+    /// <summary>
+    /// 경험치 구슬 1개.
+    /// Update가 없다: 수천 개가 쌓여도 비용이 없도록 탐지·이동은 PlayerMagnet이 반경 안 구슬만 처리한다
+    /// </summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
     public class XpOrb : MonoBehaviour
     {
@@ -14,7 +17,7 @@ namespace Game.Progression
 
         public int Value { get; private set; }
 
-        // 같은 구슬을 두 번 등록하지 않기 위한 표시
+        /// <summary>PlayerMagnet이 끌어당기는 중인지.</summary>
         public bool IsPulled { get; private set; }
 
         void Awake()
@@ -45,6 +48,7 @@ namespace Game.Progression
             IsPulled = true;
         }
 
+        /// <summary>적이 떨굴 때: 0에서 제 크기로 튀어나온다 (게임 시간 — 일시정지 중 멈춤).</summary>
         public void PlaySpawnPop(float seconds)
         {
             if (seconds <= 0f)
@@ -54,6 +58,7 @@ namespace Game.Progression
             transform.DOScale(baseScale, seconds).SetEase(Ease.OutBack);
         }
 
+        /// <summary>습득 또는 일괄 제거 시 풀로 돌아간다.</summary>
         public void Collect()
         {
             var release = releaseToPool;

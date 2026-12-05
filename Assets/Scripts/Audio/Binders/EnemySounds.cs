@@ -2,6 +2,7 @@ using Game.Enemies;
 
 namespace Game.Audio
 {
+    /// <summary>모든 적 공통 소리 연결부: 피격 · 처치. 간격 · 동시 상한은 SoundLibrary가 정한다.</summary>
     public class EnemySounds : EnemyTypeSounds<Enemy>
     {
         protected override void OnEnable()

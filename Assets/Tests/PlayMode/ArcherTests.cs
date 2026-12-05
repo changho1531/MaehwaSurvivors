@@ -9,6 +9,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>
+    /// [ 혈영궁수] 사거리 밖 접근·안에서 정지, 0.5초 떨림 후 그 순간 플레이어 위치로 발사, 2초 간격, 떨림 중 이탈 시 취소, 화살 1회 데미지·다른 적 통과·비행 거리 끝 소멸, 일시정지 중 정지. (스폰 구성은 WaveTests)
+    /// </summary>
     public class ArcherTests
     {
         readonly InGameScene scene = new();

@@ -6,7 +6,10 @@ using UnityEngine;
 
 namespace Game.Audio
 {
-    // 성장 완료는 마지막 무공 Lv3와 같은 프레임에 오므로, LateUpdate까지 모았다가 성장 완료만 낸다
+    /// <summary>
+    /// 성장 소리 연결부: 레벨업 · 카드 등장 · 카드 선택 · 무공 Lv3 · 성장 완료.
+    /// 성장 완료는 마지막 무공 Lv3와 같은 프레임에 오므로, LateUpdate까지 모았다가 성장 완료만 낸다.
+    /// </summary>
     public class ProgressionSounds : SoundBinder
     {
         [SerializeField] LevelUpFlow flow;

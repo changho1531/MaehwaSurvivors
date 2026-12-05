@@ -4,8 +4,10 @@ using UnityEngine.UI;
 
 namespace Game.Dialogue
 {
-    // 주인공 자식으로 붙여 함께 움직인다 (계속 움직이는 게임이라 제자리에 남으면 누가 한 말인지 놓친다).
-    // 표시 시간은 게임 시간, 등장 팝만 실시간이라 멈춘 화면에서 응답이 와도 모양은 잡힌다.
+    /// <summary>
+    /// 주인공 머리 위 말풍선. 주인공 자식으로 붙여 함께 움직인다 (제자리에 남으면 누가 한 말인지 놓친다).
+    /// 표시 시간은 게임 시간, 등장 팝만 실시간이라 멈춘 화면에서 응답이 와도 모양은 잡힌다.
+    /// </summary>
     public class SpeechBubble : MonoBehaviour
     {
         [Tooltip("※ 주인공 발 위치에서 말풍선 꼬리 끝까지")]
@@ -33,6 +35,7 @@ namespace Game.Dialogue
 
         void Awake() => Build();
 
+        /// <summary>새 대사가 오면 이전 말풍선을 바로 교체한다.</summary>
         public void Show(string line, float seconds)
         {
             Build();
@@ -63,6 +66,7 @@ namespace Game.Dialogue
                 return;
             popElapsed += Time.unscaledDeltaTime;
             float pop = popSeconds > 0f ? Mathf.Clamp01(popElapsed / popSeconds) : 1f;
+            // ease-out 곡선 1 − (1 − t)²: 처음엔 빠르게 커지고 끝에서 부드럽게 멈춘다
             float easeOut = 1f - (1f - pop) * (1f - pop);
             group.transform.localScale = Vector3.one * (CanvasScale * Mathf.Lerp(0.8f, 1f, easeOut));
 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // 개발용 성장 측정: 레벨 기록을 런이 끝날 때 콘솔에 출력한다. 에디터·Development Build에서만 동작.
+    /// <summary>개발용 성장 측정: 레벨 기록을 런이 끝날 때 콘솔에 출력한다. 에디터·Development Build에서만 동작.</summary>
     public class GrowthLogger : MonoBehaviour
     {
         [SerializeField] PlayerLevel level;

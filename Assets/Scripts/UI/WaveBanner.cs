@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 웨이브 전환 문구. 게임은 멈추지 않는다.
+    /// <summary>웨이브 전환 문구 ("제 N파"). 상단 중앙에 잠깐 띄우고, 게임은 멈추지 않는다.</summary>
     public class WaveBanner : MonoBehaviour
     {
         [SerializeField] WaveDirector waves;
@@ -38,7 +38,7 @@ namespace Game.UI
 
         void Show(int wave) => ShowText(string.Format(format, wave), waves.Table != null ? waves.Table.bannerSeconds : 2f);
 
-        // 보스 등장 문구도 같은 자리
+        /// <summary>보스 등장 문구도 같은 자리</summary>
         public void ShowText(string message, float seconds)
         {
             remaining = seconds;

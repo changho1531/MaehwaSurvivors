@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Tests
 {
-    // 메뉴로 테스트를 실행해 결과를 Library/TestResults/last-run.txt에 남긴다. filter.txt에 정규식을 적으면 그 테스트만 실행한다.
+    /// <summary>메뉴로 테스트를 실행해 결과를 Library/TestResults/last-run.txt에 남긴다. filter.txt에 정규식을 적으면 그 테스트만 실행한다.</summary>
     [InitializeOnLoad]
     static class TestRunMenu
     {

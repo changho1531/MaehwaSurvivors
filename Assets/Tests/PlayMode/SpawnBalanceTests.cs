@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 매화검기 Lv1로 제자리에서 2분 시점 화면 안 적 수를 측정한다. 무적 + 자석 끄기로 조건이 바뀌지 않게 한다.
+    /// <summary>매화검기 Lv1로 제자리에서 2분 시점 화면 안 적 수를 측정한다. 무적 + 자석 끄기로 조건이 바뀌지 않게 한다.</summary>
     public class SpawnBalanceTests
     {
         const float MeasureAt = 120f;

@@ -5,7 +5,7 @@ using UnityEngine.Networking;
 
 namespace Game.Dialogue
 {
-    // 대사 서버에 비동기 POST하고 성공/실패만 돌려준다. 화면 처리는 DialogueDirector 몫.
+    /// <summary>로컬 대사 서버(Spring Boot)에 비동기 HTTP POST를 보내고 성공/실패만 돌려준다. 화면 처리는 DialogueDirector 몫.</summary>
     public class DialogueClient : IDialogueClient
     {
         readonly string url;

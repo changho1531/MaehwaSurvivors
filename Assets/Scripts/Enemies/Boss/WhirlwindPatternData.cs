@@ -3,7 +3,10 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
-    // 회전은 소용돌이 이펙트로만 보여 준다 — 보스 그림까지 돌리면 캐릭터가 뒤집혀 보여서
+    /// <summary>
+    /// 보스 패턴 혈풍선 (2페이즈): 회전하며 플레이어 쪽으로 밀고 들어온다. 주변 원 안은 계속 데미지, 끝나면 어지러움(반격 기회).
+    /// 회전은 소용돌이 이펙트로만 보여 준다 — 보스 그림까지 돌리면 캐릭터가 뒤집혀 보여서.
+    /// </summary>
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Whirlwind", fileName = "BossPattern_Whirlwind")]
     public class WhirlwindPatternData : BossPatternData
     {
@@ -25,6 +28,7 @@ namespace Game.Enemies.Boss
         public override BossPattern CreateRuntime() => new WhirlwindPattern(this);
     }
 
+    /// <summary>혈풍선 패턴의 실행부: 회전하며 추적하고 원 안에 초당 데미지를 준다.</summary>
     public class WhirlwindPattern : BossPattern<WhirlwindPatternData>
     {
         float elapsed;

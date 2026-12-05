@@ -11,7 +11,10 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
-    // 한 판 통째로 돌려, 기능 테스트가 놓치는 시스템 간 연결 문제(에러 로그·멈춤·상태 꼬임)를 잡는다
+    /// <summary>
+    /// 한 판 통째로: 타이틀 [게임 시작] → 자동 전투(입력 없이 제자리) → 레벨업마다 첫 카드 선택 → 사망 → 결과 화면 → 재도전.
+    /// 한 판 통째로 돌려, 기능 테스트가 놓치는 시스템 간 연결 문제(에러 로그·멈춤·상태 꼬임)를 잡는다
+    /// </summary>
     public class FullRunSmokeTests
     {
         const float Speed = 4f; // 게임 시간 가속

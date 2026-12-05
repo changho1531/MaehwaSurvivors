@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>화산십이검: 적 없이도 발동, 콤보 12타 균등 간격, 부채꼴 안 모든 적 반복 타격, 콤보 후 쿨타임, 콤보 중 레벨업·일시정지.</summary>
     public class SweepWeaponTests
     {
         readonly InGameScene scene = new();

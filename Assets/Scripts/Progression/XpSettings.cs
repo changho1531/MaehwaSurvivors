@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
+    /// <summary>경험치 구슬·자석 수치. 모든 값은 ※ 예시값.</summary>
     [CreateAssetMenu(menuName = "Game/XP Settings", fileName = "XpSettings")]
     public class XpSettings : ScriptableObject
     {

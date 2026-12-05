@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 베이스의 데미지 표는 초당 데미지로 쓴다
+    /// <summary>범위 지속 데미지형 무기 데이터 (만천화우). 베이스의 데미지 표는 초당 데미지로 쓴다.</summary>
     [CreateAssetMenu(menuName = "Game/Weapons/Rain Weapon", fileName = "RainWeaponData")]
     public class RainWeaponData : WeaponData
     {

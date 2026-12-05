@@ -11,6 +11,9 @@ using Object = UnityEngine.Object;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>
+    /// AI 대사 (서버 없이 가짜 클라이언트로): 시작 대사 요청 내용, 성공 시 말풍선 · 표시 시간 후 사라짐, 실패 시 화면 표시 없음, 체력 위험 재감지, 게임 오버 뒤 온 응답은 버림, 꺼짐 스위치.
+    /// </summary>
     public class DialogueTests
     {
         class FakeClient : IDialogueClient

@@ -11,6 +11,9 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>
+    /// ESC 일시정지(페이드인, ESC/버튼 재개, 페이드 중 즉시 재개), 카드 선택 중 일시정지 → 카드로 복귀, 타이틀 이동 확인창(취소·ESC·확인), 결과 화면 ESC 무시, 생존 시간 표시, HP·XP 바.
+    /// </summary>
     public class HudPauseTests : InGameInputFixture
     {
         readonly InGameScene scene = new();

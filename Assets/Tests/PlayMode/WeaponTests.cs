@@ -8,6 +8,7 @@ using UnityEngine.TestTools;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>매화검기: 가장 가까운 적(사거리 무제한) 또는 바라보는 방향으로 발사, 비행 거리 제한, 맞은 적은 Dead.</summary>
     public class WeaponTests
     {
         readonly InGameScene scene = new();

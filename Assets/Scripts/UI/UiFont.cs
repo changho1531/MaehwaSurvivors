@@ -2,9 +2,10 @@ using UnityEngine;
 
 namespace Game.UI
 {
+    /// <summary>공용 글꼴 종류 (읽기용 · 붓글씨).</summary>
     public enum UiFontKind { Body, Brush }
 
-    // 공용 글꼴(읽기용·붓글씨). 내장 글꼴은 WebGL에서 한글이 빠지므로 한글 글리프가 있는 글꼴을 한곳에서 지정한다.
+    /// <summary>게임 공용 글꼴 설정 (읽기용 · 붓글씨). 내장 글꼴은 WebGL에서 한글이 빠지므로 한글 글리프가 있는 글꼴을 이 에셋 한곳에서 지정한다.</summary>
     [CreateAssetMenu(menuName = "Game/UI Font", fileName = "UiFont")]
     public class UiFont : ScriptableObject
     {

@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 조기 소환 가능 시각부터 보이고 보스 단계가 되면 숨는다. 버튼이 생기는 것 자체가 알림이다.
+    /// <summary>[보스 소환] 버튼. 조기 소환 가능 시각부터 보이고 보스 단계가 되면 숨는다. 확인창 없이 바로 보스 단계로 넘어간다.</summary>
     public class BossSummonButton : MonoBehaviour
     {
         [SerializeField] WaveDirector waves;

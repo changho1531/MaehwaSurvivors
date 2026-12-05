@@ -12,6 +12,7 @@ using UnityEngine.UI;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>타이틀 씬: 제목 UI, 하단 버튼 2개, 나가기(확인창 후 종료), 게임 시작 → InGame.</summary>
     public class TitleSceneTests
     {
         TitleMenu menu;

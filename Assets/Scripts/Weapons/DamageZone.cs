@@ -7,8 +7,10 @@ using UnityEngine;
 
 namespace Game.Weapons
 {
-    // 지속 데미지 범위 공통 (플레이어 스킬 장판·적의 저주 장판). 흐름은 같고 "누구를 때리나"만 달라 대상 설정만 바꿔 쓴다.
-    // 생성 때 받은 수치로 끝까지 가므로 지속 중 레벨업의 영향을 받지 않는다.
+    /// <summary>
+    /// 지속 데미지 범위 공통 (플레이어 스킬 장판·적의 저주 장판). 흐름은 같고 "누구를 때리나"만 달라 대상 설정만 바꿔 쓴다.
+    /// 생성 때 받은 수치로 끝까지 가므로 지속 중 레벨업의 영향을 받지 않는다.
+    /// </summary>
     public class DamageZone : MonoBehaviour
     {
         public enum Target { Enemies, Player }
@@ -44,6 +46,7 @@ namespace Game.Weapons
         float curseSeconds;
         float ringAlpha = 1f;
 
+        /// <summary>(폭발 여부, 폭발에 맞은 적 수)</summary>
         public event Action<bool, int> Ended;
 
         public Target TargetKind => target;
@@ -72,7 +75,10 @@ namespace Game.Weapons
             Setup(zoneRadius, seconds, dps, releaseToPool, endExplosionDamage);
         }
 
-        // 경고 동안은 판정 없음. 데미지는 PlayerHealth를 지나 호신강 감소가 적용된다
+        /// <summary>
+        /// 플레이어를 대상으로 깐다 (저주술사).
+        /// 경고 동안은 판정 없음. 데미지는 PlayerHealth를 지나 호신강 감소가 적용된다
+        /// </summary>
         public void BeginOnPlayer(PlayerHealth targetPlayer, float zoneRadius, float warningSeconds, float seconds, float dps,
             float slowRatio, float slowSeconds, Action<DamageZone> releaseToPool)
         {
@@ -119,6 +125,7 @@ namespace Game.Weapons
                 Finish();
         }
 
+        /// <summary>이번 프레임 원 안의 대상에게 데미지. 대상(적 / 플레이어)이 늘어도 지속 · 폭발 흐름은 그대로 두고 여기만 바뀐다.</summary>
         void DamageTargets(float amount)
         {
             if (target == Target.Player)
@@ -152,6 +159,7 @@ namespace Game.Weapons
             if (IsWarning)
             {
                 blinkTime += dt;
+                // 경고 깜빡임: |cos|가 0 ~ 1을 오가므로 투명도가 35% ~ 100% 사이를 반복한다
                 c.a = ringAlpha * (0.35f + 0.65f * Mathf.Abs(Mathf.Cos(blinkTime * warningBlinksPerSecond * Mathf.PI)));
             }
             else

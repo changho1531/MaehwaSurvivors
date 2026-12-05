@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 공용 확인창. 무엇을 확인하는지는 호출하는 쪽이 문구와 콜백으로 넘기므로 쓰임새를 모른다.
+    /// <summary>공용 확인창 (문구 + [확인]/[취소]). 무엇을 확인하는지는 호출하는 쪽이 문구와 콜백으로 넘기므로 쓰임새를 모른다.</summary>
     public class ConfirmDialog : MonoBehaviour
     {
         [SerializeField] GameObject panel;
@@ -37,7 +37,7 @@ namespace Game.UI
 
         public void Confirm() => Close(onConfirm);
 
-        // [취소] 버튼, 또는 확인창이 떠 있을 때 ESC
+        /// <summary>[취소] 버튼, 또는 확인창이 떠 있을 때 ESC.</summary>
         public void Cancel() => Close(onCancel);
 
         void Close(Action callback)

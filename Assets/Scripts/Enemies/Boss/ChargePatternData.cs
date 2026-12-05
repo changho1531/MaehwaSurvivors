@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Game.Enemies.Boss
 {
+    /// <summary>보스 패턴 돌진: 떨어져 있을 때 붉은 선을 긋고 직선으로 달린다. 끝나면 숨 고르기(반격 시간).</summary>
     [CreateAssetMenu(menuName = "Game/Boss Pattern/Charge", fileName = "BossPattern_Charge")]
     public class ChargePatternData : BossPatternData
     {
@@ -31,6 +32,7 @@ namespace Game.Enemies.Boss
         public override BossPattern CreateRuntime() => new ChargePattern(this);
     }
 
+    /// <summary>돌진 패턴의 실행부: 경고 순간 방향을 고정하고 플레이어를 뚫고 끝까지 달린다.</summary>
     public class ChargePattern : BossPattern<ChargePatternData>
     {
         Vector2 direction;

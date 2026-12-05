@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
-    // Enemy.Killed만 구독해 구슬을 만든다 — 적·무기 코드는 XP 시스템을 모른다
+    /// <summary>적 처치 → 경험치 구슬 생성. Enemy.Killed만 구독하므로 적 · 무기 코드는 XP 시스템을 모른다.</summary>
     public class XpDropper : MonoBehaviour
     {
         struct PendingDrop
@@ -26,6 +26,7 @@ namespace Game.Progression
         public ComponentPool<XpOrb> Pool => pool;
         public int PendingCount => pending.Count;
 
+        /// <summary>성장 완료 후에는 더 이상 구슬을 만들지 않는다.</summary>
         public bool DropsStopped { get; private set; }
 
         void Awake()
@@ -91,6 +92,7 @@ namespace Game.Progression
             return orb;
         }
 
+        /// <summary>성장 완료: 대기 중인 생성 취소 + 맵의 구슬 전부 풀 반환 + 이후 드롭 중지.</summary>
         public void StopDropsAndClear()
         {
             DropsStopped = true;

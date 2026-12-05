@@ -2,7 +2,10 @@ using UnityEngine;
 
 namespace Game.CameraSystem
 {
-    // CameraFx의 Offset(흔들림·초점)만 더하고, 따라가기 규칙은 바꾸지 않는다
+    /// <summary>
+    /// 플레이어를 화면 중앙에 고정하도록 카메라가 따라간다.
+    /// CameraFx의 Offset(흔들림·초점)만 더하고, 따라가기 규칙은 바꾸지 않는다
+    /// </summary>
     public class CameraFollow : MonoBehaviour
     {
         [SerializeField] Transform target;

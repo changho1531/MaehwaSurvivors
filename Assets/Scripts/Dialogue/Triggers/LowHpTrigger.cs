@@ -1,6 +1,6 @@
 namespace Game.Dialogue
 {
-    // 기준 위로 회복했다가 다시 떨어지면 다시 1회
+    /// <summary>LOW_HP: 체력이 기준 아래로 처음 떨어짐 (높음).</summary>
     public class LowHpTrigger : DialogueTrigger
     {
         protected override DialogueSituation Situation => DialogueSituation.LOW_HP;

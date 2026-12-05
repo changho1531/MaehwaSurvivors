@@ -11,6 +11,7 @@ using UnityEngine.UI;
 
 namespace Game.Tests.PlayMode
 {
+    /// <summary>레벨업 카드 UI: 레벨업 시 카드 표시, 강화/신규 표기, 클릭 → 무기 반영 → Play 복귀.</summary>
     public class LevelUpCardTests
     {
         readonly InGameScene scene = new();

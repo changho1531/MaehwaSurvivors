@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 무기 슬롯 한 칸. 6칸이 모두 같은 모양이라 부품을 코드로 만든다.
+    /// <summary>HUD 무기 슬롯 한 칸 (아이콘 · 레벨 · 쿨타임 덮개 · 테두리 게이지). 6칸이 모두 같은 모양이라 부품을 코드로 만든다.</summary>
     public class WeaponSlotView : MonoBehaviour
     {
         static readonly Color BackgroundColor = new(0f, 0f, 0f, 0.45f);
@@ -70,6 +70,7 @@ namespace Game.UI
             SetEmpty();
         }
 
+        /// <summary>빈 칸: 회색 테두리만, 반투명 어두운 바탕</summary>
         public void SetEmpty()
         {
             Weapon = null;
@@ -108,7 +109,10 @@ namespace Game.UI
             UiTween.Punch(transform, 0.18f, flashSeconds, unscaled: false);
         }
 
-        // dt는 게임 시간이라 일시정지 중 반짝임도 멈춘다
+        /// <summary>
+        /// 매 프레임.
+        /// dt는 게임 시간이라 일시정지 중 반짝임도 멈춘다
+        /// </summary>
         public void Refresh(in WeaponSlotState state, float dt)
         {
             if (Weapon == null)

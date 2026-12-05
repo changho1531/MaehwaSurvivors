@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Game.Progression
 {
+    /// <summary>레벨업 카드 1장의 내용. 보유 중이면 강화, 미보유면 신규 획득.</summary>
     public readonly struct LevelUpCard
     {
         public readonly WeaponData Weapon;
@@ -20,8 +21,10 @@ namespace Game.Progression
         }
     }
 
-    // [FSM + 이벤트] 레벨업 → 카드 선택 → Play 복귀. 대기 레벨업이 남으면 LevelUp 상태에서 다음 카드를 바로 뽑는다.
-    // 카드가 뜰 때마다 잠깐 입력을 잠가 연타로 잘못 고르는 것을 막는다. 화면은 카드 UI가 이벤트를 구독해 그린다.
+    /// <summary>
+    /// [FSM + 이벤트] 레벨업 → 카드 선택 → Play 복귀. 대기 레벨업이 남으면 LevelUp 상태에서 다음 카드를 바로 뽑는다.
+    /// 카드가 뜰 때마다 잠깐 입력을 잠가 연타로 잘못 고르는 것을 막는다. 화면은 카드 UI가 이벤트를 구독해 그린다.
+    /// </summary>
     public class LevelUpFlow : MonoBehaviour
     {
         [SerializeField] PlayerLevel playerLevel;
@@ -36,11 +39,13 @@ namespace Game.Progression
         readonly System.Random random = new();
         float inputUnlockTime;
 
+        /// <summary>새 카드가 뽑혔다. 카드 UI가 구독한다.</summary>
         public event Action<IReadOnlyList<LevelUpCard>> CardsShown;
 
-        // 다음 카드·닫힘보다 먼저 온다 (선택 연출용)
+        /// <summary>다음 카드·닫힘보다 먼저 온다 (선택 연출용)</summary>
         public event Action<int> CardChosen;
 
+        /// <summary>카드 선택이 모두 끝나 Play로 돌아간다.</summary>
         public event Action ChoiceClosed;
 
         public IReadOnlyList<LevelUpCard> CurrentCards => cards;
@@ -106,6 +111,7 @@ namespace Game.Progression
             CardsShown?.Invoke(cards);
         }
 
+        /// <summary>카드 선택. 입력 잠금 중이거나 잘못된 번호면 무시하고 false.</summary>
         public bool Choose(int index)
         {
             if (!CanAcceptChoice || index < 0 || index >= cards.Count)

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Game.Editor
 {
-    // 에디터 전용 개발자 모드 창. DebugKeys처럼 기존 공개 진입점만 호출한다.
+    /// <summary>에디터 전용 개발자 모드 창. DebugKeys처럼 기존 공개 진입점만 호출한다.</summary>
     public class DevModeWindow : EditorWindow
     {
         Vector2 scroll;
