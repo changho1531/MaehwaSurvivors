@@ -33,6 +33,6 @@ MonoBehaviour:
   - 16
   piercePerLevel: 0000000000000000ffffffff
   maxTravelDistance: 12
-  spawnForwardDistance: 0.4
+  spawnForwardDistance: 0.8
   projectilePrefab: {fileID: 3094863193851177424, guid: 15a15749fa5679f4a960ee24e3be142b, type: 3}
   prewarmCount: 10

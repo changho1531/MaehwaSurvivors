@@ -38,7 +38,9 @@ namespace Game.Weapons
                 direction = PlayerFacing.Initial;
 
             float speed = Data.GetProjectileSpeed(Level);
-            var projectile = pool.Get(origin + direction.normalized * Data.spawnForwardDistance);
+            // 붙어 있는 적을 지나쳐 생성되면 못 맞히므로 적까지 거리보다 앞으로는 안 나간다
+            float forward = target != null ? Mathf.Min(Data.spawnForwardDistance, direction.magnitude) : Data.spawnForwardDistance;
+            var projectile = pool.Get(origin + direction.normalized * forward);
             projectile.Launch(direction, speed, Data.GetDamage(Level), Data.maxTravelDistance / speed, Data.GetPierce(Level), pool.Release);
             Fired?.Invoke(projectile, target);
             return true;
