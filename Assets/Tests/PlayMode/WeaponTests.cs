@@ -85,14 +85,16 @@ namespace Game.Tests.PlayMode
         [UnityTest]
         public IEnumerator M6_FiresFromBodyCenter_NotFeet()
         {
-            // 발 위치 + 위쪽 오프셋(몸통 중앙)에서 발사
+            // 발 위치 + 위쪽 오프셋(몸통 중앙)에서, 쏘는 방향으로 조금 앞에서 생성
             Vector2? firedAt = null;
-            scene.Weapon.Fired += (p, _) => firedAt ??= p.transform.position;
+            Vector2 direction = default;
+            scene.Weapon.Fired += (p, _) => { if (firedAt == null) { firedAt = p.transform.position; direction = p.Direction; } };
             yield return WaitUntil(() => firedAt.HasValue, 1.5f);
 
             Assert.IsTrue(firedAt.HasValue);
             Assert.Greater(scene.Weapon.OriginOffset.y, 0f, "원점이 발보다 위");
-            Assert.That(Vector2.Distance(firedAt.Value, scene.Weapon.Origin), Is.LessThan(0.01f));
+            Vector2 expected = scene.Weapon.Origin + direction.normalized * scene.Weapon.Data.spawnForwardDistance;
+            Assert.That(Vector2.Distance(firedAt.Value, expected), Is.LessThan(0.01f), "몸통 중앙에서 쏘는 방향으로 살짝 앞");
         }
 
         [UnityTest]

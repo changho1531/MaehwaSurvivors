@@ -23,6 +23,7 @@ namespace Game.Enemies.Boss
             cooldownPerPhase = new[] { 10f };
             warningSeconds = 0.8f;
             damage = 20f; // 초당
+            effectHeight = 0.8f; // 발밑에 깔리면 무슨 이펙트인지 안 보여서 손 높이에서 돈다
         }
 
         public override BossPattern CreateRuntime() => new WhirlwindPattern(this);
@@ -43,7 +44,7 @@ namespace Game.Enemies.Boss
         {
             elapsed = 0f;
             // 이펙트 길이를 데이터에서 받아 회전이 끝나는 순간 사라지게
-            vortex = ctx.PlayEffect(Data.effectPrefab, ctx.Position, Vector2.right, Data.radius, Data.warningSeconds + Data.spinSeconds);
+            vortex = ctx.PlayEffect(Data.effectPrefab, Data.EffectPosition(ctx), Vector2.right, Data.radius, Data.warningSeconds + Data.spinSeconds);
         }
 
         protected override void OnWarningTick(BossContext ctx, float progress)
@@ -55,7 +56,7 @@ namespace Game.Enemies.Boss
         void FollowVortex(BossContext ctx)
         {
             if (vortex != null && vortex.isActiveAndEnabled)
-                vortex.transform.position = ctx.Position; // 풀 오브젝트라 자식으로 두지 않고 따라가게만
+                vortex.transform.position = Data.EffectPosition(ctx); // 풀 오브젝트라 자식으로 두지 않고 따라가게만
         }
 
         protected override void OnExecuteStart(BossContext ctx)

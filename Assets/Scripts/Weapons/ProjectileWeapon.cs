@@ -38,7 +38,7 @@ namespace Game.Weapons
                 direction = PlayerFacing.Initial;
 
             float speed = Data.GetProjectileSpeed(Level);
-            var projectile = pool.Get(origin);
+            var projectile = pool.Get(origin + direction.normalized * Data.spawnForwardDistance);
             projectile.Launch(direction, speed, Data.GetDamage(Level), Data.maxTravelDistance / speed, Data.GetPierce(Level), pool.Release);
             Fired?.Invoke(projectile, target);
             return true;

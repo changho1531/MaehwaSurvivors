@@ -356,7 +356,9 @@ namespace Game.Tests.PlayMode
                 yield return new WaitForFixedUpdate();
             var vortex = FindEffect("Whirlwind_Boss");
             Assert.IsNotNull(vortex, "회전하는 동안 소용돌이 이펙트");
-            Assert.Less(Vector2.Distance(vortex.transform.position, boss.GetComponent<Rigidbody2D>().position), 0.3f, "보스 발밑을 따라간다");
+            Vector2 handHeight = boss.GetComponent<Rigidbody2D>().position + Vector2.up * whirl.Data.effectHeight;
+            Assert.Greater(whirl.Data.effectHeight, 0f, "발밑이 아니라 손 높이");
+            Assert.Less(Vector2.Distance(vortex.transform.position, handHeight), 0.3f, "보스 손 높이에서 따라간다");
             Assert.AreEqual(Quaternion.identity, boss.transform.Find("Art").localRotation, "회전은 소용돌이만, 보스 그림은 돌지 않는다");
             health.Invincible = false;
             float hp = health.CurrentHp;
