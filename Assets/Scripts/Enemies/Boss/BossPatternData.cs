@@ -24,6 +24,11 @@ namespace Game.Enemies.Boss
         [Min(0f)] public float damage = 15f;
         [Tooltip("(선택) 실행 순간 재생할 이펙트. 공격 방향으로 돌려 공유 풀에서 꺼낸다 (보스가 사라져도 끝까지 재생)")]
         public BurstEffect effectPrefab;
+        [Tooltip("이펙트 높이(발 기준, 칸). 0 = 발밑. 판정·경고 원은 그대로 발 기준 ※")]
+        public float effectHeight;
+
+        /// <summary>이펙트를 둘 자리: 보스 발 위치에서 effectHeight만큼 위</summary>
+        public Vector2 EffectPosition(BossContext ctx) => ctx.Position + Vector2.up * effectHeight;
 
         public bool IsAllowed(int phase, float distance) =>
             phase >= minPhase && distance >= minDistance && distance <= maxDistance;
