@@ -14,7 +14,7 @@ namespace Game.Weapons
         [Tooltip("이 거리를 날아가면 맞지 않아도 사라진다")]
         [Min(0.1f)] public float maxTravelDistance = 12f;
         [Tooltip("몸통 중앙에서 쏘는 방향으로 이만큼 앞에서 생성 (몸 안에서 튀어나와 보이지 않게) ※")]
-        [Min(0f)] public float spawnForwardDistance = 1.2f;
+        [Min(0f)] public float spawnForwardDistance = 1.7f;
         public Projectile projectilePrefab;
         [Min(0)] public int prewarmCount = 10;
 
